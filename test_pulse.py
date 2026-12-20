@@ -6,7 +6,24 @@ from update import DATA
 from verify import ROOT, classify, identify, valid, verify
 
 
+# Git repositories can use 40- or 64-character object IDs.
+COMMIT_ID = r"^[0-9a-f]{40}(?:[0-9a-f]{24})?\Z"
+
+
 class Tests(unittest.TestCase):
+    def test_commit_id_formats(self):
+        for length in (40, 64):
+            self.assertRegex("a" * length, COMMIT_ID)
+        for invalid in (
+            "a" * 39,
+            "a" * 41,
+            "a" * 63,
+            "a" * 65,
+            "z" * 64,
+            "a" * 40 + "\n",
+        ):
+            self.assertNotRegex(invalid, COMMIT_ID)
+
     def test_names(self):
         self.assertTrue(valid("a/b.c"))
         for n in ["../a", "owner/..", "foo/b?ref=123", "x/y/z", "x/a\n", "foo/--\nbar"]:
@@ -40,7 +57,7 @@ class Tests(unittest.TestCase):
                 row["license"] == "MITNC", row["events"][-1]["type"] != "Left"
             )
             for e in row["events"]:
-                self.assertRegex(e["sha"], r"^[0-9a-f]{40}$")
+                self.assertRegex(e["sha"], COMMIT_ID)
                 self.assertTrue(ROOT.fullmatch(e["path"]))
 
     @patch("verify.api")
@@ -93,6 +110,7 @@ class Tests(unittest.TestCase):
             data = Path(folder) / "data.json"
             queue = Path(folder) / "queue.json"
             row = json.loads(DATA.read_text())["repositories"][0]
+            row.pop("attempted", None)
             row["checked"] = "2020-01-01T00:00:00Z"
             data.write_text(json.dumps({"repositories": [row]}))
             queue.write_text(json.dumps({"pending": ["org/older"], "recent": {}}))
