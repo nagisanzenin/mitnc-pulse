@@ -2,7 +2,7 @@
 
 A public timeline of GitHub projects adopting, changing, or leaving [MITNC-1.0](https://github.com/the-shop/mitnc).
 
-[Dashboard](https://nagisanzenin.github.io/mitnc-pulse/) · [Explore](https://nagisanzenin.github.io/mitnc-pulse/#explore) · [RSS](https://nagisanzenin.github.io/mitnc-pulse/feed.xml) · [JSON](https://nagisanzenin.github.io/mitnc-pulse/api/v1.json)
+[Dashboard](https://nagisanzenin.github.io/mitnc-pulse/) · [Activity](https://nagisanzenin.github.io/mitnc-pulse/#live) · [RSS](https://nagisanzenin.github.io/mitnc-pulse/feed.xml) · [JSON](https://nagisanzenin.github.io/mitnc-pulse/api/v1.json)
 
 Independent community project. Coverage is partial. Scheduled scans run in batches, with possible delays from GitHub indexing and Actions.
 
@@ -28,6 +28,8 @@ These examples describe specific commits. A project's current license may differ
 See the [delivery plan and operating budget](PLAN.md). To suggest a test case, open an issue with a public repository URL, commit link, and the classification you expect.
 
 ## Activity and rankings
+
+Overview sums the last sampled GitHub star counts of all active non-fork repositories. A person who starred several projects contributes a star to each. Select **Total stars** for the ranked breakdown. In Activity, enable **Latest per repo** to see a single current record for each project. Existing Explore links open that view.
 
 The [activity feed](https://nagisanzenin.github.io/mitnc-pulse/#live) and RSS use discovery time so a backfilled or future-dated commit cannot stay pinned at the top. Choose Latest commit to inspect repository history. The [rankings](https://nagisanzenin.github.io/mitnc-pulse/#rankings) compare active repositories by stars and [owners by project count](https://nagisanzenin.github.io/mitnc-pulse/#rankings?by=owners). See the [design guidelines](DESIGN.md).
 

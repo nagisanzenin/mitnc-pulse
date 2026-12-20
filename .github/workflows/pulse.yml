@@ -38,9 +38,10 @@ jobs:
           git add docs/api/v1.json queue.json
           git diff --cached --quiet || git commit -m "Refresh verified snapshot"
           git push origin HEAD:main
+      - run: python3 stage.py
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: docs
+          path: _site
           retention-days: 1
   deploy:
     needs: snapshot

@@ -117,8 +117,10 @@ function bars(pairs, key = "prev") {
 }
 function overview() {
   const migrated = active.filter((r) => r.last.type === "Migrated");
+  const totalStars = active.reduce((sum, r) => sum + r.stars, 0);
   const stats = [
     ["Active repositories", active.length, "Verified root licenses", "active"],
+    ["Total stars", totalStars, "Across active repos", "rankings"],
     ["Migrated", migrated.length, "From another license", "migrations"],
     [
       "Born MITNC",
@@ -153,7 +155,7 @@ function overview() {
   $("#period").onchange = chart;
   chart();
 }
-function explore() {
+function activity() {
   const live = page === "live";
   const args = params();
   const from = Number(args.get("from")),
@@ -170,7 +172,7 @@ function explore() {
     : owner
       ? "Active repositories owned by " + esc(owner)
       : live
-        ? "New discoveries first. Select a time to view the commit on GitHub."
+        ? "Search repositories or browse license changes as Pulse detects them."
         : activeOnly
           ? "Currently verified MITNC projects."
           : "Search by project name, owner, or GitHub URL.";
@@ -202,7 +204,7 @@ function explore() {
           Date.parse(e.date) >= from &&
           Date.parse(e.date) < from + step,
       );
-    if (live) return r.events;
+    if (live) return $("#latest")?.checked ? [r.last] : r.events;
     if (page === "last-day") {
       const elapsed = Date.parse(data.updated) - Date.parse(r.last.date);
       return r.license === "MITNC" && elapsed >= 0 && elapsed < 86400000
@@ -219,18 +221,17 @@ function explore() {
   }
   const preset = { new: "Born", migrations: "Migrated" }[page];
   main.innerHTML =
-    (custom
-      ? intro(...custom)
-      : intro(live ? "Activity feed" : "Explore repositories", description)) +
-    `${live ? `<div class="tools"><span id="checked" aria-live="polite">Snapshot ${new Date(data.updated).toLocaleTimeString()}</span><a href="feed.xml">RSS ↗</a><button id="refresh">↻ Refresh</button></div>` : ""}${page === "migrations" ? migrationMap() : ""}<div class="filters"><input type="search" aria-label="Repository" placeholder="Search owner/repository…"><select id="kind" aria-label="Event">${options(["All events", ...Object.keys(colors)])}</select><select id="lang" aria-label="Language">${options(["All languages", ...new Set(all.map((r) => r.language).sort())])}</select><select id="prev" aria-label="Previous license">${options(["All origins", ...new Set(all.flatMap((r) => r.events.map((e) => e.previous)).sort())])}</select>
+    (custom ? intro(...custom) : intro("Activity", description)) +
+    `${live ? `<div class="tools"><span id="checked" aria-live="polite">Snapshot ${new Date(data.updated).toLocaleTimeString()}</span><a href="feed.xml">RSS ↗</a><button id="refresh">↻ Refresh</button></div>` : ""}${page === "migrations" ? migrationMap() : ""}<div class="filters"><input type="search" aria-label="Repository" placeholder="Search repo, owner or GitHub URL…"><select id="kind" aria-label="Event">${options(["All events", ...Object.keys(colors)])}</select><select id="lang" aria-label="Language">${options(["All languages", ...new Set(all.map((r) => r.language).sort())])}</select><select id="prev" aria-label="Previous license">${options(["All origins", ...new Set(all.flatMap((r) => r.events.map((e) => e.previous)).sort())])}</select>
  <select id="order" aria-label="Sort by">${options(live && !windowed ? ["Recently detected", "Most stars", "Oldest commit", "Latest commit"] : ["Newest", "Most stars", "Oldest"])}</select></div>
- <div class="row"><div><small id="total"></small> · <a id="reset" href="${live ? "#live" : "#explore"}">Reset</a></div><label><input id="forks" type="checkbox"> Include forks</label></div><div id="results" style="margin-top:12px"></div>`;
+ <div class="row filter-summary"><div><small id="total"></small> · <a id="reset" href="#live">Reset</a></div><div class="filter-options">${live && !windowed ? '<label><input id="latest" type="checkbox"> Latest per repo</label>' : ""}<label><input id="forks" type="checkbox"> Include forks</label></div></div><div id="results" style="margin-top:12px"></div>`;
   $("#reset").onclick = (e) => {
     if (location.hash === e.currentTarget.hash) {
       e.preventDefault();
       render();
     }
   };
+  if ($("#latest")) $("#latest").checked = args.get("latest") === "1";
   if (preset) $("#kind").value = preset;
   for (const key of ["prev", "kind", "lang"])
     if (
@@ -266,10 +267,13 @@ function explore() {
             : ($("#order").selectedIndex === 2 ? 1 : -1) *
               byCommit(a.e).localeCompare(byCommit(b.e)),
       );
-    $("#total").textContent = fmt(view.length) + " results";
+    const unit = live && !$("#latest")?.checked ? "event" : "repo";
+    $("#total").textContent =
+      fmt(view.length) + " " + unit + (view.length === 1 ? "" : "s");
     $("#results").innerHTML =
       table(view.slice(0, limit)) +
       (view.length > limit ? '<button id="more">Load more</button>' : "");
+    if ($("#clear-empty")) $("#clear-empty").onclick = $("#reset").onclick;
     if ($("#more"))
       $("#more").onclick = () => {
         limit += 50;
@@ -277,7 +281,17 @@ function explore() {
       };
   }
   refreshView = filter;
-  main.oninput = () => {
+  main.oninput = (event) => {
+    if (event.target.id === "latest") {
+      const current = params();
+      if (event.target.checked) current.set("latest", "1");
+      else current.delete("latest");
+      history.replaceState(
+        null,
+        "",
+        "#live" + (current.size ? "?" + current : ""),
+      );
+    }
     limit = 25;
     filter();
   };
@@ -291,7 +305,7 @@ function details(r) {
   }
   const url = base + "#repo/" + r.name,
     badge = base + "badges/" + r.id + ".svg";
-  main.innerHTML = `<a href="#explore">← Explore</a><section class="panel box"><h1>${r.name}</h1>
+  main.innerHTML = `<a href="#live">← Activity</a><section class="panel box"><h1>${r.name}</h1>
  <p>${esc(r.language)} · ☆ ${fmt(r.stars)} · ${r.fork ? "Fork · " : ""}Last verified ${date(r.checked)} ${r.stale ? "· Recheck pending" : ""}</p>
  ${starDetail(r)}
  <h2>${r.license === "MITNC" ? "MITNC-1.0 verified" : "No longer verified as MITNC"}</h2>
@@ -375,7 +389,22 @@ function render() {
   refreshView = null;
   limit = 25;
   const [route, ...path] = location.hash.slice(1).split("?")[0].split("/");
-  page = route || "overview";
+  if (route === "explore") {
+    const args = params();
+    args.set("latest", "1");
+    history.replaceState(null, "", "#live?" + args);
+  }
+  page = route === "explore" ? "live" : route || "overview";
+  document.title =
+    (page === "trending"
+      ? "Trending"
+      : page === "rankings"
+        ? "Rankings"
+        : page === "data"
+          ? "Data & API"
+          : page === "overview"
+            ? "Overview"
+            : "Activity") + " · MITNC Pulse";
   document
     .querySelectorAll("nav a")
     .forEach((a) =>
@@ -392,7 +421,7 @@ function render() {
               "migrations",
               "repo",
             ].includes(page)
-              ? "explore"
+              ? "live"
               : page),
       ),
     );
@@ -408,14 +437,13 @@ function render() {
       "all-time",
       "migrated",
       "last-day",
-      "explore",
       "active",
       "live",
       "migrations",
       "new",
     ].includes(page)
   )
-    explore();
+    activity();
   else overview();
   window.scrollTo(0, 0);
 }
@@ -447,7 +475,7 @@ function migrationMap() {
   return `<section class="panel box"><h2>Active license migrations</h2><svg style="display:block;width:100%;max-width:740px;margin:12px auto" viewBox="0 0 645 ${h}" role="group" aria-label="${total} active migrations to MITNC">${flows}<rect x="500" y="${h * 0.2}" width="7" height="${h * 0.6}" fill="#123e36"/><text x="524" y="${h / 2 + 5}" font-size="17" font-weight="bold">MITNC · ${total}</text></svg></section>`;
 }
 
-const filterLink = (key, value, route = "explore") =>
+const filterLink = (key, value, route = "live") =>
   `#${route}?${key}=${encodeURIComponent(value)}`;
 const params = () => new URLSearchParams(location.hash.split("?")[1] || "");
 const ownerOf = (r) => r.name.split("/")[0];
@@ -460,7 +488,7 @@ const repoName = (r) =>
   `<div class="name">${avatar(r)}<div><a class="owner" href="${filterLink("owner", ownerOf(r), "active")}">${ownerOf(r)}</a> / <a class="repo" href="#repo/${r.name}">${r.name.split("/")[1]}</a> <a class="external" aria-label="Open ${r.name} on GitHub" href="${gh + r.name}">↗</a></div></div>`;
 function table(items) {
   if (!items.length)
-    return '<p class="panel box">No matches. <a href="#explore">Clear all filters</a> or submit a repository.</p>';
+    return '<p class="panel box">No matches. <a href="#live" id="clear-empty">Clear all filters</a> or submit a repository.</p>';
   const discoveries =
     page === "overview" ||
     (page === "live" &&
@@ -509,7 +537,7 @@ function rankings() {
    rankedOwners.slice(0, 5).map((o) => [ownerOf(o.r), o.n]),
    "owner",
  )}</section>
- <section class="panel box"><div class="row"><h2>Languages</h2><a href="#active">Explore →</a></div>${bars(sorted(count(rows, (r) => r.language)).slice(0, 5), "lang")}</section></div>
+ <section class="panel box"><div class="row"><h2>Languages</h2><a href="#active">View repos →</a></div>${bars(sorted(count(rows, (r) => r.language)).slice(0, 5), "lang")}</section></div>
  <div class="row section"><div class="segments"><a href="#rankings" class="${byOwner ? "" : "chosen"}">Repos by stars</a><a href="#rankings?by=owners" class="${byOwner ? "chosen" : ""}">Owners by repos</a></div><span class="muted wide">${fmt(byOwner ? rankedOwners.length : rows.length)} ranked</span></div>
  <div id="ranking-list"></div>`;
   const summaries = $(".rank-grid");

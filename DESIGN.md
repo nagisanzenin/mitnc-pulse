@@ -7,8 +7,7 @@ A reader should be able to move from a count to the projects behind it, then ope
 | Surface | Primary question | Interaction |
 | --- | --- | --- |
 | [Overview](https://nagisanzenin.github.io/mitnc-pulse/) | How many projects use MITNC now? | Select a metric, previous license or time bucket to inspect its records. |
-| [Activity](https://nagisanzenin.github.io/mitnc-pulse/#live) | What did Pulse find recently? | Sort by detection or commit time. Open the timestamp for evidence. |
-| [Explore](https://nagisanzenin.github.io/mitnc-pulse/#explore) | Which projects match my criteria? | Search, filter, reset, and follow a repository to its history. |
+| [Activity](https://nagisanzenin.github.io/mitnc-pulse/#live) | What did Pulse find recently? | Search and filter the feed, or choose Latest per repo. Sort by detection or commit time. Open the timestamp for evidence. |
 | [Rankings](https://nagisanzenin.github.io/mitnc-pulse/#rankings) | Which projects have the most stars? Which owners have the most projects? | Switch between repositories and owners. Drill into an owner's projects. |
 | [Data](https://nagisanzenin.github.io/mitnc-pulse/#data) | How was a record verified? | Inspect the method, JSON snapshot and RSS feed. |
 
