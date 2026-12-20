@@ -1,7 +1,7 @@
 {
   "errors": 0,
   "pending": 0,
-  "processed": 3,
+  "processed": 6,
   "repositories": [
     {
       "checked": "2026-12-20T07:51:58Z",
@@ -441,6 +441,29 @@
       "stars": 3
     },
     {
+      "checked": "2026-12-20T08:36:01Z",
+      "events": [
+        {
+          "date": "2026-12-20T08:34:41Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T08:36:01Z",
+          "sha": "8949b0362f866c445f7220f7b5ceea7832adb8a3",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "8949b0362f866c445f7220f7b5ceea7832adb8a3",
+      "id": 93270451,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "bharatsingh430/web-image-crawler",
+      "owner": 5914754,
+      "path": "LICENSE",
+      "stars": 16
+    },
+    {
       "checked": "2026-12-20T06:16:19Z",
       "events": [
         {
@@ -577,6 +600,29 @@
       "owner": 31397353,
       "path": "LICENSE",
       "stars": 0
+    },
+    {
+      "checked": "2026-12-20T08:36:01Z",
+      "events": [
+        {
+          "date": "2026-12-20T08:34:59Z",
+          "path": "LICENSE",
+          "previous": "Apache-2.0",
+          "seen": "2026-12-20T08:36:01Z",
+          "sha": "a5dce0dc785537a47b82cf61ef49a997eff25b38",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "a5dce0dc785537a47b82cf61ef49a997eff25b38",
+      "id": 111315563,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "bharatsingh430/snip",
+      "owner": 5914754,
+      "path": "LICENSE",
+      "stars": 171
     },
     {
       "checked": "2026-12-20T06:16:26Z",
@@ -19485,6 +19531,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T08:36:01Z",
+      "events": [
+        {
+          "date": "2026-12-20T08:34:23Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T08:36:01Z",
+          "sha": "124977db82577af985c9eae4e0d67d462ec6fa1e",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "124977db82577af985c9eae4e0d67d462ec6fa1e",
+      "id": 1326194383,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "ggg123124/vrchat-assistant",
+      "owner": 16120345,
+      "path": "LICENSE",
+      "stars": 30
+    },
+    {
       "checked": "2026-12-20T08:26:21Z",
       "events": [
         {
@@ -23096,6 +23165,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T08:36:01Z",
+      "events": [
+        {
+          "date": "2026-12-20T08:34:20Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T08:36:01Z",
+          "sha": "17f31957e9c56ceaf780eaf497f5d39f76b0feb8",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "17f31957e9c56ceaf780eaf497f5d39f76b0feb8",
+      "id": 1384952284,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "nixi-agent/vrchat-livetranslate",
+      "owner": 307900770,
+      "path": "LICENSE",
+      "stars": 23
+    },
+    {
       "checked": "2026-12-20T08:11:27Z",
       "events": [
         {
@@ -24727,6 +24819,29 @@
       "owner": 175226580,
       "path": "LICENSE",
       "stars": 0
+    },
+    {
+      "checked": "2026-12-20T08:36:01Z",
+      "events": [
+        {
+          "date": "2026-12-20T08:34:25Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T08:36:01Z",
+          "sha": "a09fb4687a0c10bd2b6615a75fc3101a3576700c",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "a09fb4687a0c10bd2b6615a75fc3101a3576700c",
+      "id": 1417772908,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "vita-recomps/vita-recomp-kit",
+      "owner": 340947718,
+      "path": "LICENSE",
+      "stars": 2
     },
     {
       "checked": "2026-12-20T08:11:07Z",
@@ -37333,7 +37448,7 @@
       "stars": 0
     }
   ],
-  "search": "2026-12-20T08:30:57Z",
-  "updated": "2026-12-20T08:30:59Z",
+  "search": "2026-12-20T08:35:59Z",
+  "updated": "2026-12-20T08:36:01Z",
   "warnings": []
 }
