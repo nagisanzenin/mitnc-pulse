@@ -1,7 +1,7 @@
 {
   "errors": 0,
   "pending": 0,
-  "processed": 28,
+  "processed": 3,
   "repositories": [
     {
       "checked": "2026-12-20T07:51:58Z",
@@ -6030,6 +6030,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T08:30:59Z",
+      "events": [
+        {
+          "date": "2026-12-20T08:28:02Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T08:30:59Z",
+          "sha": "8195ec136baef545ff802ee22dae71cf0355cd78",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "8195ec136baef545ff802ee22dae71cf0355cd78",
+      "id": 837343486,
+      "language": "Rust",
+      "license": "MITNC",
+      "name": "cango91/file-bundle",
+      "owner": 26271596,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T07:56:50Z",
       "events": [
         {
@@ -8211,6 +8234,29 @@
       "license": "MITNC",
       "name": "Roland4396/AlignFL",
       "owner": 132747020,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T08:30:59Z",
+      "events": [
+        {
+          "date": "2026-12-20T08:28:02Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T08:30:59Z",
+          "sha": "5f17015ed6c078ed9752989d7939e1c0ae5834cf",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "5f17015ed6c078ed9752989d7939e1c0ae5834cf",
+      "id": 1043448054,
+      "language": "Kotlin",
+      "license": "MITNC",
+      "name": "cango91/Detracktor",
+      "owner": 26271596,
       "path": "LICENSE",
       "stars": 0
     },
@@ -35792,6 +35838,29 @@
       "stars": 8
     },
     {
+      "checked": "2026-12-20T08:30:59Z",
+      "events": [
+        {
+          "date": "2026-12-20T08:28:02Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T08:30:59Z",
+          "sha": "1ed5a3d5f86f1ffa7499e418000ff502dcdf6866",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "1ed5a3d5f86f1ffa7499e418000ff502dcdf6866",
+      "id": 1499620277,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "cango91/llm-wiki-template",
+      "owner": 26271596,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T07:51:39Z",
       "events": [
         {
@@ -37264,7 +37333,7 @@
       "stars": 0
     }
   ],
-  "search": "2026-12-20T08:26:18Z",
-  "updated": "2026-12-20T08:26:28Z",
+  "search": "2026-12-20T08:30:57Z",
+  "updated": "2026-12-20T08:30:59Z",
   "warnings": []
 }
