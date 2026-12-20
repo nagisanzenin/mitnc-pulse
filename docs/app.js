@@ -325,7 +325,8 @@ function methodology() {
  <p>${tag("Added")} No supported root file in the parent. This makes no claim about earlier licensing.</p>
  <p>${tag("Unknown")} MITNC is verified but the previous terms are unclear.</p>
  <p>${tag("Left")} A later check found a replacement or removal. An inaccessible repository retains its last known status and is flagged for recheck.</p>
- <h2>Coverage limits</h2><p>Counts reflect last verified states, excluding forks. Owner IDs count accounts, not individuals. Activity uses commit timestamps in UTC. Search indexing, result caps, alternate filenames, and changes between checks can leave gaps. Historical discovery starts with the most recent adoption. MITNC is source-available. This tracker provides evidence, not legal advice.</p><a href="${project}/issues/new">Report a correction ↗</a></section>`;
+  <h2>Coverage limits</h2><p>Counts reflect last verified states, excluding forks. Owner IDs count accounts, not individuals. Activity uses commit timestamps in UTC. Search indexing, result caps, alternate filenames, and changes between checks can leave gaps. Historical discovery starts with the most recent adoption. MITNC is source-available. This tracker provides evidence, not legal advice.</p>
+  <h2>Traffic</h2><p>Page visits are counted with Cloudflare Web Analytics, without cookies.</p><a href="${project}/issues/new">Report a correction ↗</a></section>`;
 }
 $("#submit").onclick = () => {
   $("#panel").innerHTML =

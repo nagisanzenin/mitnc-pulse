@@ -204,6 +204,11 @@ class Tests(unittest.TestCase):
                 image = ET.fromstring(svg(key, n))
                 self.assertIn(f"{n:,}", image.attrib["aria-label"])
 
+    def test_analytics_beacon(self):
+        html = (DATA.parent.parent / "index.html").read_text()
+        self.assertIn("https://static.cloudflareinsights.com/beacon.min.js", html)
+        self.assertIn("data-cf-beacon=", html)
+
     def test_lifetime_counts(self):
         from metrics import metrics
 
