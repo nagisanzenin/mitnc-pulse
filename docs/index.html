@@ -9,6 +9,17 @@
       content="Follow verified MITNC license changes on public GitHub repositories. Explore the commits, migrations and new projects."
     />
     <link rel="icon" href="pulse.svg" />
+    <script>
+      (() => {
+        let theme = matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+        try {
+          theme = localStorage.getItem("pulse-theme") || theme;
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <link rel="stylesheet" href="style.css" />
     <link rel="alternate" type="application/rss+xml" href="feed.xml" />
     <script defer src="app.js"></script>
@@ -22,12 +33,35 @@
         >
         <nav>
           <a href="#overview">Overview</a><a href="#live">Activity</a
-          ><a href="#explore">Explore</a><a href="#rankings">Rankings</a
-          ><a href="#data">Data &amp; API</a>
+          ><a href="#explore">Explore</a><a href="#trending">Trending</a
+          ><a href="#rankings">Rankings</a><a href="#data">Data &amp; API</a>
         </nav>
-        <button id="submit">＋ Submit repo</button>
+        <div class="top-actions">
+          <button id="theme" aria-label="Toggle theme">
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+              <g class="sun">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+                />
+              </g>
+            </svg></button
+          ><button id="submit">＋ Submit repo</button>
+        </div>
       </div>
     </header>
+    <div id="feed-notice" role="status" hidden></div>
     <main class="wrap" id="main">
       <p role="status">Loading the latest snapshot…</p>
     </main>

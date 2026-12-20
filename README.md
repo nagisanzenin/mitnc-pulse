@@ -80,3 +80,11 @@ The [methodology](https://nagisanzenin.github.io/mitnc-pulse/#data) explains evi
 - **Unique owners** counts distinct GitHub account IDs, including organizations, among active projects.
 
 The [active repository badge](https://nagisanzenin.github.io/mitnc-pulse/badges/repositories.svg) remains available separately. Backfills, delayed scans and GitHub image caching can affect the values shown.
+
+## Trending and appearance
+
+[Trending over 24 hours](https://nagisanzenin.github.io/mitnc-pulse/#trending) and [over 7 days](https://nagisanzenin.github.io/mitnc-pulse/#trending?window=7d) rank active non-fork projects by positive net change in GitHub stars. The baseline is the last observed count at or before the window boundary, or the first available observation for newer histories. A project needs a recent sample. Stale entries are excluded. Initial counts come from the project's existing snapshots. The results capture changes between samples. They cannot reconstruct activity before tracking began.
+
+The collector refreshes up to 150 star counts per scan in three batches, prioritizing the 25 most starred projects and rotating the remaining slots by oldest measurement. In the API, `starsChecked` records the latest sample and `starHistory` stores timestamp/count pairs for the baseline and subsequent changes. No stargazer identities are stored.
+
+The theme follows the operating system until the reader saves a preference using the header button. The Activity feed highlights newly discovered events and honors reduced motion.

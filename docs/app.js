@@ -293,6 +293,7 @@ function details(r) {
     badge = base + "badges/" + r.id + ".svg";
   main.innerHTML = `<a href="#explore">← Explore</a><section class="panel box"><h1>${r.name}</h1>
  <p>${esc(r.language)} · ☆ ${fmt(r.stars)} · ${r.fork ? "Fork · " : ""}Last verified ${date(r.checked)} ${r.stale ? "· Recheck pending" : ""}</p>
+ ${starDetail(r)}
  <h2>${r.license === "MITNC" ? "MITNC-1.0 verified" : "No longer verified as MITNC"}</h2>
  <div class="actions"><a class="button" href="${gh + r.name}">GitHub ↗</a>${r.path ? `<a class="button" href="${gh + r.name}/blob/${r.head}/${r.path}">License evidence ↗</a>` : ""}<button id="share">Download share card</button></div>
  <h3>README badge</h3><img src="${badge}" alt="MITNC status"><pre id="markdown">[![MITNC Pulse](${badge})](${url})</pre><button id="copy">Copy Markdown</button></section>
@@ -344,6 +345,7 @@ function methodology() {
  <p>${tag("Added")} No supported root file in the parent. This makes no claim about earlier licensing.</p>
  <p>${tag("Unknown")} MITNC is verified but the previous terms are unclear.</p>
  <p>${tag("Left")} A later check found a replacement or removal. An inaccessible repository retains its last known status and is flagged for recheck.</p>
+  <h2>Trending</h2><p>We take periodic snapshots of GitHub star counts and rank active projects by positive net change. Forks and projects marked stale are excluded. For each window we compare the most recent sample with the last known count at the start of the window, or the first available sample if history is shorter. Click a repository for its measurement times. Star counts are refreshed in batches, so not every project is sampled on every run.</p>
   <h2>Coverage limits</h2><p>Counts reflect last verified states, excluding forks. Owner IDs count accounts, not individuals. The activity feed and RSS use detection time. The chart uses commit time in UTC. If a commit is dated after the snapshot, the list uses detection time for sorting and flags clock skew. Search indexing, result caps, alternate filenames, and changes between checks can leave gaps. Historical discovery starts with the most recent adoption. MITNC is source-available. This tracker provides evidence, not legal advice.</p>
   <h2>Traffic</h2><p>Page visits are counted with Cloudflare Web Analytics, without cookies.</p><a href="${project}/issues/new">Report a correction ↗</a></section>`;
 }
@@ -368,6 +370,7 @@ $("#submit").onclick = () => {
 function render() {
   if (!data) return;
   dialog.close();
+  $("#feed-notice").hidden = true;
   main.oninput = null;
   refreshView = null;
   limit = 25;
@@ -399,6 +402,7 @@ function render() {
     );
   else if (page === "data") methodology();
   else if (page === "rankings") rankings();
+  else if (page === "trending") trending();
   else if (
     [
       "all-time",
@@ -471,7 +475,7 @@ function table(items) {
         !discoveries && Date.parse(time) > Date.parse(data.updated);
       const when = future ? "Clock skew" : age(time);
       const title = `Commit ${date(e.date)} · Detected ${date(seen(e))} · ${e.sha}`;
-      return `<tr><td><div class="identity">${ranked ? `<strong class="rank">${i + 1}</strong>` : ""}${repoName(r)}</div>${r.stale ? "<small>Recheck pending</small>" : ""}${r.fork ? "<small>Fork</small>" : ""}</td>
+      return `<tr data-event="${eventKey(r, e)}"><td><div class="identity">${ranked ? `<strong class="rank">${i + 1}</strong>` : ""}${repoName(r)}</div>${r.stale ? "<small>Recheck pending</small>" : ""}${r.fork ? "<small>Fork</small>" : ""}</td>
   <td><a href="${filterLink("kind", e.type, "live")}">${tag(e.type)}</a><small class="compact"> ${ranked ? "☆ " + fmt(r.stars) : e.type === "Migrated" ? "from " + esc(e.previous) : ""}</small></td>
   <td class="wide">${e.previous === "None" ? "—" : `<a href="${filterLink("prev", e.previous, "live")}">${esc(e.previous)}</a>`}</td>
   <td class="hide"><a href="${filterLink("lang", r.language)}">${esc(r.language)}</a></td>
@@ -579,6 +583,7 @@ async function load(force = false) {
     if (latest && next.updated < latest.updated)
       throw Error("Snapshot is still publishing");
     if (data && next.updated < data.updated) return;
+    const previous = first ? null : rememberFeed();
     data = next;
     failed = false;
     all = data.repositories.map((r) => ({ ...r, last: r.events.at(-1) }));
@@ -591,6 +596,15 @@ async function load(force = false) {
           seen(b.e).localeCompare(seen(a.e)) ||
           byCommit(b.e).localeCompare(byCommit(a.e)),
       );
+    if (previous && page === "live" && scrollY > 200) {
+      const arrivals = events.filter(
+        ({ r, e }) => !previous.known.has(eventKey(r, e)),
+      ).length;
+      limit = Math.min(
+        all.reduce((n, r) => n + r.events.length, 0),
+        limit + arrivals,
+      );
+    }
     if (first) render();
     else if (page === "overview") {
       const period = $("#period").value;
@@ -599,6 +613,7 @@ async function load(force = false) {
       chart();
     } else if (refreshView) refreshView();
     else if (page === "rankings") rankings();
+    else if (page === "trending") trending();
     else if (page === "data") methodology();
     else if (
       page === "repo" &&
@@ -610,6 +625,7 @@ async function load(force = false) {
           (r) => r.name.toLowerCase() === location.hash.slice(6).toLowerCase(),
         ),
       );
+    animateFeed(previous);
   } catch (e) {
     failed = true;
     console.error(e);
@@ -628,6 +644,192 @@ async function load(force = false) {
         "Snapshot " + new Date(data.updated).toLocaleTimeString();
   }
 }
+function setTheme(dark, save = false) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  const el = $("#theme");
+  const title = dark ? "Switch to light mode" : "Switch to dark mode";
+  el.title = title;
+  el.setAttribute("aria-label", title);
+  if (save)
+    try {
+      localStorage.setItem("pulse-theme", dark ? "dark" : "light");
+    } catch {}
+}
+setTheme(document.documentElement.dataset.theme === "dark");
+$("#theme").onclick = () =>
+  setTheme(document.documentElement.dataset.theme !== "dark", true);
+matchMedia("(prefers-color-scheme: dark)").addEventListener(
+  "change",
+  (event) => {
+    try {
+      if (!localStorage.getItem("pulse-theme")) setTheme(event.matches);
+    } catch {}
+  },
+);
+
+function movers(hours) {
+  const end = Date.parse(data.updated),
+    start = end - hours * 3600000;
+  return active
+    .flatMap((r) => {
+      if (!r.starHistory?.length || r.stale) return [];
+      const sample = Date.parse(r.starsChecked);
+      if (!(sample > start && sample <= end)) return [];
+      const history = r.starHistory;
+      const base =
+        history.findLast((p) => Date.parse(p[0]) <= start) || history[0];
+      const gain = r.stars - base[1];
+      if (gain <= 0) return [];
+      return [{ r, gain, base, partial: Date.parse(base[0]) > start }];
+    })
+    .sort(
+      (a, b) =>
+        b.gain - a.gain ||
+        b.r.stars - a.r.stars ||
+        a.r.name.localeCompare(b.r.name),
+    );
+}
+function trending() {
+  const week = params().get("window") === "7d";
+  const hours = week ? 168 : 24;
+  const rows = movers(hours);
+  const total = rows.reduce((n, x) => n + x.gain, 0);
+  const earliest = active.reduce(
+    (t, r) => Math.min(t, Date.parse(r.starHistory?.[0][0] || r.checked)),
+    Date.parse(data.updated),
+  );
+  const partial = Date.parse(data.updated) - earliest < hours * 3600000;
+  const range = week ? "7d" : "24h";
+  const languages = [...new Set(rows.map((x) => x.r.language))].sort();
+  const language = $("#trend-lang")?.value;
+  main.innerHTML =
+    intro(
+      "Trending",
+      "Active MITNC projects ranked by net GitHub stars gained.",
+    ) +
+    `<div class="row section trend-controls"><div class="segments" aria-label="Trending period"><a class="${week ? "" : "chosen"}" href="#trending">24 hours</a><a class="${week ? "chosen" : ""}" href="#trending?window=7d">7 days</a></div>
+ <select id="trend-lang" aria-label="Filter trending by language">${options(["All languages", ...languages])}</select></div>
+ <section class="trend-summary box"><div><small>Rising projects</small><b>${fmt(rows.length)}</b></div><div><small>Stars gained by risers</small><b>+${fmt(total)}</b></div><div><small>${partial ? "Partial history" : "Rolling window"}</small><strong>${partial ? "Since " + date(earliest) : week ? "Last 7 days" : "Last 24 hours"}</strong><a href="#data">How it works →</a></div></section>
+ <p class="coverage">${partial ? "Pulse has less than " + (week ? "7 days" : "24 hours") + " of data. Both windows can show the same results. " : ""}Each comparison starts at the window boundary or the first available sample. Times are local.</p>
+ <div id="trends"></div>`;
+  if (languages.includes(language)) $("#trend-lang").value = language;
+  function draw() {
+    const filtered = rows.filter(
+      (x) =>
+        !$("#trend-lang").selectedIndex ||
+        x.r.language === $("#trend-lang").value,
+    );
+    $("#trends").innerHTML = filtered.length
+      ? `<div class="table box"><table class="trend-table"><thead><tr><th>Rank · Repository</th><th class="hide">Language</th><th class="wide">Measured from</th><th>Stars</th><th>Gain · ${range}</th></tr></thead><tbody>${filtered
+          .slice(0, limit)
+          .map(({ r, gain, base, partial }, i) => {
+            const start = partial
+              ? Date.parse(base[0])
+              : Date.parse(data.updated) - hours * 3600000;
+            return `<tr><td><div class="identity"><strong class="rank">${i + 1}</strong>${repoName(r)}</div></td>
+ <td class="hide"><a href="${filterLink("lang", r.language, "active")}">${esc(r.language)}</a></td>
+ <td class="wide"><small title="Baseline ${fmt(base[1])} stars · Sampled ${date(base[0])}">${date(start)}</small></td>
+ <td><a class="stars" href="${gh + r.name}/stargazers">☆ ${fmt(r.stars)}</a></td>
+ <td><a class="gain" href="#repo/${r.name}" title="${fmt(base[1])} → ${fmt(r.stars)} stars · Checked ${date(r.starsChecked)}">↗ +${fmt(gain)}</a></td></tr>`;
+          })
+          .join("")}</tbody></table></div>` +
+        (filtered.length > limit ? '<button id="more">Load more</button>' : "")
+      : '<p class="panel box">No measured increases yet. Check back after another star sample.</p>';
+    if ($("#more"))
+      $("#more").onclick = () => {
+        limit += 50;
+        draw();
+      };
+  }
+  $("#trend-lang").onchange = () => {
+    limit = 25;
+    draw();
+  };
+  draw();
+}
+function starDetail(r) {
+  const sample = r.starsChecked || r.checked;
+  const lines = [24, 168]
+    .map((h) => {
+      const cutoff = Date.parse(data.updated) - h * 3600000;
+      const history = r.starHistory || [];
+      const base =
+        history.findLast((p) => Date.parse(p[0]) <= cutoff) || history[0];
+      if (!base || Date.parse(sample) <= cutoff || sample === base[0])
+        return "";
+      const gain = r.stars - base[1];
+      return `<span><a href="#trending${h === 24 ? "" : "?window=7d"}">${h === 24 ? "24h" : "7d"}</a> · ${gain > 0 ? "+" : ""}${fmt(gain)} since ${date(Math.max(Date.parse(base[0]), cutoff))}</span>`;
+    })
+    .join("");
+  return `<div class="star-info"><small>Stars checked ${date(sample)}</small>${lines}</div>`;
+}
+const eventKey = (r, e) => r.id + "-" + e.sha;
+function rememberFeed() {
+  if (!["overview", "live"].includes(page)) return;
+  const known = new Set(
+    all.flatMap((r) => r.events.map((e) => eventKey(r, e))),
+  );
+  const positions = new Map(
+    Array.from(main.querySelectorAll("tr[data-event]"), (row) => [
+      row.dataset.event,
+      row.getBoundingClientRect().top,
+    ]),
+  );
+  return { known, positions };
+}
+function animateFeed(previous) {
+  if (!previous) return;
+  const rows = [...main.querySelectorAll("tr[data-event]")];
+  const fresh = rows.filter((row) => !previous.known.has(row.dataset.event));
+  if (!fresh.length) return;
+  const notice = $("#feed-notice");
+  if (notice) {
+    const arrivals = (page === "live" ? view : events).filter(
+      ({ r, e }) => !previous.known.has(eventKey(r, e)),
+    ).length;
+    notice.textContent = `${fmt(arrivals)} new ${arrivals === 1 ? "event" : "events"}`;
+    notice.hidden = false;
+    setTimeout(() => {
+      notice.hidden = true;
+    }, 12000);
+  }
+  const anchor = rows.find(
+    (row) =>
+      previous.positions.get(row.dataset.event) >= 0 &&
+      previous.positions.get(row.dataset.event) < innerHeight,
+  );
+  if (anchor && scrollY > 200) {
+    window.scrollBy(
+      0,
+      anchor.getBoundingClientRect().top -
+        previous.positions.get(anchor.dataset.event),
+    );
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (const row of rows) {
+    const top = row.getBoundingClientRect().top;
+    const delta = previous.positions.get(row.dataset.event) - top;
+    if (
+      Number.isFinite(delta) &&
+      Math.abs(delta) > 1 &&
+      top < innerHeight &&
+      top > -100
+    ) {
+      row.animate(
+        [
+          { transform: `translateY(${Math.max(-60, Math.min(60, delta))}px)` },
+          { transform: "translateY(0)" },
+        ],
+        { duration: 340, easing: "ease-out" },
+      );
+    }
+  }
+  fresh.forEach((row, i) => {
+    row.classList.add("arriving");
+    row.style.animationDelay = Math.min(i, 7) * 45 + "ms";
+  });
+}
+
 window.onhashchange = render;
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) load();

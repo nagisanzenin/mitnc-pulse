@@ -32,3 +32,13 @@ A reader should be able to move from a count to the projects behind it, then ope
 At 900 px and below, collapse ranking summaries so the ranking switch remains easy to reach. Below 620 px, keep repository identity, event and evidence visible. Use compact rows with stars on the rankings page. Test real long names and narrow screens at 390 px.
 
 Before shipping, compare the counts on tiles, bars and filtered lists. Test a new snapshot arriving on an open filtered feed and test a future-dated commit. Check desktop and mobile layouts, keyboard focus, empty filters, delayed scans and recovery.
+
+## Color modes and incoming activity
+
+Use the system theme on first visit. The sun or moon control overrides that choice and stores the preference in this browser. Dark mode uses a #0C1316 background, #141F23 surfaces, #E5EFEC text and #61DFB1 interactive accents. Keep event labels readable without color.
+
+On Activity and Overview, compare repository ID plus commit SHA with the previous snapshot. Animate only incoming events, then fade the highlight. Preserve the reader's current filters and loaded history. With reduced motion, announce the count without animating rows. Opening a page or sorting existing records never simulates activity.
+
+## Trending
+
+Use net increases in observed GitHub star counts over rolling 24-hour and seven-day windows. Keep total stars next to the change. Show the comparison start and identify shorter histories. Let readers filter by language and follow a project to its measurement details. Rankings remains the home for absolute totals.
