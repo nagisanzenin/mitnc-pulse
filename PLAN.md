@@ -1,5 +1,7 @@
 # Delivery plan
 
+> Original proposal. The deployed implementation uses GitHub Pages, Actions and versioned JSON snapshots at no additional hosting cost. See the [README](README.md) for operations and current scope. Submissions use GitHub issues. The Added label checks the immediate parent, not every historical revision.
+
 ## Scope and success criteria
 
 Start with public GitHub repositories and the default branch. Aim to search every 15 minutes and recheck tracked projects daily, subject to indexing and API limits. Show the last successful scan and the age of each verification. Coverage will be partial.

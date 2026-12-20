@@ -1,0 +1,68 @@
+"""Classify root license files without executing repository code."""
+import hashlib, re, json, base64, datetime
+from discover import api,valid
+
+REFERENCE='bc8d0643b011cede4a1d27c413a438071597829b7492bf761d0a4c99ba44c8e9'
+ROOT=re.compile(r'(?:licen[cs]e|copying)(?:\.(?:md|txt|rst))?',re.I)
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+def identify(text):
+    normal=' '.join(re.sub(r'^Copyright \(c\) [^\n]+$', '',text,count=1,flags=re.M).split())
+    if hashlib.sha256(normal.encode()).hexdigest()==REFERENCE:
+        return 'MITNC'
+    if re.search(r'MITNC|NO CLAUDE',text,re.I): return 'Variant'
+    if 'Permission is hereby granted, free of charge' in normal and 'THE SOFTWARE IS PROVIDED' in normal and 'restriction' in normal: return 'MIT'
+    if 'Apache License Version 2.0' in normal: return 'Apache-2.0'
+    if 'GNU GENERAL PUBLIC LICENSE Version 3' in normal: return 'GPL-3.0'
+    if 'GNU GENERAL PUBLIC LICENSE Version 2' in normal: return 'GPL-2.0'
+    if 'Redistribution and use in source and binary forms' in normal: return 'BSD family'
+    return 'Other'
+
+def classify(before,root=False):
+    if root: return 'Born'
+    if before=='None': return 'Added'
+    if before in ('Other','Variant','Multiple'): return 'Unknown'
+    return 'Migrated'
+
+def tree(repo,ref):
+    t=api(f'repos/{repo}/git/trees/{ref}')
+    if t['truncated']: raise ValueError('truncated tree')
+    return t['sha'],[f for f in t['tree'] if ROOT.fullmatch(f['path']) and f['type']=='blob']
+
+def read(repo,files):
+    if not files: return 'None'
+    if len(files)>1: return 'Multiple'
+    f=files[0]
+    if f['size']>150000: return 'Other'
+    b=api(f"repos/{repo}/git/blobs/{f['sha']}")
+    return identify(base64.b64decode(b['content']).decode('utf8','replace'))
+
+def verify(repo,old=None):
+    if not valid(repo): raise ValueError('invalid repo')
+    head,files=tree(repo,'HEAD')
+    current=read(repo,files)
+    if current!='MITNC' and not old: return None
+    meta=api('repos/'+repo)
+    if meta['private']: raise ValueError('private')
+    if old and old['id']!=meta['id']: raise ValueError('identity changed')
+    row=dict(id=meta['id'],name=meta['full_name'],owner=meta['owner']['id'],
+             stars=meta['stargazers_count'],language=meta['language'] or 'Other',
+             fork=meta['fork'],checked=now(),head=head,license=current,
+             path=files[0]['path'] if files else None,events=list(old['events']) if old else [])
+    if old and old['license']==current: return row
+    path=row['path'] if current=='MITNC' else old['path']
+    if current!='MITNC' and old['license']!='MITNC': return row
+    history=api(f'repos/{repo}/commits?sha={head}&path={path}&per_page=12')
+    for c in history:
+        parents=c['parents']
+        before='None' if not parents else read(repo,tree(repo,parents[0]['sha'])[1])
+        if current=='MITNC' and before=='MITNC': continue
+        if current!='MITNC' and before!='MITNC': break
+        kind=classify(before,not parents) if current=='MITNC' else 'Left'
+        event=dict(type=kind,sha=c['sha'],date=c['commit']['committer']['date'],
+                   previous=before,target=current,seen=now(),path=path)
+        if not any(e['sha']==event['sha'] for e in row['events']):
+            row['events'].append(event)
+        return row
+    raise ValueError('history inconclusive')
