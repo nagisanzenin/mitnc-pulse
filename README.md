@@ -27,6 +27,10 @@ These examples describe specific commits. A project's current license may differ
 
 See the [delivery plan and operating budget](PLAN.md). To suggest a test case, open an issue with a public repository URL, commit link, and the classification you expect.
 
+## Activity and rankings
+
+The [activity feed](https://nagisanzenin.github.io/mitnc-pulse/#live) and RSS use discovery time so a backfilled or future-dated commit cannot stay pinned at the top. Choose Latest commit to inspect repository history. The [rankings](https://nagisanzenin.github.io/mitnc-pulse/#rankings) compare active repositories by stars and [owners by project count](https://nagisanzenin.github.io/mitnc-pulse/#rankings?by=owners). See the [design guidelines](DESIGN.md).
+
 ## Data API
 
 Fetch [api/v1.json](https://nagisanzenin.github.io/mitnc-pulse/api/v1.json) without authentication. Cache responses and poll at most every 5 minutes. Timestamps are UTC.
@@ -51,9 +55,9 @@ Visit http://localhost:8000. The committed snapshot works offline except for Git
 
 ## Operations
 
-The [Pulse workflow](https://github.com/nagisanzenin/mitnc-pulse/actions/workflows/pulse.yml) targets a scan every five minutes starting at minute 02 UTC. GitHub may delay or skip scheduled runs. A code push rebuilds Pages without scanning.
+The [Pulse workflow](https://github.com/nagisanzenin/mitnc-pulse/actions/workflows/pulse.yml) receives a dispatch from the [Cloudflare Worker](scheduler/README.md) every five minutes. Queue times and publication can delay updates. A code push rebuilds Pages without scanning.
 
-Each scan attempts up to 160 projects in batches of eight. The collector fetches repository metadata, root files and recent history via GitHub GraphQL and reuses identical blobs within the scan. REST covers missing evidence, alternate file names and longer histories. Each run stops starting new checks after 205 seconds or 55 core REST calls. Search uses its own quota. Code search is deferred for a cooldown after a successful attempt; an HTTP 429 defers it for at least that cooldown, or GitHub's retry-after window if longer, using state stored in `queue.json` instead of raising a degraded warning. Unfinished candidates stay queued. Only standard GitHub-hosted Linux runners and GitHub Pages are used. Page visits on the dashboard are counted with cookie-free Cloudflare Web Analytics.
+Each scan attempts up to 160 projects in batches of eight. The collector fetches repository metadata, root files and recent history via GitHub GraphQL and reuses identical blobs within the scan. REST covers missing evidence, alternate file names and longer histories. Each run stops starting new checks after 205 seconds or 55 core REST calls. Search uses its own quota. Code search is deferred for a cooldown after a successful attempt; an HTTP 429 defers it for at least that cooldown, or GitHub's retry-after window if longer, using state stored in `queue.json` instead of raising a degraded warning. Unfinished candidates stay queued. The scanner runs on standard GitHub-hosted Linux runners and publishes to GitHub Pages. Page visits on the dashboard are counted with cookie-free Cloudflare Web Analytics.
 
 A failed scan or deployment opens one GitHub issue assigned to the maintainer. The same warning applies if a search source fails, the batch collector falls back to REST, or five or more checks are deferred. The next healthy scan and deploy closes the issue. Individual deferrals appear in the scan summary. If GitHub never starts the job, it cannot send an issue notification. The dashboard shows a delay after 15 minutes without a successful search.
 
