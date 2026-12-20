@@ -1,7 +1,7 @@
 {
   "errors": 0,
   "pending": 0,
-  "processed": 36,
+  "processed": 115,
   "repositories": [
     {
       "checked": "2026-12-20T07:51:58Z",
@@ -2097,6 +2097,29 @@
       "stars": 158
     },
     {
+      "checked": "2026-12-20T09:31:08Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:30:16Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:08Z",
+          "sha": "26df3eab1b18b095191cd3755a58f4b05fcdb884",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "26df3eab1b18b095191cd3755a58f4b05fcdb884",
+      "id": 268885891,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/angular-libs",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T07:46:44Z",
       "events": [
         {
@@ -3362,6 +3385,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:08Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:30:11Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:08Z",
+          "sha": "09fdfb3e27301bd9c271d3a53e8331caec8f64a1",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "09fdfb3e27301bd9c271d3a53e8331caec8f64a1",
+      "id": 460167333,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/angular-vite-demo",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T07:46:51Z",
       "events": [
         {
@@ -3450,6 +3496,52 @@
       "license": "MITNC",
       "name": "shanedertrain/web-scraper-for-cars",
       "owner": 32426454,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:08Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:30:08Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:08Z",
+          "sha": "4d12d3f429a84f9ead919db953caedc607ad12d4",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "4d12d3f429a84f9ead919db953caedc607ad12d4",
+      "id": 471957918,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/vite-angular-template",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 15
+    },
+    {
+      "checked": "2026-12-20T09:31:08Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:30:06Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:08Z",
+          "sha": "275fe73b41e8c2da7f51ed5a4e0c675e629f3cb5",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "275fe73b41e8c2da7f51ed5a4e0c675e629f3cb5",
+      "id": 472139363,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/-vite-angular-ssr-template",
+      "owner": 2092344,
       "path": "LICENSE",
       "stars": 0
     },
@@ -3611,6 +3703,52 @@
       "license": "MITNC",
       "name": "muhammadyusuf-kurbonov/buyzer-flutter-app",
       "owner": 45625440,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:17Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:46Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:17Z",
+          "sha": "dd5bfa6a3eb57d62b44fa47e58278ddea89dd1f5",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "dd5bfa6a3eb57d62b44fa47e58278ddea89dd1f5",
+      "id": 500781505,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/ts-exercise",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:08Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:30:03Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:08Z",
+          "sha": "38b71a308737a9857f24e5f761f5672d108fba76",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "38b71a308737a9857f24e5f761f5672d108fba76",
+      "id": 500782926,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/teaching-ts-react",
+      "owner": 2092344,
       "path": "LICENSE",
       "stars": 0
     },
@@ -4006,6 +4144,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:11Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:30:00Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:11Z",
+          "sha": "1fab04b55dae8bd8261a3e6f426ab92498583670",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "1fab04b55dae8bd8261a3e6f426ab92498583670",
+      "id": 564403709,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/open-pos",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T08:06:26Z",
       "events": [
         {
@@ -4190,6 +4351,29 @@
       "stars": 1
     },
     {
+      "checked": "2026-12-20T09:31:38Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:12Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:38Z",
+          "sha": "85ba9a086a72f48d7393cfaffe8017f3b3d429af",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "85ba9a086a72f48d7393cfaffe8017f3b3d429af",
+      "id": 583734748,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/vscode-gpt",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T08:11:49Z",
       "events": [
         {
@@ -4278,6 +4462,29 @@
       "license": "MITNC",
       "name": "muhammadyusuf-kurbonov/PharmaDealers",
       "owner": 45625440,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:17Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:43Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:17Z",
+          "sha": "e8c34958c3c3128a30d614ba359a02a054e57374",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "e8c34958c3c3128a30d614ba359a02a054e57374",
+      "id": 588781644,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/ast-vite-config-merge",
+      "owner": 2092344,
       "path": "LICENSE",
       "stars": 0
     },
@@ -4577,6 +4784,29 @@
       "license": "MITNC",
       "name": "long2ice/maintenance",
       "owner": 13377178,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:17Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:40Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:17Z",
+          "sha": "61d130c29d5ebeb3fa5cbcf67c32d181d87a44ba",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "61d130c29d5ebeb3fa5cbcf67c32d181d87a44ba",
+      "id": 605748264,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/land-nx",
+      "owner": 2092344,
       "path": "LICENSE",
       "stars": 0
     },
@@ -5225,6 +5455,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:19Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:34Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:19Z",
+          "sha": "2375821fe7ec59b7e8e335b5525e011bd4d55731",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "2375821fe7ec59b7e8e335b5525e011bd4d55731",
+      "id": 656911526,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/smart-node-package-installer",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T08:06:35Z",
       "events": [
         {
@@ -5386,6 +5639,52 @@
       "stars": 16
     },
     {
+      "checked": "2026-12-20T09:31:19Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:32Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:19Z",
+          "sha": "35c1e47fe5c53be5b4b546afff116952e7d2ea9e",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "35c1e47fe5c53be5b4b546afff116952e7d2ea9e",
+      "id": 684689989,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/nx-bun-playground",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:17Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:37Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:17Z",
+          "sha": "92c0a885f59d5000b845859af02cda059aa29708",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "92c0a885f59d5000b845859af02cda059aa29708",
+      "id": 685329319,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/fitness-gpt-planner",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
       "checked": "2026-12-20T09:26:00Z",
       "events": [
         {
@@ -5430,6 +5729,29 @@
       "owner": 82418456,
       "path": "LICENSE",
       "stars": 2
+    },
+    {
+      "checked": "2026-12-20T09:31:19Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:29Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:19Z",
+          "sha": "acd9e9562cfdf35f3058f5ffa6cc19048ed18a53",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "acd9e9562cfdf35f3058f5ffa6cc19048ed18a53",
+      "id": 691747217,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/nx-bun-template",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 6
     },
     {
       "checked": "2026-12-20T09:21:12Z",
@@ -5614,6 +5936,29 @@
       "owner": 9610024,
       "path": "LICENSE",
       "stars": 35
+    },
+    {
+      "checked": "2026-12-20T09:31:38Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:18Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:38Z",
+          "sha": "b019964843256266f1d57bc92c265b212051752a",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "b019964843256266f1d57bc92c265b212051752a",
+      "id": 702249297,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/wthn",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 2
     },
     {
       "checked": "2026-12-20T07:51:47Z",
@@ -6145,6 +6490,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:08Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:30:14Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:08Z",
+          "sha": "5b31f00f8fe2a6fcdf9ec2d6a098cd1470977474",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "5b31f00f8fe2a6fcdf9ec2d6a098cd1470977474",
+      "id": 751120438,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/mediaflux-download-everything",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T06:17:57Z",
       "events": [
         {
@@ -6605,6 +6973,29 @@
       "stars": 4
     },
     {
+      "checked": "2026-12-20T09:31:19Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:26Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:19Z",
+          "sha": "de4eef2b7110220eeab2d1e9b67ed855aaa71f27",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "de4eef2b7110220eeab2d1e9b67ed855aaa71f27",
+      "id": 823890507,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/wokeify",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
       "checked": "2026-12-20T06:17:39Z",
       "events": [
         {
@@ -6973,6 +7364,29 @@
       "stars": 2
     },
     {
+      "checked": "2026-12-20T09:31:19Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:23Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:19Z",
+          "sha": "66bd04a686988e2801502f70e2e02899e7bf151f",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "66bd04a686988e2801502f70e2e02899e7bf151f",
+      "id": 881638778,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/ReactiveWTHN",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T06:15:09Z",
       "events": [
         {
@@ -7040,6 +7454,29 @@
       "owner": 96968160,
       "path": "LICENSE",
       "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:22Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:12Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:22Z",
+          "sha": "681ff49edb66e8c479924d17eb22a2a55e5599e2",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "681ff49edb66e8c479924d17eb22a2a55e5599e2",
+      "id": 893380818,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/temp",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
     },
     {
       "checked": "2026-12-20T07:56:48Z",
@@ -7755,6 +8192,29 @@
       "stars": 2
     },
     {
+      "checked": "2026-12-20T09:31:22Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:15Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:22Z",
+          "sha": "9167bb31defadf4d9448acc6569a3f83f2856cd8",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "9167bb31defadf4d9448acc6569a3f83f2856cd8",
+      "id": 939121939,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/pop-and-learn",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T06:16:32Z",
       "events": [
         {
@@ -8146,6 +8606,29 @@
       "stars": 2
     },
     {
+      "checked": "2026-12-20T09:31:11Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:37Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:11Z",
+          "sha": "2357ac8b5a756c6f81cdd06ae7de6013aca862f0",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "d84102a5033deb5b6b1aa0e50c1dd3b8d87632c1",
+      "id": 961932233,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "hassanraza-ai/university-shooter",
+      "owner": 206542284,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T08:01:13Z",
       "events": [
         {
@@ -8282,6 +8765,29 @@
       "owner": 69325737,
       "path": "LICENSE",
       "stars": 3
+    },
+    {
+      "checked": "2026-12-20T09:31:17Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:44Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:17Z",
+          "sha": "c997ea0ffc4a2e4a45eeac6e6d6f33a9334c48f4",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "c997ea0ffc4a2e4a45eeac6e6d6f33a9334c48f4",
+      "id": 978688343,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "YL1N/EMNLP-Educator-role-Moral-and-Normative-LLMs-Profiling",
+      "owner": 229446563,
+      "path": "LICENSE",
+      "stars": 2
     },
     {
       "checked": "2026-12-20T06:13:50Z",
@@ -9066,6 +9572,29 @@
       "stars": 1
     },
     {
+      "checked": "2026-12-20T09:31:28Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:33Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:28Z",
+          "sha": "020bf7b828d6bff409b948407e353c67efcbf1ce",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "020bf7b828d6bff409b948407e353c67efcbf1ce",
+      "id": 1042639523,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/stackjet",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T06:14:00Z",
       "events": [
         {
@@ -9570,6 +10099,29 @@
       "owner": 91766386,
       "path": "LICENSE",
       "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:17Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:39Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:17Z",
+          "sha": "bd49dbeb486e90388d79b793a339fd4054955ac9",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "bd49dbeb486e90388d79b793a339fd4054955ac9",
+      "id": 1075137047,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "YL1N/EduGuardBench",
+      "owner": 229446563,
+      "path": "LICENSE",
+      "stars": 6
     },
     {
       "checked": "2026-12-20T06:12:45Z",
@@ -11389,6 +11941,29 @@
       "stars": 6
     },
     {
+      "checked": "2026-12-20T09:31:28Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:30Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:28Z",
+          "sha": "3c6bc9b168735c09ac427411151c2c1dc953e517",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "3c6bc9b168735c09ac427411151c2c1dc953e517",
+      "id": 1137081016,
+      "language": "Rust",
+      "license": "MITNC",
+      "name": "Jordan-Hall/ph-database",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T07:00:10Z",
       "events": [
         {
@@ -11593,6 +12168,29 @@
       "name": "nomoat/nextjs-turso-dashboard",
       "owner": 108159383,
       "path": "LICENSE.md",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:28Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:28Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:28Z",
+          "sha": "79421eae5a6a4efba1236f8233d1e18e95db7a77",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "79421eae5a6a4efba1236f8233d1e18e95db7a77",
+      "id": 1141870994,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/Frame",
+      "owner": 2092344,
+      "path": "LICENSE",
       "stars": 0
     },
     {
@@ -12307,6 +12905,29 @@
       "owner": 215574532,
       "path": "LICENSE",
       "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:26Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:27:05Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:26Z",
+          "sha": "ddbf5a76cbcf6e419084a57450c7de346a327c58",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "ddbf5a76cbcf6e419084a57450c7de346a327c58",
+      "id": 1158199503,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "PinkElysiaDev/multibot-groupwelcome",
+      "owner": 233084897,
+      "path": "LICENSE",
+      "stars": 2
     },
     {
       "checked": "2026-12-20T06:12:06Z",
@@ -13781,6 +14402,29 @@
       "stars": 54
     },
     {
+      "checked": "2026-12-20T09:31:35Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:51Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:35Z",
+          "sha": "98a34362a5faa0a43ed8570cbc82471a721036aa",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "98a34362a5faa0a43ed8570cbc82471a721036aa",
+      "id": 1176373519,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "PinkElysiaDev/chatluna-proactive-trigger",
+      "owner": 233084897,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
       "checked": "2026-12-20T06:14:31Z",
       "events": [
         {
@@ -14605,6 +15249,29 @@
       "license": "MITNC",
       "name": "ReByteAI/gen-canvas",
       "owner": 108252497,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:40Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:24:03Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:40Z",
+          "sha": "3829bcc59d180cde0c53408eb4e08153454eefaa",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "3829bcc59d180cde0c53408eb4e08153454eefaa",
+      "id": 1188197387,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "jeffliulab/open-chess-robot",
+      "owner": 106139314,
       "path": "LICENSE",
       "stars": 1
     },
@@ -15506,6 +16173,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:31Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:23Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:31Z",
+          "sha": "a2a1f19799a02039ac98a272b785facc2851be68",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "a2a1f19799a02039ac98a272b785facc2851be68",
+      "id": 1210495818,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "PinkElysiaDev/cyberstalking",
+      "owner": 233084897,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
       "checked": "2026-12-20T07:42:01Z",
       "events": [
         {
@@ -15527,6 +16217,29 @@
       "owner": 11369410,
       "path": "LICENSE",
       "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:33Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:08Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:33Z",
+          "sha": "646b4bb8849e737a9a9dd8e67ea1fe305f84dc0e",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "646b4bb8849e737a9a9dd8e67ea1fe305f84dc0e",
+      "id": 1213089338,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "QueedWen/BDMS",
+      "owner": 117516314,
+      "path": "LICENSE",
+      "stars": 0
     },
     {
       "checked": "2026-12-20T07:46:30Z",
@@ -16587,6 +17300,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:33Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:06Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:33Z",
+          "sha": "006f7cf1bd059dd590dfeb71a9abe71fc9a47233",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "006f7cf1bd059dd590dfeb71a9abe71fc9a47233",
+      "id": 1233830640,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "PinkElysiaDev/chime",
+      "owner": 233084897,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
       "checked": "2026-12-20T06:58:35Z",
       "events": [
         {
@@ -16769,6 +17505,29 @@
       "owner": 8776109,
       "path": "LICENSE",
       "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:31Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:25Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:31Z",
+          "sha": "b1990bb6803840a515438cc0aff1e4af94f09566",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "b1990bb6803840a515438cc0aff1e4af94f09566",
+      "id": 1237730688,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "Jordan-Hall/signal-relay",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
     },
     {
       "checked": "2026-12-20T06:17:12Z",
@@ -17457,6 +18216,29 @@
       "license": "MITNC",
       "name": "LeonidasZhak/dandaopitiao",
       "owner": 70497898,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:31Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:22Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:31Z",
+          "sha": "83dcd3a8cdf57b44b6b25654f8ed4ddc1227967a",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "83dcd3a8cdf57b44b6b25654f8ed4ddc1227967a",
+      "id": 1253177528,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "Jordan-Hall/csv_compare",
+      "owner": 2092344,
       "path": "LICENSE",
       "stars": 0
     },
@@ -21049,6 +21831,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:35Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:02Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:35Z",
+          "sha": "9fcca482defee10d16c56d5325fdb79a9a5abaaa",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "9fcca482defee10d16c56d5325fdb79a9a5abaaa",
+      "id": 1315200036,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "QueedWen/frontendstu",
+      "owner": 117516314,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T06:15:09Z",
       "events": [
         {
@@ -21877,6 +22682,29 @@
       "stars": 5
     },
     {
+      "checked": "2026-12-20T09:31:38Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:26Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:38Z",
+          "sha": "c58fd09f17fb32cfd21b2a82903d292d41e0e670",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "c58fd09f17fb32cfd21b2a82903d292d41e0e670",
+      "id": 1329840657,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "PinkElysiaDev/chatluna-mega-knowledge",
+      "owner": 233084897,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T07:41:44Z",
       "events": [
         {
@@ -22036,6 +22864,29 @@
       "owner": 29367133,
       "path": "LICENSE",
       "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:38Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:24:59Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:38Z",
+          "sha": "fcea2d5076fc8a85bfa6a35f18bc6c84b155c80c",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "fcea2d5076fc8a85bfa6a35f18bc6c84b155c80c",
+      "id": 1331065096,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "PinkElysiaDev/Elysia-Vtuber-for-Koishi",
+      "owner": 233084897,
+      "path": "LICENSE",
+      "stars": 2
     },
     {
       "checked": "2026-12-20T07:36:00Z",
@@ -23002,6 +23853,29 @@
       "owner": 155623115,
       "path": "LICENSE",
       "stars": 7
+    },
+    {
+      "checked": "2026-12-20T09:31:38Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:33Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:38Z",
+          "sha": "24e71cb13019062a3b7118c90ced7c9e3442cbe8",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "24e71cb13019062a3b7118c90ced7c9e3442cbe8",
+      "id": 1340448860,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "QueedWen/omarchy-zh-cn",
+      "owner": 117516314,
+      "path": "LICENSE",
+      "stars": 34
     },
     {
       "checked": "2026-12-20T06:12:48Z",
@@ -24430,6 +25304,29 @@
       "stars": 2
     },
     {
+      "checked": "2026-12-20T09:31:31Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:20Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:31Z",
+          "sha": "3f4831faf35ccf6c12c9c36a4753adac8b27a350",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "3f4831faf35ccf6c12c9c36a4753adac8b27a350",
+      "id": 1360638080,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "Jordan-Hall/Jordan-Hall",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T06:58:29Z",
       "events": [
         {
@@ -24633,6 +25530,29 @@
       "license": "MITNC",
       "name": "Myhanshuang/ShuttleUp",
       "owner": 111032626,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:19Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:35Z",
+          "path": "LICENSE",
+          "previous": "Other",
+          "seen": "2026-12-20T09:31:19Z",
+          "sha": "af1750f30773d77c1549e6541f25d8b145f970ad",
+          "target": "MITNC",
+          "type": "Unknown"
+        }
+      ],
+      "fork": false,
+      "head": "af1750f30773d77c1549e6541f25d8b145f970ad",
+      "id": 1365438050,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "hoicau/moving-on-schedule",
+      "owner": 69333371,
       "path": "LICENSE",
       "stars": 1
     },
@@ -25047,6 +25967,29 @@
       "license": "MITNC",
       "name": "WUZICANGJIE/nanokvm-dashboard",
       "owner": 64614665,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:31Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:17Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:31Z",
+          "sha": "04fed90aefb022d3e3c3c781adbd2866aed2cda6",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "04fed90aefb022d3e3c3c781adbd2866aed2cda6",
+      "id": 1371315992,
+      "language": "Rust",
+      "license": "MITNC",
+      "name": "Jordan-Hall/browser",
+      "owner": 2092344,
       "path": "LICENSE",
       "stars": 0
     },
@@ -25806,6 +26749,29 @@
       "license": "MITNC",
       "name": "Zhanfg/Project-VN",
       "owner": 99523658,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:33Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:08Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:33Z",
+          "sha": "400cbb8d2c1f7349d476bec6834e6b80f9028a78",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "400cbb8d2c1f7349d476bec6834e6b80f9028a78",
+      "id": 1386398963,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "Jordan-Hall/tmt-releases",
+      "owner": 2092344,
       "path": "LICENSE",
       "stars": 0
     },
@@ -27029,6 +27995,29 @@
       "stars": 1
     },
     {
+      "checked": "2026-12-20T09:31:28Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:44Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:28Z",
+          "sha": "bac98b64f2aad7600d93cb5877cf5370dec98d5d",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "bac98b64f2aad7600d93cb5877cf5370dec98d5d",
+      "id": 1407686646,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "PinkElysiaDev/dify-ai-plugin-for-Koishi",
+      "owner": 233084897,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
       "checked": "2026-12-20T09:11:10Z",
       "events": [
         {
@@ -27188,6 +28177,29 @@
       "owner": 106499495,
       "path": "LICENSE",
       "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:33Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:10Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:33Z",
+          "sha": "87c9eaa783faeb5804c7ce76b2852d6e5c15b475",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "87c9eaa783faeb5804c7ce76b2852d6e5c15b475",
+      "id": 1410024584,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "Drwho9726/Morphvocab_lexiloop",
+      "owner": 339522882,
+      "path": "LICENSE",
+      "stars": 2
     },
     {
       "checked": "2026-12-20T08:11:30Z",
@@ -28016,6 +29028,29 @@
       "owner": 243958591,
       "path": "LICENSE",
       "stars": 69
+    },
+    {
+      "checked": "2026-12-20T09:31:19Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:20Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:19Z",
+          "sha": "25c9c5a9856d3d0796baf22307d9f58d0264a733",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "25c9c5a9856d3d0796baf22307d9f58d0264a733",
+      "id": 1417549013,
+      "language": "HTML",
+      "license": "MITNC",
+      "name": "YL1N/YL1N.github.io",
+      "owner": 229446563,
+      "path": "LICENSE",
+      "stars": 0
     },
     {
       "checked": "2026-12-20T09:01:02Z",
@@ -29237,6 +30272,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:19Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:25Z",
+          "path": "LICENSE",
+          "previous": "Other",
+          "seen": "2026-12-20T09:31:19Z",
+          "sha": "e5545ec563b6c4c2db5b19ea4f459e0d5e00285f",
+          "target": "MITNC",
+          "type": "Unknown"
+        }
+      ],
+      "fork": false,
+      "head": "e5545ec563b6c4c2db5b19ea4f459e0d5e00285f",
+      "id": 1428036372,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "YL1N/presubmission-review",
+      "owner": 229446563,
+      "path": "LICENSE",
+      "stars": 2
+    },
+    {
       "checked": "2026-12-20T09:11:01Z",
       "events": [
         {
@@ -29743,6 +30801,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:31Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:14Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:31Z",
+          "sha": "0f48f8823138c1954e20be76ea11785fb665af06",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "0f48f8823138c1954e20be76ea11785fb665af06",
+      "id": 1434759535,
+      "language": "Rust",
+      "license": "MITNC",
+      "name": "Jordan-Hall/asc",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T06:16:01Z",
       "events": [
         {
@@ -30226,6 +31307,29 @@
       "stars": 1
     },
     {
+      "checked": "2026-12-20T09:31:33Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:06Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:33Z",
+          "sha": "7d813cc97b5d296052cf45f21099189069a80a2f",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "7d813cc97b5d296052cf45f21099189069a80a2f",
+      "id": 1439418371,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "Drwho9726/live-tts",
+      "owner": 339522882,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
       "checked": "2026-12-20T07:46:23Z",
       "events": [
         {
@@ -30477,6 +31581,29 @@
       "owner": 104371237,
       "path": "LICENSE",
       "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:35Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:54Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:35Z",
+          "sha": "90b6e2c51f643388d0364a8dfc41ac56844cafab",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "90b6e2c51f643388d0364a8dfc41ac56844cafab",
+      "id": 1441555167,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "Drwho9726/sensevoice-fast-asr",
+      "owner": 339522882,
+      "path": "LICENSE",
+      "stars": 1
     },
     {
       "checked": "2026-12-20T06:12:28Z",
@@ -31169,6 +32296,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:33Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:06Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:33Z",
+          "sha": "fe760f3fa51a27c5245f85cd665c12e2e0ae2ca8",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "fe760f3fa51a27c5245f85cd665c12e2e0ae2ca8",
+      "id": 1448694930,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "Jordan-Hall/Recorda",
+      "owner": 2092344,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T08:01:06Z",
       "events": [
         {
@@ -31282,6 +32432,29 @@
       "owner": 60907213,
       "path": "LICENSE",
       "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:35Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:57Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:35Z",
+          "sha": "92aa3a3892c15a411c278397acce95d72cbef943",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "92aa3a3892c15a411c278397acce95d72cbef943",
+      "id": 1449338757,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "QueedWen/holo-armor-lab",
+      "owner": 117516314,
+      "path": "LICENSE",
+      "stars": 0
     },
     {
       "checked": "2026-12-20T07:46:20Z",
@@ -32204,6 +33377,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:28Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:34Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:28Z",
+          "sha": "be8ffedc5a6de32969a9ed32e869b78867ef41e2",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "be8ffedc5a6de32969a9ed32e869b78867ef41e2",
+      "id": 1456699092,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "Drwho9726/zcode-deepseek-web",
+      "owner": 339522882,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
       "checked": "2026-12-20T08:11:27Z",
       "events": [
         {
@@ -33074,6 +34270,29 @@
       "license": "MITNC",
       "name": "BlackCatLove2222/nekoOS-OTA",
       "owner": 267223295,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:11Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:37Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:11Z",
+          "sha": "ddf9c3246206a2ea874cb422018527ec66f7e3a9",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "b5837fc18becfd1a4e93b54c7195754e86988da8",
+      "id": 1462386122,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "hassanraza-ai/AI-Learning-Roadmap",
+      "owner": 206542284,
       "path": "LICENSE",
       "stars": 0
     },
@@ -34249,6 +35468,29 @@
       "owner": 23316736,
       "path": "LICENSE",
       "stars": 3
+    },
+    {
+      "checked": "2026-12-20T09:31:35Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:44Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:35Z",
+          "sha": "6e7c0cb210bd51676f89d3c631413ac68c02b7a1",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "6e7c0cb210bd51676f89d3c631413ac68c02b7a1",
+      "id": 1468986093,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "callieniera/fushi",
+      "owner": 117569992,
+      "path": "LICENSE",
+      "stars": 0
     },
     {
       "checked": "2026-12-20T08:56:05Z",
@@ -35585,6 +36827,52 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:22Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:02Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:22Z",
+          "sha": "e5bad0ab4e090026cdee9bc466ceebb093e55baa",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "e5bad0ab4e090026cdee9bc466ceebb093e55baa",
+      "id": 1475243433,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "YL1N/antigravity-session-bus",
+      "owner": 229446563,
+      "path": "LICENSE",
+      "stars": 2
+    },
+    {
+      "checked": "2026-12-20T09:31:22Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:06Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:22Z",
+          "sha": "4054493f4aeec942db3c4f0b62ffc5c48fb1fb0c",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "4054493f4aeec942db3c4f0b62ffc5c48fb1fb0c",
+      "id": 1475243738,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "YL1N/antigravity-inline-fork",
+      "owner": 229446563,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
       "checked": "2026-12-20T06:18:03Z",
       "events": [
         {
@@ -35719,6 +37007,29 @@
       "license": "MITNC",
       "name": "wurenrumian/lightowl",
       "owner": 78588705,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:11Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:32Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:11Z",
+          "sha": "c97941e667c683f291c4345fa21e8bbde49230fe",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "22071d6b10d09f0fa8746e7d5ef289be8c70041b",
+      "id": 1475619771,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "hassanraza-ai/university-of-swabi-campus-3d",
+      "owner": 206542284,
       "path": "LICENSE",
       "stars": 0
     },
@@ -35861,6 +37172,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:14Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:22:02Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:14Z",
+          "sha": "a29b0f93607d9d7e6406af30496f878cd7f2bff9",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "fbfa3cc38229ff9047d6568745514f3417363bdc",
+      "id": 1476442716,
+      "language": "Rust",
+      "license": "MITNC",
+      "name": "hassanraza-ai/netpulse",
+      "owner": 206542284,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T07:56:40Z",
       "events": [
         {
@@ -35974,6 +37308,29 @@
       "owner": 37807774,
       "path": "LICENSE",
       "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:22Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:11Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:22Z",
+          "sha": "8399d629e29dee6889e0b2bdc0de6e0554ca9a24",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "8399d629e29dee6889e0b2bdc0de6e0554ca9a24",
+      "id": 1476632924,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "YL1N/antigravity-large-file-drop",
+      "owner": 229446563,
+      "path": "LICENSE",
+      "stars": 1
     },
     {
       "checked": "2026-12-20T06:13:49Z",
@@ -36275,6 +37632,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:17Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:22:06Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:17Z",
+          "sha": "bffda9c6322e651ac4c84a0b45f1b0b471a62c4c",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "e586aa7e470d30f33d83513267585106a6ad57d5",
+      "id": 1478100996,
+      "language": "HTML",
+      "license": "MITNC",
+      "name": "hassanraza-ai/gradient-academy",
+      "owner": 206542284,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T07:41:56Z",
       "events": [
         {
@@ -36411,6 +37791,29 @@
       "owner": 106028914,
       "path": "LICENSE",
       "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:22Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:28:15Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:22Z",
+          "sha": "74e070f30b0117fede0c4e252e08422bb7934a31",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "74e070f30b0117fede0c4e252e08422bb7934a31",
+      "id": 1479143728,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "YL1N/antigravity-effort-pill",
+      "owner": 229446563,
+      "path": "LICENSE",
+      "stars": 1
     },
     {
       "checked": "2026-12-20T07:41:48Z",
@@ -37287,6 +38690,29 @@
       "stars": 38
     },
     {
+      "checked": "2026-12-20T09:31:40Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:24:45Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:40Z",
+          "sha": "7b80cc82719041115aa00a8f70f63f83db1eeb53",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "7b80cc82719041115aa00a8f70f63f83db1eeb53",
+      "id": 1483816116,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "hoicau/agy-plugin-model-usage",
+      "owner": 69333371,
+      "path": "LICENSE",
+      "stars": 2
+    },
+    {
       "checked": "2026-12-20T07:41:51Z",
       "events": [
         {
@@ -37609,6 +39035,29 @@
       "stars": 1
     },
     {
+      "checked": "2026-12-20T09:31:28Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:31Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:28Z",
+          "sha": "f6e7ab7ce6939a20440c622a5b2624316839489e",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "f6e7ab7ce6939a20440c622a5b2624316839489e",
+      "id": 1485290771,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "Drwho9726/web-media-saver",
+      "owner": 339522882,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
       "checked": "2026-12-20T06:16:11Z",
       "events": [
         {
@@ -37630,6 +39079,144 @@
       "owner": 239006398,
       "path": "LICENSE",
       "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:28Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:26Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:28Z",
+          "sha": "09d89d6d8c0b0a5989d223844f9644bca26cab24",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "09d89d6d8c0b0a5989d223844f9644bca26cab24",
+      "id": 1485316836,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "Drwho9726/tts-clone-toolkit",
+      "owner": 339522882,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:31Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:23Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:31Z",
+          "sha": "d5c56c55c1b17b50059ca24362c776064716db74",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "d5c56c55c1b17b50059ca24362c776064716db74",
+      "id": 1485372465,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "Drwho9726/rf-microstrip-lab",
+      "owner": 339522882,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:28Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:29Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:28Z",
+          "sha": "eecfe5b205b03ad6ca2d99aff2757799103bea18",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "eecfe5b205b03ad6ca2d99aff2757799103bea18",
+      "id": 1485373159,
+      "language": "Verilog",
+      "license": "MITNC",
+      "name": "Drwho9726/verilog-fir-uart",
+      "owner": 339522882,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:35Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:59Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:35Z",
+          "sha": "1748af66b41a0552a21528d1ed5fb76ed9d00f59",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "1748af66b41a0552a21528d1ed5fb76ed9d00f59",
+      "id": 1485414242,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "Drwho9726/device-parameter-extraction",
+      "owner": 339522882,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:31Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:13Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:31Z",
+          "sha": "63500b8b14d00134a47b0aa0258095a37c4cb7ce",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "63500b8b14d00134a47b0aa0258095a37c4cb7ce",
+      "id": 1485414295,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "Drwho9726/optical-link-budget",
+      "owner": 339522882,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:33Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:04Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:33Z",
+          "sha": "7614918f01d4100874da20050ae8373b7e0f42ee",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "7614918f01d4100874da20050ae8373b7e0f42ee",
+      "id": 1485414352,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "Drwho9726/dsp-drift-lab",
+      "owner": 339522882,
+      "path": "LICENSE",
+      "stars": 1
     },
     {
       "checked": "2026-12-20T08:01:31Z",
@@ -37697,6 +39284,29 @@
       "license": "MITNC",
       "name": "Caelvorun/fusion-control",
       "owner": 356351199,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:11Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:46Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:11Z",
+          "sha": "e86922d3286591c7324095aa5536f8fee7bbbedb",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "ab05527d55ee988cec01084cc508c234215bd458",
+      "id": 1485793094,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "hassanraza-ai/Swarm",
+      "owner": 206542284,
       "path": "LICENSE",
       "stars": 0
     },
@@ -38207,6 +39817,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:14Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:22:22Z",
+          "path": "LICENSE",
+          "previous": "Other",
+          "seen": "2026-12-20T09:31:14Z",
+          "sha": "c0718f9f04ad52a2884efcd8a1f9ebb5a7f0b0bb",
+          "target": "MITNC",
+          "type": "Unknown"
+        }
+      ],
+      "fork": false,
+      "head": "8c917bb2c5a73fab5545c5ff5a048e31b8b8c22a",
+      "id": 1488239072,
+      "language": "Rust",
+      "license": "MITNC",
+      "name": "hassanraza-ai/drift-download-manager",
+      "owner": 206542284,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T08:06:05Z",
       "events": [
         {
@@ -38249,6 +39882,29 @@
       "license": "MITNC",
       "name": "neon9809/hermes-minitoo",
       "owner": 106028914,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:17Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:21:40Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:17Z",
+          "sha": "89100b156be93930be75727306aa0d62c4aed8d1",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "aae85da694377a9116969c31782736d452c41742",
+      "id": 1488402077,
+      "language": "HTML",
+      "license": "MITNC",
+      "name": "hassanraza-ai/vector-school",
+      "owner": 206542284,
       "path": "LICENSE",
       "stars": 0
     },
@@ -38297,6 +39953,29 @@
       "owner": 713074,
       "path": "LICENSE",
       "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:11Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:40Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:11Z",
+          "sha": "1b86489a91775dc0ec1a9a60287fd5b5aa704d5d",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "838abe096f1718db58b1148e9fb0fc2b6fb1aa83",
+      "id": 1488772019,
+      "language": "C#",
+      "license": "MITNC",
+      "name": "hassanraza-ai/country_sim",
+      "owner": 206542284,
+      "path": "LICENSE",
+      "stars": 0
     },
     {
       "checked": "2026-12-20T08:11:07Z",
@@ -38943,6 +40622,52 @@
       "stars": 1
     },
     {
+      "checked": "2026-12-20T09:31:11Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:33Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:11Z",
+          "sha": "e7ee62db36a87844d77bae79f873545e67db3919",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "dd2beabc5de6ac51121327be76ed9091407d3f64",
+      "id": 1492162566,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "hassanraza-ai/ai-brain",
+      "owner": 206542284,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:14Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:22:15Z",
+          "path": "LICENSE",
+          "previous": "Apache-2.0",
+          "seen": "2026-12-20T09:31:14Z",
+          "sha": "ecd4c08c26092037046b8ea671fa8ce18d04cc92",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "3adcd991859d8189e80b0dbd3f2a31573613e453",
+      "id": 1492192357,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "hassanraza-ai/gui-ai-trainer",
+      "owner": 206542284,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T06:58:14Z",
       "events": [
         {
@@ -39194,6 +40919,29 @@
       "owner": 123302570,
       "path": "LICENSE",
       "stars": 3
+    },
+    {
+      "checked": "2026-12-20T09:31:14Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:22:24Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:14Z",
+          "sha": "a0e0ad47b43b40acc06ec545fd66524fc2864694",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "ce537f55ffdd8813d013e1905ff6e74c990e99d5",
+      "id": 1493739349,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "hassanraza-ai/Human_with_a_Brain",
+      "owner": 206542284,
+      "path": "LICENSE",
+      "stars": 0
     },
     {
       "checked": "2026-12-20T09:21:01Z",
@@ -39652,6 +41400,29 @@
       "license": "MITNC",
       "name": "Clifford-Swartz/plato-duplex",
       "owner": 62118962,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:33Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:26:03Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:33Z",
+          "sha": "85ab680cb3832aa40f4ce8dbe9e1d7e5dc5b7873",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "85ab680cb3832aa40f4ce8dbe9e1d7e5dc5b7873",
+      "id": 1494508245,
+      "language": "Assembly",
+      "license": "MITNC",
+      "name": "Jordan-Hall/asmvel",
+      "owner": 2092344,
       "path": "LICENSE",
       "stars": 0
     },
@@ -40208,6 +41979,29 @@
       "stars": 40
     },
     {
+      "checked": "2026-12-20T09:31:38Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:25Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:38Z",
+          "sha": "e234453da7cef6ce67822f503f20c76433e642bb",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "e234453da7cef6ce67822f503f20c76433e642bb",
+      "id": 1496325385,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "obuntu-os/obuntu",
+      "owner": 369190331,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T06:45:27Z",
       "events": [
         {
@@ -40342,6 +42136,52 @@
       "license": "MITNC",
       "name": "XuanZhiYouXuan2025/cua-fedora-kde",
       "owner": 245850740,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:14Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:11Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:14Z",
+          "sha": "1d85f549c17f46eb4c935fb6716d0e9f9585971a",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "b77e51f0aea2c6cd137545a834b112613ac5ea1d",
+      "id": 1496576304,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "hassanraza-ai/not_gta6",
+      "owner": 206542284,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:11Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:10Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:11Z",
+          "sha": "a217ae4c9421d3b49ba3fdff56bd245724472839",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "4c228e6a320c9f944b09d96bbb0f5e9649c84e70",
+      "id": 1496586583,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "hassanraza-ai/your_own_AI",
+      "owner": 206542284,
       "path": "LICENSE",
       "stars": 0
     },
@@ -40530,6 +42370,52 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:08Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:30:22Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:08Z",
+          "sha": "41070995fbf819e4cbdc098ae8a41cc5bda99ec0",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "41070995fbf819e4cbdc098ae8a41cc5bda99ec0",
+      "id": 1497000564,
+      "language": "Ruby",
+      "license": "MITNC",
+      "name": "obuntu-os/homebrew-obuntu",
+      "owner": 369190331,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:08Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:30:20Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:08Z",
+          "sha": "a0ca46c173f34a44b495af25c5b164595ae524cf",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "a0ca46c173f34a44b495af25c5b164595ae524cf",
+      "id": 1497026602,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "obuntu-os/.github",
+      "owner": 369190331,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T06:13:19Z",
       "events": [
         {
@@ -40666,6 +42552,29 @@
       "owner": 29367133,
       "path": "LICENSE",
       "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:35Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:56Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:35Z",
+          "sha": "8093d47de7977ae917c9afbd1bd3c991a929cebf",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "8093d47de7977ae917c9afbd1bd3c991a929cebf",
+      "id": 1497296996,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "Drwho9726/qwen4-16gb-512k-steady",
+      "owner": 339522882,
+      "path": "LICENSE",
+      "stars": 1
     },
     {
       "checked": "2026-12-20T07:51:56Z",
@@ -41450,6 +43359,75 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:40Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:24:55Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:40Z",
+          "sha": "ff9a10992e55d2ed2f81bbc064b1e9d295775165",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "b828df1136ea33be2a052aa0bdd91074f59fe8b1",
+      "id": 1499131732,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "hassanraza-ai/Score_your_startup",
+      "owner": 206542284,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:14Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:22:47Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:14Z",
+          "sha": "6db83944cf206706dbff3555c1f3652c5d3ff319",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "7145709dc9fee6d8033158d11bcb2ff0c08805d3",
+      "id": 1499159826,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "hassanraza-ai/fun_coding",
+      "owner": 206542284,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:14Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:22:32Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:14Z",
+          "sha": "bb90dd96c898cbaea2ad3ed47dc013718c6742cf",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "74acd11e28718ddd7eab5987bcd01dea0db46a3b",
+      "id": 1499160859,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "hassanraza-ai/profile_analyzer",
+      "owner": 206542284,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
       "checked": "2026-12-20T08:26:21Z",
       "events": [
         {
@@ -41630,6 +43608,52 @@
       "license": "MITNC",
       "name": "newjordan/uvmagic",
       "owner": 11369410,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:38Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:31Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:38Z",
+          "sha": "405efe828fbdd282170e8ba6a338fb62ccd04769",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "405efe828fbdd282170e8ba6a338fb62ccd04769",
+      "id": 1499904283,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "obuntu-os/obuntu-cloud",
+      "owner": 369190331,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:38Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:29Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:38Z",
+          "sha": "7fed93f4dbea946153690c80282b3fdd479d6ef4",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "7fed93f4dbea946153690c80282b3fdd479d6ef4",
+      "id": 1499904894,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "obuntu-os/obuntu-ai",
+      "owner": 369190331,
       "path": "LICENSE",
       "stars": 0
     },
@@ -42048,6 +44072,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:40Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:24:52Z",
+          "path": "LICENSE",
+          "previous": "Other",
+          "seen": "2026-12-20T09:31:40Z",
+          "sha": "d72f81b782f005be220c22c46b700f449e932084",
+          "target": "MITNC",
+          "type": "Unknown"
+        }
+      ],
+      "fork": false,
+      "head": "d72f81b782f005be220c22c46b700f449e932084",
+      "id": 1501592265,
+      "language": "Go",
+      "license": "MITNC",
+      "name": "lyimoexiao/shorturl",
+      "owner": 51842260,
+      "path": "LICENSE",
+      "stars": 5
+    },
+    {
       "checked": "2026-12-20T06:58:07Z",
       "events": [
         {
@@ -42115,6 +44162,29 @@
       "owner": 218387409,
       "path": "LICENSE",
       "stars": 1
+    },
+    {
+      "checked": "2026-12-20T09:31:40Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:24:52Z",
+          "path": "LICENSE",
+          "previous": "Other",
+          "seen": "2026-12-20T09:31:40Z",
+          "sha": "b4bb2b489e66a3cc6617cc99ceec345cc36a23e1",
+          "target": "MITNC",
+          "type": "Unknown"
+        }
+      ],
+      "fork": false,
+      "head": "b4bb2b489e66a3cc6617cc99ceec345cc36a23e1",
+      "id": 1501809881,
+      "language": "Go",
+      "license": "MITNC",
+      "name": "lyimoexiao/shorturl-plugins",
+      "owner": 51842260,
+      "path": "LICENSE",
+      "stars": 2
     },
     {
       "checked": "2026-12-20T07:36:23Z",
@@ -43083,6 +45153,29 @@
       "stars": 0
     },
     {
+      "checked": "2026-12-20T09:31:35Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:25:51Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-20T09:31:35Z",
+          "sha": "e2878ea3eea6554f603b52eda5972b9962dcf553",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "e2878ea3eea6554f603b52eda5972b9962dcf553",
+      "id": 1503962436,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "Drwho9726/opencode-local-addons",
+      "owner": 339522882,
+      "path": "LICENSE",
+      "stars": 1
+    },
+    {
       "checked": "2026-12-20T09:01:07Z",
       "events": [
         {
@@ -43102,6 +45195,29 @@
       "license": "MITNC",
       "name": "physicsuniverse/dsh-sidebar-close-all",
       "owner": 8143341,
+      "path": "LICENSE",
+      "stars": 0
+    },
+    {
+      "checked": "2026-12-20T09:31:14Z",
+      "events": [
+        {
+          "date": "2026-12-20T09:22:47Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-20T09:31:14Z",
+          "sha": "30f84c266d0a9fad7ff3f06cfec94e04f2cdb3236f5185e8712cf208ebd8d084",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "23d6bc3573d65c2e6c41906977a85e24bc46e40b6736c444bb969c48bdebc9e6",
+      "id": 1503976259,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "hassanraza-ai/Immune_system",
+      "owner": 206542284,
       "path": "LICENSE",
       "stars": 0
     },
@@ -43428,7 +45544,7 @@
       "stars": 0
     }
   ],
-  "search": "2026-12-20T09:25:58Z",
-  "updated": "2026-12-20T09:26:09Z",
+  "search": "2026-12-20T09:31:05Z",
+  "updated": "2026-12-20T09:31:41Z",
   "warnings": []
 }
