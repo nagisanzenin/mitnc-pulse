@@ -1,51 +1,139 @@
-import unittest,json
+import json
+import unittest
 from unittest.mock import patch
-from verify import verify,valid,identify,ROOT,classify
+
 from update import DATA
+from verify import ROOT, classify, identify, valid, verify
+
 
 class Tests(unittest.TestCase):
     def test_names(self):
-        self.assertTrue(valid('a/b.c'))
-        for n in ['../a','owner/..','foo/b?ref=123','x/y/z','x/a\n','foo/--\nbar']:
+        self.assertTrue(valid("a/b.c"))
+        for n in ["../a", "owner/..", "foo/b?ref=123", "x/y/z", "x/a\n", "foo/--\nbar"]:
             self.assertFalse(valid(n))
+
     def test_root(self):
-        for name in ['LICENSE.md','Licence','copying.txt']:
+        for name in ["LICENSE.md", "Licence", "copying.txt"]:
             self.assertTrue(ROOT.fullmatch(name))
-        for name in ['vendor/LICENSE','README.md','LICENSE-MIT']:
+        for name in ["vendor/LICENSE", "README.md", "LICENSE-MIT"]:
             self.assertFalse(ROOT.fullmatch(name))
+
     def test_mention(self):
-        self.assertNotEqual(identify('MITNC-1.0'), 'MITNC')
-        self.assertNotEqual(identify('MIT + NO CLAUDE License (MITNC-1.0)\nModified terms'), 'MITNC')
+        self.assertNotEqual(identify("MITNC-1.0"), "MITNC")
+        self.assertNotEqual(
+            identify("MIT + NO CLAUDE License (MITNC-1.0)\nModified terms"), "MITNC"
+        )
+
     def test_types(self):
-        self.assertEqual(classify('None',True),'Born')
-        self.assertEqual(classify('None'),'Added')
-        self.assertEqual(classify('MIT'),'Migrated')
-        self.assertEqual(classify('Multiple'),'Unknown')
+        self.assertEqual(classify("None", True), "Born")
+        self.assertEqual(classify("None"), "Added")
+        self.assertEqual(classify("MIT"), "Migrated")
+        self.assertEqual(classify("Multiple"), "Unknown")
+
     def test_snapshot(self):
-        rows=json.loads(DATA.read_text())['repositories']
-        self.assertEqual(len(rows),len({r['id'] for r in rows}))
+        rows = json.loads(DATA.read_text())["repositories"]
+        self.assertEqual(len(rows), len({r["id"] for r in rows}))
         for row in rows:
-            self.assertTrue(valid(row['name']))
-            self.assertEqual(len(row['events']),len({e['sha'] for e in row['events']}))
-            self.assertEqual(row['license']=='MITNC',row['events'][-1]['type']!='Left')
-            for e in row['events']:
-                self.assertRegex(e['sha'],r'^[0-9a-f]{40}$')
-                self.assertTrue(ROOT.fullmatch(e['path']))
-    @patch('verify.api')
-    @patch('verify.tree')
-    @patch('verify.read')
-    def test_replay_removal_and_return(self,read,tree,api):
-        repo='org/project'
-        meta=dict(private=False,id=1,full_name=repo,owner={'id':2},stargazers_count=0,language=None,fork=True)
-        def change(current,prior,sha,old=None):
-            files=[] if current=='None' else [{'path':'LICENSE'}]
-            tree.return_value=('abc',files)
-            read.side_effect=[current,prior]
-            api.side_effect=[meta,[dict(sha=sha,parents=[{'sha':'old'}],commit={'committer':{'date':'2026-12-20T00:00:00Z'}})]]
-            return verify(repo,old)
-        first=change('MITNC','MIT','a')
-        self.assertTrue(first['fork'])
-        same=change('MITNC','MIT','a',first)
-        removed=change('None','MITNC','b',same)
-        restored=change('MITNC','None','c',removed)
-        self.assertEqual([e['type'] for e in restored['events']],['Migrated','Left','Added'])
+            self.assertTrue(valid(row["name"]))
+            self.assertEqual(len(row["events"]), len({e["sha"] for e in row["events"]}))
+            self.assertEqual(
+                row["license"] == "MITNC", row["events"][-1]["type"] != "Left"
+            )
+            for e in row["events"]:
+                self.assertRegex(e["sha"], r"^[0-9a-f]{40}$")
+                self.assertTrue(ROOT.fullmatch(e["path"]))
+
+    @patch("verify.api")
+    @patch("verify.tree")
+    @patch("verify.read")
+    def test_replay_removal_and_return(self, read, tree, api):
+        repo = "org/project"
+        meta = {
+            "private": False,
+            "id": 1,
+            "full_name": repo,
+            "owner": {"id": 2},
+            "stargazers_count": 0,
+            "language": None,
+            "fork": True,
+        }
+
+        def change(current, prior, sha, old=None):
+            files = [] if current == "None" else [{"path": "LICENSE"}]
+            tree.return_value = ("abc", files)
+            read.side_effect = [current, prior]
+            api.side_effect = [
+                meta,
+                [
+                    {
+                        "sha": sha,
+                        "parents": [{"sha": "old"}],
+                        "commit": {"committer": {"date": "2026-12-20T00:00:00Z"}},
+                    }
+                ],
+            ]
+            return verify(repo, old)
+
+        first = change("MITNC", "MIT", "a")
+        self.assertTrue(first["fork"])
+        same = change("MITNC", "MIT", "a", first)
+        removed = change("None", "MITNC", "b", same)
+        restored = change("MITNC", "None", "c", removed)
+        self.assertEqual(
+            [e["type"] for e in restored["events"]], ["Migrated", "Left", "Added"]
+        )
+
+    def test_refresh_checkpoint(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        import update
+
+        with TemporaryDirectory() as folder:
+            data = Path(folder) / "data.json"
+            queue = Path(folder) / "queue.json"
+            row = json.loads(DATA.read_text())["repositories"][0]
+            row["checked"] = "2020-01-01T00:00:00Z"
+            data.write_text(json.dumps({"repositories": [row]}))
+            queue.write_text(json.dumps({"pending": ["org/older"], "recent": {}}))
+
+            def check(name, old):
+                if old:
+                    raise LookupError(name)
+
+            with (
+                patch.object(update, "DATA", data),
+                patch.object(update, "STATE", queue),
+                patch.object(
+                    update,
+                    "api",
+                    return_value=[
+                        {"title": "Submit: org/manual"},
+                        {"title": "Submit: ../invalid"},
+                    ],
+                ),
+                patch.object(update, "discover", return_value={"org/new": 777}),
+                patch.object(update, "verify", side_effect=check) as verifier,
+            ):
+                update.refresh()
+                self.assertEqual(
+                    [call.args[0] for call in verifier.call_args_list],
+                    [row["name"], "org/manual", "org/new", "org/older"],
+                )
+                verifier.reset_mock()
+                update.refresh()
+                verifier.assert_not_called()
+                after = json.loads(data.read_text())
+                self.assertTrue(after["repositories"][0]["stale"])
+                self.assertEqual(after["repositories"][0]["events"], row["events"])
+                self.assertEqual(after["pending"], 0)
+
+    def test_pinned_text_normalization(self):
+        import hashlib
+
+        text = "Example title\nCopyright (c) Example\nKeep these terms"
+        digest = hashlib.sha256(b"Example title Keep these terms").hexdigest()
+        with patch("verify.REFERENCE", digest):
+            self.assertEqual(identify(text.replace("Example\n", "Jane\n")), "MITNC")
+            self.assertEqual(identify(text.replace("these", "   these")), "MITNC")
+            self.assertNotEqual(identify(text + " plus another restriction"), "MITNC")

@@ -18,7 +18,7 @@ jobs:
       contents: write
       issues: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
       - run: python3 -m unittest -v && node --check docs/app.js
@@ -36,7 +36,7 @@ jobs:
           git add docs/api/v1.json queue.json
           git diff --cached --quiet || git commit -m "Refresh verified snapshot"
           git push origin HEAD:main
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs
   deploy:
@@ -50,4 +50,4 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     steps:
       - id: publish
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
