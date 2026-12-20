@@ -61,6 +61,8 @@ Each scan attempts up to 160 projects in batches of eight. The collector fetches
 
 A failed scan or deployment opens one GitHub issue assigned to the maintainer. The same warning applies if a search source fails, the batch collector falls back to REST, or five or more checks are deferred. The next healthy scan and deploy closes the issue. Individual deferrals appear in the scan summary. If GitHub never starts the job, it cannot send an issue notification. The dashboard shows a delay after 15 minutes without a successful search.
 
+After a successful scan and deployment, open issues titled `Submit: owner/repo` are handled automatically: a verified submission gets a confirmation comment and is closed as completed, and a repository that was checked without verifying MITNC is closed as not planned with an explanation. Unchecked or invalid submissions are left open. Only the first 50 open issues are read.
+
  Open an issue titled `Submit: owner/repo` for priority verification. Never submit secrets. Only public repository names are accepted. The discovery queue contains unverified leads and must not be counted as adoptions.
 
 The [methodology](https://nagisanzenin.github.io/mitnc-pulse/#data) explains evidence and limitations. To recover a snapshot, restore both `queue.json` and `docs/api/v1.json` from the same known-good commit, run tests, and push to main. Use the Pulse workflow's manual run to resume scanning.

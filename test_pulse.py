@@ -210,6 +210,35 @@ class Tests(unittest.TestCase):
         self.assertIn("https://static.cloudflareinsights.com/beacon.min.js", html)
         self.assertIn("data-cf-beacon=", html)
 
+    def test_submission_replies(self):
+        import submissions
+
+        sha = "a" * 40
+        data = {
+            "repositories": [
+                {
+                    "name": "org/verified",
+                    "license": "MITNC",
+                    "events": [{"type": "Added", "sha": sha}],
+                }
+            ]
+        }
+        queue = {"recent": {"org/not-verified": "2026-12-20"}}
+        issues = [
+            {"number": 1, "title": "Submit: org/verified"},
+            {"number": 2, "title": "Submit: org/not-verified"},
+            {"number": 3, "title": "Submit: org/waiting"},
+            {"number": 4, "title": "not a submission"},
+            {"number": 5, "title": "Submit: not a repository"},
+            {"number": 6, "title": "Submit: org/verified", "pull_request": {}},
+        ]
+        actions = submissions.plan(issues, data, queue)
+        self.assertEqual([a["number"] for a in actions], [1, 2])
+        self.assertEqual([a["outcome"] for a in actions], ["verified", "not-verified"])
+        self.assertEqual([a["reason"] for a in actions], ["completed", "not planned"])
+        self.assertIn(sha, actions[0]["comment"])
+        self.assertIn("could not verify", actions[1]["comment"])
+
     def test_lifetime_counts(self):
         from metrics import metrics
 
