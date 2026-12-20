@@ -5,8 +5,10 @@ import json
 from pathlib import Path
 
 LABELS = {
+    "all-time": ("all-time adopters", 120, "#08785b"),
+    "migrated": ("migrated", 74, "#38649b"),
     "repositories": ("MITNC repos", 94, "#08785b"),
-    "owners": ("unique owners", 103, "#38649b"),
+    "owners": ("unique owners", 103, "#aa5700"),
     "adoptions-24h": ("adoptions / 24h", 110, "#6953aa"),
 }
 
@@ -14,12 +16,15 @@ LABELS = {
 def metrics(snapshot):
     end = datetime.datetime.fromisoformat(snapshot["updated"])
     start = end - datetime.timedelta(hours=24)
-    active = [
-        row
-        for row in snapshot["repositories"]
-        if not row["fork"] and row["license"] == "MITNC"
-    ]
+    tracked = [r for r in snapshot["repositories"] if not r["fork"]]
+    active = [row for row in tracked if row["license"] == "MITNC"]
     return {
+        "all-time": sum(
+            any(e["target"] == "MITNC" for e in r["events"]) for r in tracked
+        ),
+        "migrated": sum(
+            any(e["type"] == "Migrated" for e in r["events"]) for r in tracked
+        ),
         "repositories": len(active),
         "owners": len({row["owner"] for row in active}),
         "adoptions-24h": sum(

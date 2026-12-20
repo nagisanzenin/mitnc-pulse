@@ -57,8 +57,16 @@ The [methodology](https://nagisanzenin.github.io/mitnc-pulse/#data) explains evi
 
 ## Adoption badges
 
-[![MITNC repositories](https://nagisanzenin.github.io/mitnc-pulse/badges/repositories.svg)](https://nagisanzenin.github.io/mitnc-pulse/#explore)
-[![Unique owners](https://nagisanzenin.github.io/mitnc-pulse/badges/owners.svg)](https://nagisanzenin.github.io/mitnc-pulse/#rankings)
-[![Adoptions in 24 hours](https://nagisanzenin.github.io/mitnc-pulse/badges/adoptions-24h.svg)](https://nagisanzenin.github.io/mitnc-pulse/#live)
+[![All-time MITNC repository adopters](https://nagisanzenin.github.io/mitnc-pulse/badges/all-time.svg)](https://nagisanzenin.github.io/mitnc-pulse/#all-time)
+[![Repositories that migrated to MITNC](https://nagisanzenin.github.io/mitnc-pulse/badges/migrated.svg)](https://nagisanzenin.github.io/mitnc-pulse/#migrated)
+[![Adoptions in the past 24 hours](https://nagisanzenin.github.io/mitnc-pulse/badges/adoptions-24h.svg)](https://nagisanzenin.github.io/mitnc-pulse/#last-day)
+[![Distinct owners of active repositories](https://nagisanzenin.github.io/mitnc-pulse/badges/owners.svg)](https://nagisanzenin.github.io/mitnc-pulse/#rankings)
 
-[Timestamped metrics](https://nagisanzenin.github.io/mitnc-pulse/badges/metrics.json) are generated with every snapshot. The population is public, non-fork repositories whose last verified root license matched MITNC. Owners are distinct GitHub account IDs, including organizations. The rolling 24-hour count includes each active repository once if its latest adoption commit falls within the 24 hours ending at the snapshot timestamp. This includes new projects, migrations, added license files, returns and unclear prior licenses. Discovery time does not affect eligibility. Backfills, delayed scans and GitHub image caching can change or delay the displayed counts. Coverage is partial.
+[Timestamped metrics](https://nagisanzenin.github.io/mitnc-pulse/badges/metrics.json) exclude forks. Coverage is partial and starts with the adoption history Pulse can verify. Each repository ID counts at most once per metric.
+
+- **All-time adopters** includes every repository observed using MITNC, even if it later leaves or returns.
+- **Migrated** counts the subset with a recorded switch from a recognized prior license.
+- **Adoptions / 24h** counts active repositories whose latest adoption commit falls in the 24 hours ending at the snapshot timestamp. Discovery time does not affect eligibility.
+- **Unique owners** counts distinct GitHub account IDs, including organizations, among active projects.
+
+The [active repository badge](https://nagisanzenin.github.io/mitnc-pulse/badges/repositories.svg) remains available separately. Backfills, delayed scans and GitHub image caching can affect the values shown.

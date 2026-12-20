@@ -143,7 +143,13 @@ class Tests(unittest.TestCase):
 
         def repo(day, owner=1, fork=False, license_name="MITNC"):
             return {
-                "events": [{"date": f"2026-12-{day}T12:00:00Z"}],
+                "events": [
+                    {
+                        "date": f"2026-12-{day}T12:00:00Z",
+                        "type": "Born",
+                        "target": "MITNC",
+                    }
+                ],
                 "owner": owner,
                 "fork": fork,
                 "license": license_name,
@@ -160,7 +166,14 @@ class Tests(unittest.TestCase):
             ],
         }
         self.assertEqual(
-            metrics(sample), {"repositories": 3, "owners": 2, "adoptions-24h": 1}
+            metrics(sample),
+            {
+                "repositories": 3,
+                "owners": 2,
+                "adoptions-24h": 1,
+                "all-time": 4,
+                "migrated": 0,
+            },
         )
 
     def test_metric_badges(self):
@@ -172,3 +185,38 @@ class Tests(unittest.TestCase):
             for n in (0, 1234567):
                 image = ET.fromstring(svg(key, n))
                 self.assertIn(f"{n:,}", image.attrib["aria-label"])
+
+    def test_lifetime_counts(self):
+        from metrics import metrics
+
+        stamp = "2026-12-20T12:00:00Z"
+        adoption = {"type": "Migrated", "target": "MITNC", "date": stamp}
+        departure = {"type": "Left", "target": "MIT", "date": stamp}
+
+        def row(events, fork=False):
+            return {
+                "fork": fork,
+                "events": events,
+                "license": events[-1]["target"],
+                "owner": 1,
+            }
+
+        snapshot = {
+            "updated": stamp,
+            "repositories": [
+                row([adoption, departure]),
+                row([adoption, departure, adoption]),
+                row([adoption], True),
+                row([dict(adoption, type="Added")]),
+            ],
+        }
+        self.assertEqual(
+            metrics(snapshot),
+            {
+                "all-time": 3,
+                "migrated": 2,
+                "adoptions-24h": 2,
+                "repositories": 2,
+                "owners": 1,
+            },
+        )

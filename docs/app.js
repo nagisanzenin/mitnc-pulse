@@ -164,14 +164,48 @@ function table(items) {
 }
 function explore() {
   const live = page === "live";
+  const custom = {
+    "all-time": [
+      "All-time adoption",
+      "Each project appears once at its latest recorded adoption, even if it later left MITNC.",
+    ],
+    migrated: [
+      "All-time migrations",
+      "Each project appears once at its latest recorded switch from a recognized license.",
+    ],
+    "last-day": [
+      "Adoptions in 24 hours",
+      "Active projects whose latest adoption commit falls in the 24 hours ending " +
+        date(data.updated) +
+        ".",
+    ],
+  }[page];
+  function visibleEvents(r) {
+    if (live) return r.events;
+    if (page === "last-day") {
+      const elapsed = Date.parse(data.updated) - Date.parse(r.last.date);
+      return r.license === "MITNC" && elapsed >= 0 && elapsed < 86400000
+        ? [r.last]
+        : [];
+    }
+    if (custom) {
+      const event = r.events.findLast((e) =>
+        page === "migrated" ? e.type === "Migrated" : e.target === "MITNC",
+      );
+      return event ? [event] : [];
+    }
+    return [r.last];
+  }
   const preset = { new: "Born", migrations: "Migrated" }[page];
   main.innerHTML =
-    intro(
-      live ? "Activity feed" : "Explore repositories",
-      live
-        ? "All recorded changes, including departures."
-        : "Search by project name, owner, or GitHub URL.",
-    ) +
+    (custom
+      ? intro(...custom)
+      : intro(
+          live ? "Activity feed" : "Explore repositories",
+          live
+            ? "All recorded changes, including departures."
+            : "Search by project name, owner, or GitHub URL.",
+        )) +
     `${page === "migrations" ? migrationMap() : ""}<div class="filters"><input type="search" aria-label="Repository" placeholder="Search owner/repository…"><select id="kind" aria-label="Event">${options(["All events", ...Object.keys(colors)])}</select><select id="lang" aria-label="Language">${options(["All languages", ...new Set(all.map((r) => r.language).sort())])}</select><select id="prev" aria-label="Previous license">${options(["All origins", ...new Set(all.flatMap((r) => r.events.map((e) => e.previous)).sort())])}</select>
  <select id="order" aria-label="Sort by">${options(["Newest", "Most stars", "Oldest"])}</select></div>
  <div class="row"><small id="total"></small><label><input id="forks" type="checkbox"> Include forks</label></div><div id="results" style="margin-top:12px"></div>`;
@@ -189,7 +223,7 @@ function explore() {
           r.name.toLowerCase().includes(q) &&
           (!$("#lang").selectedIndex || r.language === $("#lang").value),
       )
-      .flatMap((r) => (live ? r.events : [r.last]).map((e) => ({ r, e })))
+      .flatMap((r) => visibleEvents(r).map((e) => ({ r, e })))
       .filter(
         ({ e }) =>
           (!$("#kind").selectedIndex || e.type === $("#kind").value) &&
@@ -323,7 +357,15 @@ function render() {
         "active",
         a.hash ===
           "#" +
-            (["live", "new", "migrations", "repo"].includes(page)
+            ([
+              "all-time",
+              "migrated",
+              "last-day",
+              "live",
+              "new",
+              "migrations",
+              "repo",
+            ].includes(page)
               ? "explore"
               : page),
       ),
@@ -334,7 +376,18 @@ function render() {
     );
   else if (page === "data") methodology();
   else if (page === "rankings") rankings();
-  else if (["explore", "live", "migrations", "new"].includes(page)) explore();
+  else if (
+    [
+      "all-time",
+      "migrated",
+      "last-day",
+      "explore",
+      "live",
+      "migrations",
+      "new",
+    ].includes(page)
+  )
+    explore();
   else overview();
   window.scrollTo(0, 0);
 }
