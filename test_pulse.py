@@ -5,7 +5,6 @@ from unittest.mock import patch
 from update import DATA
 from verify import ROOT, classify, identify, valid, verify
 
-
 # Git repositories can use 40- or 64-character object IDs.
 COMMIT_ID = r"^[0-9a-f]{40}(?:[0-9a-f]{24})?\Z"
 
@@ -121,6 +120,7 @@ class Tests(unittest.TestCase):
 
             with (
                 patch.object(update, "DATA", data),
+                patch.object(update, "prefetch", return_value={}),
                 patch.object(update, "STATE", queue),
                 patch.object(
                     update,
@@ -238,3 +238,64 @@ class Tests(unittest.TestCase):
                 "owners": 1,
             },
         )
+
+    def test_blob_reuse(self):
+        import batch
+
+        node = {
+            "oid": "head",
+            "history": {"nodes": []},
+            "tree": {
+                "entries": [
+                    {"name": "LICENSE", "type": "blob", "oid": "blob", "size": 3}
+                ]
+            },
+        }
+        info = {
+            "nameWithOwner": "org/repo",
+            "databaseId": 7,
+            "owner": {"databaseId": 1},
+            "stargazerCount": 0,
+            "primaryLanguage": None,
+            "isPrivate": False,
+            "isFork": False,
+            "defaultBranchRef": {"target": node},
+        }
+        blob = {"oid": "blob", "isTruncated": False, "text": "abc", "byteSize": 3}
+        contents = {}
+        with patch.object(
+            batch,
+            "query",
+            side_effect=[{"r0": info}, {"r0": {"object": blob}}, {"r0": info}],
+        ) as query:
+            first = batch.prefetch(["org/repo"], contents)
+            second = batch.prefetch(["org/repo"], contents)
+        self.assertEqual(query.call_count, 3)
+        self.assertEqual(first, second)
+        self.assertEqual(first["repos/org/repo/git/blobs/blob"]["content"], "YWJj")
+
+    def test_budget_preserves_queue(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        import update
+
+        with TemporaryDirectory() as folder:
+            data = Path(folder) / "data.json"
+            queue = Path(folder) / "state.json"
+            data.write_text(json.dumps({"repositories": []}))
+            queue.write_text(
+                json.dumps({"pending": ["a/b", "c/d", "e/f"], "recent": {}})
+            )
+            with (
+                patch.object(update, "DATA", data),
+                patch.object(update, "STATE", queue),
+                patch.object(update, "discover", return_value={}),
+                patch.object(update, "api", return_value=[]),
+                patch.object(update, "prefetch", return_value={}),
+                patch.object(
+                    update, "verify", side_effect=[None, update.source.BudgetReached()]
+                ),
+            ):
+                update.refresh()
+            self.assertEqual(json.loads(queue.read_text())["pending"], ["c/d", "e/f"])

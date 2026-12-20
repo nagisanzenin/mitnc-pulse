@@ -7,10 +7,23 @@ import time
 import urllib.parse
 
 
+class BudgetReached(Exception):
+    """Pause on the next candidate, retaining the queue."""
+
+
+rest_calls = 0
+search_failures = []
+
+
 def api(endpoint, *args):
+    global rest_calls
     for attempt in range(3):
+        if not endpoint.startswith("search/"):
+            if rest_calls >= 55:
+                raise BudgetReached
+            rest_calls += 1
         p = subprocess.run(
-            ["gh", "api", endpoint, *args], check=False, capture_output=True
+            ["gh", "api", endpoint, *args], check=False, capture_output=True, timeout=25
         )
         if not p.returncode:
             return json.loads(p.stdout)
@@ -30,6 +43,7 @@ def valid(name):
 
 
 def discover(full=False):
+    search_failures.clear()
     names = {}
     for kind, query, limit in [
         ("commits", "MITNC", 10 if full else 2),
@@ -41,7 +55,8 @@ def discover(full=False):
                 data = api(
                     f"search/{kind}?q={urllib.parse.quote(query)}&per_page=100&page={page}{extra}"
                 )
-            except RuntimeError as e:
+            except (RuntimeError, subprocess.TimeoutExpired, LookupError) as e:
+                search_failures.append(kind)
                 print("Search unavailable", kind, e, flush=True)
                 break
             for row in data["items"]:
@@ -49,7 +64,7 @@ def discover(full=False):
                 if not r["private"] and (kind == "commits" or "/" not in row["path"]):
                     names[r["full_name"]] = r["id"]
             print(kind, page, len(names), flush=True)
-            if len(data["items"]) < 100:
+            if len(data["items"]) < 100 or page == limit:
                 break
             time.sleep(6.2 if kind == "code" else 2.1)
     return names

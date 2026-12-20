@@ -29,7 +29,7 @@ See the [delivery plan and operating budget](PLAN.md). To suggest a test case, o
 
 ## Data API
 
-Fetch [api/v1.json](https://nagisanzenin.github.io/mitnc-pulse/api/v1.json) without authentication. Cache responses and poll at most every 15 minutes. Timestamps are UTC.
+Fetch [api/v1.json](https://nagisanzenin.github.io/mitnc-pulse/api/v1.json) without authentication. Cache responses and poll at most every 5 minutes. Timestamps are UTC.
 
 - `updated` records the last batch and `search` the most recent successful discovery. `pending` counts unverified leads and `errors` counts deferred checks in that batch.
 - Each entry in `repositories` has a numeric GitHub ID, name, owner ID, language, stars, fork flag, last checked time, head SHA, root file path, and current license classification. If `stale` is true, the last recheck failed.
@@ -51,7 +51,13 @@ Visit http://localhost:8000. The committed snapshot works offline except for Git
 
 ## Operations
 
-GitHub Actions refreshes up to 30 projects per run, then builds and publishes GitHub Pages. The schedule targets minutes 07, 22, 37 and 52 UTC each hour. Open an issue titled `Submit: owner/repo` for priority verification. Never submit secrets. Only public repository names are accepted. The discovery queue contains unverified leads and must not be counted as adoptions.
+The [Pulse workflow](https://github.com/nagisanzenin/mitnc-pulse/actions/workflows/pulse.yml) targets a scan every five minutes starting at minute 02 UTC. GitHub may delay or skip scheduled runs. A code push rebuilds Pages without scanning.
+
+Each scan attempts up to 96 projects in batches of eight. The collector fetches repository metadata, root files and recent history via GitHub GraphQL and reuses identical blobs within the scan. REST covers missing evidence, alternate file names and longer histories. Each run stops starting new checks after 205 seconds or 55 core REST calls. Search uses its own quota. Unfinished candidates stay queued. Only standard GitHub-hosted Linux runners and GitHub Pages are used.
+
+A failed scan or deployment opens one GitHub issue assigned to the maintainer. The same warning applies if a search source fails, the batch collector falls back to REST, or five or more checks are deferred. The next healthy scan and deploy closes the issue. Individual deferrals appear in the scan summary. If GitHub never starts the job, it cannot send an issue notification. The dashboard shows a delay after 15 minutes without a successful search.
+
+ Open an issue titled `Submit: owner/repo` for priority verification. Never submit secrets. Only public repository names are accepted. The discovery queue contains unverified leads and must not be counted as adoptions.
 
 The [methodology](https://nagisanzenin.github.io/mitnc-pulse/#data) explains evidence and limitations. To recover a snapshot, restore both `queue.json` and `docs/api/v1.json` from the same known-good commit, run tests, and push to main. Use the Pulse workflow's manual run to resume scanning.
 

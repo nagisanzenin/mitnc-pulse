@@ -2,10 +2,15 @@
 
 import datetime
 import json
+import os
+import subprocess
+import time
 from pathlib import Path
 
+import discover as source
+from batch import prefetch
 from discover import api, discover, valid
-from verify import now, verify
+from verify import CACHE, now, verify
 
 DATA = Path("docs/api/v1.json")
 STATE = Path("queue.json")
@@ -17,14 +22,23 @@ def save(data, queue):
         path.write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n")
 
 
+LIMIT = 96
+GROUP = 8
+
+
 def refresh():
+    started = time.monotonic()
+    source.rest_calls = 0
+    CACHE.clear()
     data = json.loads(DATA.read_text())
     queue = json.loads(STATE.read_text())
     rows = {r["id"]: r for r in data["repositories"]}
     today = now()[:10]
     full = queue.get("sweep") != today
     found = discover(full)
-    if found and full:
+    if len(source.search_failures) == 2:
+        raise RuntimeError("Both discovery searches failed")
+    if found and full and not source.search_failures:
         queue["sweep"] = today
     if found:
         data["search"] = now()
@@ -37,7 +51,8 @@ def refresh():
             name = issue["title"].removeprefix("Submit: ").strip()
             if issue["title"].startswith("Submit: ") and valid(name):
                 submitted.append(name)
-    except RuntimeError:
+    except (RuntimeError, LookupError, subprocess.TimeoutExpired):
+        source.search_failures.append("issues")
         print("Issue search unavailable")
     cutoff = (
         (datetime.datetime.now(datetime.UTC) - datetime.timedelta(days=2))
@@ -60,30 +75,61 @@ def refresh():
         + "Z"
     ]
     # Reserve capacity for new commits even during the historical backfill.
-    fresh = [n for n in found if n not in known and n not in recent][:6]
-    slots = min(24, max(10, (len(rows) + 87) // 88, 30 - len(pending) - len(priority)))
+    fresh = [n for n in found if n not in known and n not in recent][:20]
+    slots = min(
+        72, max(16, (len(rows) + 239) // 240, LIMIT - len(pending) - len(priority))
+    )
     batch = {r["name"]: r for r in due[:slots]}
     for name in priority + fresh + pending:
-        if len(batch) >= 30:
+        if len(batch) >= LIMIT:
             break
         batch[name] = None
     errors = 0
     attempted = set()
-    for name, old in batch.items():
+    names = list(batch)
+    contents = {}
+    fallback = False
+    for i, (name, old) in enumerate(batch.items()):
+        if time.monotonic() - started > 205 or source.rest_calls >= 55:
+            break
+        if i % GROUP == 0:
+            CACHE.clear()
+            if not fallback:
+                try:
+                    CACHE.update(prefetch(names[i : i + GROUP], contents))
+                except (RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
+                    print("GraphQL fallback", type(exc).__name__)
+                    fallback = True
         attempted.add(name)
         try:
             row = verify(name, old)
             if row:
                 rows[row["id"]] = row
             recent[name] = today
-        except (RuntimeError, LookupError, ValueError) as exc:
+        except source.BudgetReached:
+            attempted.discard(name)
+            break
+        except (
+            RuntimeError,
+            LookupError,
+            ValueError,
+            subprocess.TimeoutExpired,
+        ) as exc:
             print("Deferred", name, type(exc).__name__)
             if old:
                 old["stale"] = True
                 old["attempted"] = now()
             errors += 1
-            if errors >= 5:
+            if errors >= 12:
                 break
+    CACHE.clear()
+    if batch and len(attempted) == errors:
+        raise RuntimeError("No repository checks succeeded")
+    warnings = source.search_failures.copy()
+    if fallback:
+        warnings.append("GraphQL fallback")
+    if errors >= 5:
+        warnings.append("multiple deferred checks")
     queue.update(
         recent=recent,
         pending=[n for n in pending if n not in attempted]
@@ -94,8 +140,20 @@ def refresh():
         repositories=list(rows.values()),
         pending=len(queue["pending"]),
         errors=errors,
+        processed=len(attempted),
+        warnings=warnings,
     )
     save(data, queue)
+    summary = f"Checked {len(attempted)} repositories, {errors} deferred, {len(queue['pending'])} queued, {source.rest_calls} core REST calls."
+    print(summary)
+    if warnings:
+        print("::warning::" + ", ".join(warnings))
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+            print(summary, file=out)
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            print(f"degraded={str(bool(warnings)).lower()}", file=out)
 
 
 if __name__ == "__main__":

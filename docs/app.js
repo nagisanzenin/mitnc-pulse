@@ -52,8 +52,10 @@ const link = (r) =>
   `<a class="name" href="#repo/${r.name}"><img alt="" width="26" height="26" loading="lazy" src="https://avatars.githubusercontent.com/u/${r.owner}?s=52"><b><span>${r.name.split("/")[0]} / </span>${r.name.split("/")[1]}</b></a>`;
 const status = () => {
   const d = data.search,
-    late = Date.now() - Date.parse(d) > 3600000;
-  return `<div class="status ${late ? "late" : ""}" title="${date(d)}"><i class="dot"></i>${late ? "Delayed · " : ""}Last search ${age(d)}</div>`;
+    late = Date.now() - Date.parse(d) > 900000;
+  if (late || data.warnings?.length)
+    return `<a class="status late" href="https://github.com/nagisanzenin/mitnc-pulse/actions/workflows/pulse.yml" title="View workflow runs"><i class="dot"></i>${late ? "Delayed" : "Partial scan"} · Last search ${age(d)} ↗</a>`;
+  return `<div class="status" title="${date(d)}"><i class="dot"></i>Last search ${age(d)}</div>`;
 };
 function intro(title, desc) {
   return `<div class="row intro"><div><h1>${title}</h1><p>${desc}</p></div>${status()}</div>`;
@@ -315,7 +317,7 @@ function methodology() {
   main.innerHTML =
     intro("Data & API", "Open snapshots of observed MITNC adoption.") +
     `<section class="panel box"><h2>Use the data</h2><div class="actions"><a class="button primary" href="api/v1.json">JSON API ↗</a><a class="button" href="feed.xml">RSS feed ↗</a><a class="button" href="${project}/blob/main/README.md">API guide ↗</a></div>
- <pre>GET ${base}api/v1.json</pre><p>Last run ${date(data.updated)} · ${fmt(data.pending)} queued candidates · ${data.errors} deferred checks in this batch. The job is scheduled every 15 minutes. GitHub can delay or skip runs.</p></section>
+ <pre>GET ${base}api/v1.json</pre><p>Last run ${date(data.updated)} · ${fmt(data.pending)} queued candidates · ${data.errors} deferred checks in this batch. ${data.processed == null ? "" : fmt(data.processed) + " repositories checked."} Scans are scheduled every 5 minutes. GitHub can delay or skip runs.</p></section>
  <section class="panel box"><h2>How verification works</h2>
  <p>We search public GitHub commits and code, then compare a single root LICENSE, LICENCE or COPYING file to the <a href="${gh}the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE">pinned MITNC-1.0 text</a>, ignoring whitespace and the copyright line. Mentions alone never count.</p>
  <p>${tag("Born")} The file appears in a root commit of the visible history. Imports and history rewrites may obscure earlier terms.</p>
@@ -404,6 +406,7 @@ async function load() {
       .filter((r) => !r.fork)
       .flatMap((r) => r.events.map((e) => ({ r, e })))
       .sort((a, b) => b.e.date.localeCompare(a.e.date));
+    if ($(".status")) $(".status").outerHTML = status();
     if (first) render();
     else if (!dialog.open && page === "overview") {
       const period = $("#period").value;
@@ -411,13 +414,13 @@ async function load() {
       $("#period").value = period;
       chart();
     } else if (page === "live" && main.oninput) {
-      $(".status").outerHTML = status();
       const previousLimit = limit;
       main.oninput();
       while (limit < previousLimit && $("#more")) $("#more").click();
     }
   } catch (e) {
     console.error(e);
+    if (data && $(".status")) $(".status").outerHTML = status();
     if (!data)
       main.innerHTML =
         '<p>Unable to load the snapshot. <a href="">Retry</a></p>';

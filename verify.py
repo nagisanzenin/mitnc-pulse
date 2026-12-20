@@ -5,7 +5,17 @@ import datetime
 import hashlib
 import re
 
-from discover import api, valid
+from discover import api as rest
+from discover import valid
+
+CACHE = {}
+
+
+def api(path):
+    if path in CACHE:
+        return CACHE[path]
+    return rest(path)
+
 
 REFERENCE = "bc8d0643b011cede4a1d27c413a438071597829b7492bf761d0a4c99ba44c8e9"
 ROOT = re.compile(r"(?:licen[cs]e|copying)(?:\.(?:md|txt|rst))?", re.IGNORECASE)
@@ -104,10 +114,16 @@ def verify(repo, old=None):
     if current != "MITNC" and old["license"] != "MITNC":
         return row
     history = api(f"repos/{repo}/commits?sha={head}&path={path}&per_page=12")
+    # The fast path has only the last change. Fetch older revisions when
+    # that commit merely edited an already adopted license.
     for c in history:
         parents = c["parents"]
         before = "None" if not parents else read(repo, tree(repo, parents[0]["sha"])[1])
         if current == "MITNC" and before == "MITNC":
+            key = f"repos/{repo}/commits?sha={head}&path={path}&per_page=12"
+            if key in CACHE:
+                CACHE.pop(key)
+                history.extend(api(key)[1:])
             continue
         if current != "MITNC" and before != "MITNC":
             break
