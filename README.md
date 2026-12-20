@@ -54,3 +54,11 @@ Visit http://localhost:8000. The committed snapshot works offline except for Git
 GitHub Actions refreshes up to 30 projects per run, then builds and publishes GitHub Pages. The schedule targets minutes 07, 22, 37 and 52 UTC each hour. Open an issue titled `Submit: owner/repo` for priority verification. Never submit secrets. Only public repository names are accepted. The discovery queue contains unverified leads and must not be counted as adoptions.
 
 The [methodology](https://nagisanzenin.github.io/mitnc-pulse/#data) explains evidence and limitations. To recover a snapshot, restore both `queue.json` and `docs/api/v1.json` from the same known-good commit, run tests, and push to main. Use the Pulse workflow's manual run to resume scanning.
+
+## Adoption badges
+
+[![MITNC repositories](https://nagisanzenin.github.io/mitnc-pulse/badges/repositories.svg)](https://nagisanzenin.github.io/mitnc-pulse/#explore)
+[![Unique owners](https://nagisanzenin.github.io/mitnc-pulse/badges/owners.svg)](https://nagisanzenin.github.io/mitnc-pulse/#rankings)
+[![Adoptions in 24 hours](https://nagisanzenin.github.io/mitnc-pulse/badges/adoptions-24h.svg)](https://nagisanzenin.github.io/mitnc-pulse/#live)
+
+[Timestamped metrics](https://nagisanzenin.github.io/mitnc-pulse/badges/metrics.json) are generated with every snapshot. The population is public, non-fork repositories whose last verified root license matched MITNC. Owners are distinct GitHub account IDs, including organizations. The rolling 24-hour count includes each active repository once if its latest adoption commit falls within the 24 hours ending at the snapshot timestamp. This includes new projects, migrations, added license files, returns and unclear prior licenses. Discovery time does not affect eligibility. Backfills, delayed scans and GitHub image caching can change or delay the displayed counts. Coverage is partial.

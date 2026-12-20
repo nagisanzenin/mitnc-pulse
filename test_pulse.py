@@ -137,3 +137,38 @@ class Tests(unittest.TestCase):
             self.assertEqual(identify(text.replace("Example\n", "Jane\n")), "MITNC")
             self.assertEqual(identify(text.replace("these", "   these")), "MITNC")
             self.assertNotEqual(identify(text + " plus another restriction"), "MITNC")
+
+    def test_adoption_window(self):
+        from metrics import metrics
+
+        def repo(day, owner=1, fork=False, license_name="MITNC"):
+            return {
+                "events": [{"date": f"2026-12-{day}T12:00:00Z"}],
+                "owner": owner,
+                "fork": fork,
+                "license": license_name,
+            }
+
+        sample = {
+            "updated": "2026-12-20T12:00:00Z",
+            "repositories": [
+                repo(19),
+                repo(20),
+                repo(21, 2),
+                repo(20, 3, True),
+                repo(20, 4, False, "MIT"),
+            ],
+        }
+        self.assertEqual(
+            metrics(sample), {"repositories": 3, "owners": 2, "adoptions-24h": 1}
+        )
+
+    def test_metric_badges(self):
+        import xml.etree.ElementTree as ET
+
+        from metrics import LABELS, svg
+
+        for key in LABELS:
+            for n in (0, 1234567):
+                image = ET.fromstring(svg(key, n))
+                self.assertIn(f"{n:,}", image.attrib["aria-label"])

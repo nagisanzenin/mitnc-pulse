@@ -6,11 +6,14 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from metrics import publish
 from update import DATA
 
 
 def build():
-    rows = json.loads(DATA.read_text())["repositories"]
+    snapshot = json.loads(DATA.read_text())
+    publish(snapshot)
+    rows = snapshot["repositories"]
     channel = ET.Element("channel")
 
     def field(node, key, text):
