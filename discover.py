@@ -94,11 +94,7 @@ def discover(full=False, state=None):
                 )
             except RateLimited as e:
                 if kind == "code":
-                    delay = (
-                        e.retry_after
-                        if e.retry_after is not None
-                        else CODE_SEARCH_COOLDOWN
-                    )
+                    delay = max(e.retry_after or 0, CODE_SEARCH_COOLDOWN)
                     backoff["code"] = int(time.time() + delay + RATE_LIMIT_MARGIN)
                     print("Search deferred", kind, e, flush=True)
                 else:

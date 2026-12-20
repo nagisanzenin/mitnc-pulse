@@ -300,7 +300,7 @@ class Tests(unittest.TestCase):
                 update.refresh()
             self.assertEqual(json.loads(queue.read_text())["pending"], ["c/d", "e/f"])
 
-    def test_code_search_429_uses_retry_after(self):
+    def test_code_search_429_uses_cooldown_and_retry_after(self):
         import discover
 
         self.addCleanup(discover.search_failures.clear)
@@ -318,13 +318,25 @@ class Tests(unittest.TestCase):
             patch.object(discover.time, "time", return_value=1000.0),
         ):
             discover.discover(state=state)
-        self.assertEqual(state["search_backoff"]["code"], 1379)
+        self.assertEqual(state["search_backoff"]["code"], 1485)
         self.assertEqual(discover.search_failures, [])
         self.assertEqual(discover.search_skipped, [])
         self.assertEqual(
             discover.retry_after(b"gh: try again in 374.777737698s (HTTP 429)\n"),
             374.777737698,
         )
+
+        state = {}
+        with (
+            patch.object(
+                discover,
+                "api",
+                side_effect=[{"items": []}, discover.RateLimited("HTTP 429", 900)],
+            ),
+            patch.object(discover.time, "time", return_value=2000.0),
+        ):
+            discover.discover(state=state)
+        self.assertEqual(state["search_backoff"]["code"], 2905)
 
     def test_code_search_backoff_skips_without_warning(self):
         import discover
