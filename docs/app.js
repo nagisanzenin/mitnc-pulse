@@ -118,12 +118,7 @@ function bars(pairs, key = "prev") {
 function overview() {
   const migrated = active.filter((r) => r.last.type === "Migrated");
   const stats = [
-    [
-      "Active repositories",
-      active.length,
-      "Verified root licenses",
-      "active",
-    ],
+    ["Active repositories", active.length, "Verified root licenses", "active"],
     ["Migrated", migrated.length, "From another license", "migrations"],
     [
       "Born MITNC",
@@ -564,8 +559,8 @@ async function load(force = false) {
       return res.json();
     };
     const first = !data;
-    if (!first && !force && !failed) {
-      const latest = await get("badges/metrics.json");
+    const latest = await get("badges/metrics.json").catch(() => null);
+    if (latest && !first && !force && !failed) {
       if (latest.updated === data.updated) {
         if (refreshView) refreshView();
         else if (page === "overview") {
@@ -575,7 +570,14 @@ async function load(force = false) {
         return;
       }
     }
-    const next = await get("api/v1.json");
+    const version = latest?.updated?.replace(/[^0-9]/g, "");
+    let next;
+    if (version?.length === 14) {
+      next = await get("api/snapshot-" + version + ".json").catch(() => null);
+    }
+    if (!next) next = await get("api/v1.json");
+    if (latest && next.updated < latest.updated)
+      throw Error("Snapshot is still publishing");
     if (data && next.updated < data.updated) return;
     data = next;
     failed = false;

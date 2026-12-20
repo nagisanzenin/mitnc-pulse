@@ -12,6 +12,14 @@ from update import DATA
 
 def build():
     snapshot = json.loads(DATA.read_text())
+    # Give each deployment a unique path so an older cached v1.json
+    # cannot mask a new metrics timestamp. Keep v1.json for API clients.
+    stamp = datetime.datetime.fromisoformat(snapshot["updated"]).strftime(
+        "%Y%m%d%H%M%S"
+    )
+    DATA.with_name(f"snapshot-{stamp}.json").write_text(
+        json.dumps(snapshot, separators=(",", ":"))
+    )
     publish(snapshot)
     rows = snapshot["repositories"]
     channel = ET.Element("channel")
