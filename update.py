@@ -22,7 +22,7 @@ def save(data, queue):
         path.write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n")
 
 
-LIMIT = 96
+LIMIT = 160
 GROUP = 8
 
 
@@ -35,10 +35,10 @@ def refresh():
     rows = {r["id"]: r for r in data["repositories"]}
     today = now()[:10]
     full = queue.get("sweep") != today
-    found = discover(full)
+    found = discover(full, queue)
     if len(source.search_failures) == 2:
         raise RuntimeError("Both discovery searches failed")
-    if found and full and not source.search_failures:
+    if found and full and not source.search_failures and not source.search_skipped:
         queue["sweep"] = today
     if found:
         data["search"] = now()
