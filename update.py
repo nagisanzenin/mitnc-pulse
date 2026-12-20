@@ -10,6 +10,7 @@ from pathlib import Path
 import discover as source
 from batch import prefetch
 from discover import api, discover, valid
+from stars import carry_history, refresh_stars
 from verify import CACHE, now, verify
 
 DATA = Path("docs/api/v1.json")
@@ -104,6 +105,7 @@ def refresh():
         try:
             row = verify(name, old)
             if row:
+                carry_history(row, rows.get(row["id"]))
                 rows[row["id"]] = row
             recent[name] = today
         except source.BudgetReached:
@@ -130,6 +132,8 @@ def refresh():
         warnings.append("GraphQL fallback")
     if errors >= 5:
         warnings.append("multiple deferred checks")
+    if not fallback:
+        refresh_stars(rows.values(), started)
     queue.update(
         recent=recent,
         pending=[n for n in pending if n not in attempted]

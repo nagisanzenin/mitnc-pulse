@@ -120,6 +120,7 @@ class Tests(unittest.TestCase):
 
             with (
                 patch.object(update, "DATA", data),
+                patch.object(update, "refresh_stars"),
                 patch.object(update, "prefetch", return_value={}),
                 patch.object(update, "STATE", queue),
                 patch.object(
@@ -294,6 +295,7 @@ class Tests(unittest.TestCase):
             )
             with (
                 patch.object(update, "DATA", data),
+                patch.object(update, "refresh_stars"),
                 patch.object(update, "STATE", queue),
                 patch.object(update, "discover", return_value={}),
                 patch.object(update, "api", return_value=[]),
@@ -350,9 +352,7 @@ class Tests(unittest.TestCase):
         self.addCleanup(discover.search_skipped.clear)
         state = {}
         with (
-            patch.object(
-                discover, "api", side_effect=[{"items": []}, {"items": []}]
-            ),
+            patch.object(discover, "api", side_effect=[{"items": []}, {"items": []}]),
             patch.object(discover.time, "time", return_value=1000.0),
         ):
             discover.discover(state=state)
@@ -372,3 +372,17 @@ class Tests(unittest.TestCase):
         self.assertIn("search/commits", calls[0])
         self.assertEqual(discover.search_skipped, ["code"])
         self.assertEqual(discover.search_failures, [])
+
+    def test_star_baseline(self):
+        from stars import carry_history, record
+
+        row = {"checked": "2026-12-01T00:00:00Z", "stars": 20}
+        record(row, 20, "2026-12-02T00:00:00Z")
+        self.assertEqual(len(row["starHistory"]), 1)
+        record(row, 19, "2026-12-03T00:00:00Z")
+        record(row, 31, "2026-12-12T00:00:00Z")
+        record(row, 110, "2026-12-11T00:00:00Z")
+        self.assertEqual(row["stars"], 31)
+        fresh = {"checked": "2026-12-13T00:00:00Z", "stars": 32}
+        carry_history(fresh, row)
+        self.assertEqual([n for t, n in fresh["starHistory"]], [19, 31, 32])
