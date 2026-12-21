@@ -24,10 +24,10 @@ const age = (d) => {
         : Math.floor(m / 1440) + "d ago";
 };
 const colors = {
-  Migrated: "#108664",
-  Born: "#8463cf",
-  Added: "#5a9de3",
-  Unknown: "#a5b4b1",
+  Migrated: "var(--migrated)",
+  Born: "var(--born)",
+  Added: "var(--added)",
+  Unknown: "var(--unknown)",
   Left: "#d46653",
 };
 const label = (k) => (k === "Born" ? "Born MITNC" : k);
@@ -119,7 +119,6 @@ function overview() {
   const migrated = active.filter((r) => r.last.type === "Migrated");
   const totalStars = active.reduce((sum, r) => sum + r.stars, 0);
   const stats = [
-    ["Active repositories", active.length, "Verified root licenses", "active"],
     ["Total stars", totalStars, "Across active repos", "rankings"],
     ["Migrated", migrated.length, "From another license", "migrations"],
     [
@@ -135,12 +134,12 @@ function overview() {
       "rankings?by=owners",
     ],
   ];
-  main.innerHTML =
-    intro(
-      "Adoption overview",
-      "Tracking MITNC-1.0 license changes across public GitHub repositories.",
-    ) +
-    `<div class="stats">${stats.map(([title, v, note, to]) => `<a class="stat box" href="#${to}"><div class="row"><strong>${title}</strong><span class="icon">→</span></div><b>${fmt(v)}</b><small>${note}</small></a>`).join("")}</div>
+  main.innerHTML = `<section class="sky">
+    <div class="signal">GitHub // License tracker</div>
+    <h1><a href="#active"><b>${fmt(active.length)}</b>Repositories on <em>MITNC</em> →</a></h1>
+    <div class="telemetry">${status()}<a href="#data">How we verify →</a></div>
+    </section>
+    <div class="stats">${stats.map(([title, v, note, to]) => `<a class="stat box" href="#${to}"><div class="row"><strong>${title}</strong><span class="icon">→</span></div><b>${fmt(v)}</b><small>${note}</small></a>`).join("")}</div>
  <div class="charts"><section class="box chart"><div class="row"><h2>Adoption activity</h2><select id="period" aria-label="Activity period"><option value="24">24 hours</option><option value="168">7 days</option><option value="720">30 days</option></select></div><div id="plot"></div>
  <div class="legend">${Object.entries(colors)
    .slice(0, 4)
@@ -360,7 +359,7 @@ function methodology() {
  <p>${tag("Unknown")} MITNC is verified but the previous terms are unclear.</p>
  <p>${tag("Left")} A later check found a replacement or removal. An inaccessible repository retains its last known status and is flagged for recheck.</p>
   <h2>Trending</h2><p>We take periodic snapshots of GitHub star counts and rank active projects by positive net change. Forks and projects marked stale are excluded. For each window we compare the most recent sample with the last known count at the start of the window, or the first available sample if history is shorter. Click a repository for its measurement times. Star counts are refreshed in batches, so not every project is sampled on every run.</p>
-  <h2>Coverage limits</h2><p>Counts reflect last verified states, excluding forks. Owner IDs count accounts, not individuals. The activity feed and RSS use detection time. The chart uses commit time in UTC. If a commit is dated after the snapshot, the list uses detection time for sorting and flags clock skew. Search indexing, result caps, alternate filenames, and changes between checks can leave gaps. Historical discovery starts with the most recent adoption. MITNC is source-available. This tracker provides evidence, not legal advice.</p>
+  <h2>Coverage limits</h2><p>Counts reflect last verified states, excluding forks. Pulse matches the standard MITNC text after normalizing whitespace and removing a copyright line. Extra scope clauses can cause a repository to be classified as a variant and excluded. We include verified commits from before Pulse launched. Owner IDs count accounts, not individuals. The activity feed and RSS use detection time. The chart uses commit time in UTC. If a commit is dated after the snapshot, the list uses detection time for sorting and flags clock skew. Search indexing, result caps, alternate filenames, and changes between checks can leave gaps. Historical discovery starts with the most recent adoption. MITNC is source-available. This tracker provides evidence, not legal advice.</p>
   <h2>Traffic</h2><p>Page visits are counted with Cloudflare Web Analytics, without cookies.</p><a href="${project}/issues/new">Report a correction ↗</a></section>`;
 }
 $("#submit").onclick = () => {
@@ -464,9 +463,13 @@ function migrationMap() {
       const height = (n / total) * (h * 0.6);
       const dest = offset + height / 2;
       offset += height;
-      const color = ["#108664", "#8364c4", "#4282c8", "#cb8521", "#528477"][
-        i % 5
-      ];
+      const color = [
+        "var(--migrated)",
+        "#8364c4",
+        "#4282c8",
+        "#cb8521",
+        "#528477",
+      ][i % 5];
       return `<a href="${filterLink("prev", source, "migrations")}"><text x="6" y="${y + 5}" font-size="15">${esc(source)}</text>
   <text x="163" y="${y + 5}" text-anchor="end" font-weight="bold" font-size="15">${n}</text>
   <path fill="${color}" opacity=".65" d="M184 ${y - 12} C340 ${y - 12} 350 ${dest - height / 2} 500 ${dest - height / 2} v${height} C350 ${dest + height / 2} 340 ${y + 12} 184 ${y + 12}Z"><title>${esc(source)} → MITNC · ${n}</title></path></a>`;
@@ -686,15 +689,6 @@ function setTheme(dark, save = false) {
 setTheme(document.documentElement.dataset.theme === "dark");
 $("#theme").onclick = () =>
   setTheme(document.documentElement.dataset.theme !== "dark", true);
-matchMedia("(prefers-color-scheme: dark)").addEventListener(
-  "change",
-  (event) => {
-    try {
-      if (!localStorage.getItem("pulse-theme")) setTheme(event.matches);
-    } catch {}
-  },
-);
-
 function movers(hours) {
   const end = Date.parse(data.updated),
     start = end - hours * 3600000;

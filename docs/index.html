@@ -11,9 +11,7 @@
     <link rel="icon" href="pulse.svg" />
     <script>
       (() => {
-        let theme = matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
+        let theme = "dark";
         try {
           theme = localStorage.getItem("pulse-theme") || theme;
         } catch {}

@@ -13,10 +13,10 @@ A reader should be able to move from a count to the projects behind it, then ope
 
 ## Visual system
 
-- Use a pale gray-green canvas `#F5F8F7`, white surfaces, ink `#103F35`, secondary text `#526762` and links `#006951`. Reserve the solid dark surface for the primary metric and primary action.
-- Use system sans-serif with tabular numerals to keep columns steady. Set page titles at 28–38 px, KPI values at 30–36 px, headings at 19 px, table text at 14 px and secondary labels at 12–13 px.
+- Put the verified active count over the shadowed side of the skyline. Use acid yellow for the primary number and action, cyan for links and scan status. Keep illustration out of the tables.
+- Use locally hosted Barlow Condensed ExtraBold Italic for titles and headline numbers, monospace for short labels and system sans-serif for rows and controls.
 - Use a 4 px spacing scale. Keep content within 1,180 px and leave 16 px between panels. Use thin borders and a visible keyboard focus ring. Give each control enough space to be targeted independently.
-- Pair each state with text. Green means migrated, purple means born with MITNC, blue means added, gray means unknown and red means left. Reserve amber for delayed or incomplete scans.
+- Pair each state with text. Cyan means migrated, pink means born with MITNC, violet means added, gray means unknown and red means left. Reserve amber for delayed or incomplete scans.
 
 ## Navigation and time
 
@@ -34,7 +34,7 @@ Before shipping, compare the counts on tiles, bars and filtered lists. Test a ne
 
 ## Color modes and incoming activity
 
-Use the system theme on first visit. The sun or moon control overrides that choice and stores the preference in this browser. Dark mode uses a #0C1316 background, #141F23 surfaces, #E5EFEC text and #61DFB1 interactive accents. Keep event labels readable without color.
+Default to dark mode and remember the reader’s choice. Use #08090D for the canvas, #111319 for panels and #ECEEF2 for text. Keep event labels readable without color.
 
 On Activity and Overview, compare repository ID plus commit SHA with the previous snapshot. Animate only incoming events, then fade the highlight. Preserve the reader's current filters and loaded history. With reduced motion, announce the count without animating rows. Opening a page or sorting existing records never simulates activity.
 
