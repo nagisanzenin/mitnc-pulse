@@ -2,7 +2,7 @@
 
 A public timeline of GitHub projects adopting, changing, or leaving [MITNC-1.0](https://github.com/the-shop/mitnc).
 
-[Dashboard](https://nagisanzenin.github.io/mitnc-pulse/) · [Activity](https://nagisanzenin.github.io/mitnc-pulse/#live) · [RSS](https://nagisanzenin.github.io/mitnc-pulse/feed.xml) · [JSON](https://nagisanzenin.github.io/mitnc-pulse/api/v1.json)
+[Dashboard](https://mitncpulse.dev/) · [Activity](https://mitncpulse.dev/#live) · [RSS](https://mitncpulse.dev/feed.xml) · [JSON](https://mitncpulse.dev/api/v1.json)
 
 Independent community project. Coverage is partial. Scheduled scans run in batches, with possible delays from GitHub indexing and Actions.
 
@@ -31,11 +31,11 @@ See the [delivery plan and operating budget](PLAN.md). To suggest a test case, o
 
 Overview sums the last sampled GitHub star counts of all active non-fork repositories. A person who starred several projects contributes a star to each. Select **Total stars** for the ranked breakdown. In Activity, enable **Latest per repo** to see a single current record for each project. Existing Explore links open that view.
 
-The [activity feed](https://nagisanzenin.github.io/mitnc-pulse/#live) and RSS use discovery time so a backfilled or future-dated commit cannot stay pinned at the top. Choose Latest commit to inspect repository history. The [rankings](https://nagisanzenin.github.io/mitnc-pulse/#rankings) compare active repositories by stars and [owners by project count](https://nagisanzenin.github.io/mitnc-pulse/#rankings?by=owners). See the [design guidelines](DESIGN.md).
+The [activity feed](https://mitncpulse.dev/#live) and RSS use discovery time so a backfilled or future-dated commit cannot stay pinned at the top. Choose Latest commit to inspect repository history. The [rankings](https://mitncpulse.dev/#rankings) compare active repositories by stars and [owners by project count](https://mitncpulse.dev/#rankings?by=owners). See the [design guidelines](DESIGN.md).
 
 ## Data API
 
-Fetch [api/v1.json](https://nagisanzenin.github.io/mitnc-pulse/api/v1.json) without authentication. Cache responses and poll at most every 5 minutes. Timestamps are UTC.
+Fetch [api/v1.json](https://mitncpulse.dev/api/v1.json) without authentication. Cache responses and poll at most every 5 minutes. Timestamps are UTC.
 
 - `updated` records the last batch and `search` the most recent successful discovery. `pending` counts unverified leads and `errors` counts deferred checks in that batch.
 - Each entry in `repositories` has a numeric GitHub ID, name, owner ID, language, stars, fork flag, last checked time, head SHA, root file path, and current license classification. If `stale` is true, the last recheck failed.
@@ -67,27 +67,27 @@ After a successful scan and deployment, open issues titled `Submit: owner/repo` 
 
  Open an issue titled `Submit: owner/repo` for priority verification. Never submit secrets. Only public repository names are accepted. The discovery queue contains unverified leads and must not be counted as adoptions.
 
-The [methodology](https://nagisanzenin.github.io/mitnc-pulse/#data) explains evidence and limitations. To recover a snapshot, restore both `queue.json` and `docs/api/v1.json` from the same known-good commit, run tests, and push to main. Use the Pulse workflow's manual run to resume scanning.
+The [methodology](https://mitncpulse.dev/#data) explains evidence and limitations. To recover a snapshot, restore both `queue.json` and `docs/api/v1.json` from the same known-good commit, run tests, and push to main. Use the Pulse workflow's manual run to resume scanning.
 
 ## Adoption badges
 
-[![All-time MITNC repository adopters](https://nagisanzenin.github.io/mitnc-pulse/badges/all-time.svg)](https://nagisanzenin.github.io/mitnc-pulse/#all-time)
-[![Repositories that migrated to MITNC](https://nagisanzenin.github.io/mitnc-pulse/badges/migrated.svg)](https://nagisanzenin.github.io/mitnc-pulse/#migrated)
-[![Adoptions in the past 24 hours](https://nagisanzenin.github.io/mitnc-pulse/badges/adoptions-24h.svg)](https://nagisanzenin.github.io/mitnc-pulse/#last-day)
-[![Distinct owners of active repositories](https://nagisanzenin.github.io/mitnc-pulse/badges/owners.svg)](https://nagisanzenin.github.io/mitnc-pulse/#rankings)
+[![All-time MITNC repository adopters](https://mitncpulse.dev/badges/all-time.svg)](https://mitncpulse.dev/#all-time)
+[![Repositories that migrated to MITNC](https://mitncpulse.dev/badges/migrated.svg)](https://mitncpulse.dev/#migrated)
+[![Adoptions in the past 24 hours](https://mitncpulse.dev/badges/adoptions-24h.svg)](https://mitncpulse.dev/#last-day)
+[![Distinct owners of active repositories](https://mitncpulse.dev/badges/owners.svg)](https://mitncpulse.dev/#rankings)
 
-[Timestamped metrics](https://nagisanzenin.github.io/mitnc-pulse/badges/metrics.json) exclude forks. Coverage is partial and starts with the adoption history Pulse can verify. Each repository ID counts at most once per metric.
+[Timestamped metrics](https://mitncpulse.dev/badges/metrics.json) exclude forks. Coverage is partial and starts with the adoption history Pulse can verify. Each repository ID counts at most once per metric.
 
 - **All-time adopters** includes every repository observed using MITNC, even if it later leaves or returns.
 - **Migrated** counts the subset with a recorded switch from a recognized prior license.
 - **Adoptions / 24h** counts active repositories whose latest adoption commit falls in the 24 hours ending at the snapshot timestamp. Discovery time does not affect eligibility.
 - **Unique owners** counts distinct GitHub account IDs, including organizations, among active projects.
 
-The [active repository badge](https://nagisanzenin.github.io/mitnc-pulse/badges/repositories.svg) remains available separately. Backfills, delayed scans and GitHub image caching can affect the values shown.
+The [active repository badge](https://mitncpulse.dev/badges/repositories.svg) remains available separately. Backfills, delayed scans and GitHub image caching can affect the values shown.
 
 ## Trending and appearance
 
-[Trending over 24 hours](https://nagisanzenin.github.io/mitnc-pulse/#trending) and [over 7 days](https://nagisanzenin.github.io/mitnc-pulse/#trending?window=7d) rank active non-fork projects by positive net change in GitHub stars. The baseline is the last observed count at or before the window boundary, or the first available observation for newer histories. A project needs a recent sample. Stale entries are excluded. Initial counts come from the project's existing snapshots. The results capture changes between samples. They cannot reconstruct activity before tracking began.
+[Trending over 24 hours](https://mitncpulse.dev/#trending) and [over 7 days](https://mitncpulse.dev/#trending?window=7d) rank active non-fork projects by positive net change in GitHub stars. The baseline is the last observed count at or before the window boundary, or the first available observation for newer histories. A project needs a recent sample. Stale entries are excluded. Initial counts come from the project's existing snapshots. The results capture changes between samples. They cannot reconstruct activity before tracking began.
 
 The collector refreshes up to 150 star counts per scan in three batches, prioritizing the 25 most starred projects and rotating the remaining slots by oldest measurement. In the API, `starsChecked` records the latest sample and `starHistory` stores timestamp/count pairs for the baseline and subsequent changes. No stargazer identities are stored.
 

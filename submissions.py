@@ -8,7 +8,7 @@ from discover import valid
 
 
 REPO = "nagisanzenin/mitnc-pulse"
-SITE = "https://nagisanzenin.github.io/mitnc-pulse/"
+SITE = "https://mitncpulse.dev/"
 DATA = Path(__file__).resolve().parent / "docs/api/v1.json"
 QUEUE = Path(__file__).resolve().parent / "queue.json"
 

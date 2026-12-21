@@ -28,7 +28,7 @@ def build():
         ET.SubElement(node, key).text = text
 
     field(channel, "title", "MITNC Pulse")
-    field(channel, "link", "https://nagisanzenin.github.io/mitnc-pulse/")
+    field(channel, "link", "https://mitncpulse.dev/")
     field(channel, "description", "Observed license changes on GitHub")
     events = []
     for r in rows:
