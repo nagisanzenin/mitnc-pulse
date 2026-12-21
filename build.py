@@ -6,21 +6,23 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from badges import publish_trending_badges
 from metrics import publish
 from update import DATA
 
 
 def build():
     snapshot = json.loads(DATA.read_text())
+    publish(snapshot)
+    published_badges = publish_trending_badges(snapshot)
     # Give each deployment a unique path so an older cached v1.json
     # cannot mask a new metrics timestamp. Keep v1.json for API clients.
     stamp = datetime.datetime.fromisoformat(snapshot["updated"]).strftime(
         "%Y%m%d%H%M%S"
     )
     DATA.with_name(f"snapshot-{stamp}.json").write_text(
-        json.dumps(snapshot, separators=(",", ":"))
+        json.dumps({**snapshot, "badges": published_badges}, separators=(",", ":"))
     )
-    publish(snapshot)
     rows = snapshot["repositories"]
     channel = ET.Element("channel")
 

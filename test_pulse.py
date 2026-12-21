@@ -415,3 +415,371 @@ class Tests(unittest.TestCase):
         fresh = {"checked": "2026-12-13T00:00:00Z", "stars": 32}
         carry_history(fresh, row)
         self.assertEqual([n for t, n in fresh["starHistory"]], [19, 31, 32])
+
+    def test_trending_badge_rendering(self):
+        import xml.etree.ElementTree as ET
+
+        from badges import PERIODS, THEMES, render_badge
+
+        for kind, (_, suffix, _) in PERIODS.items():
+            for rank in (1, 2, 3, 20):
+                for theme in THEMES:
+                    for lang in (None, "Python", "C++", "A & B", "Other"):
+                        raw = render_badge(kind, rank, language=lang, theme=theme)
+                        node = ET.fromstring(raw)
+                        self.assertEqual(node.attrib["width"], "250")
+                        self.assertEqual(node.attrib["height"], "55")
+                        self.assertIn(f"#{rank} {suffix}", raw)
+                        if lang and lang != "Other":
+                            self.assertIn(lang.replace("&", "&amp;"), raw)
+                        else:
+                            self.assertNotIn(" · Other", raw)
+
+        inactive = ET.fromstring(
+            render_badge("daily", 1, language="Python", theme="dark", active=False)
+        )
+        self.assertIn("No longer verified", inactive.attrib["aria-label"])
+        with self.assertRaises(ValueError):
+            render_badge("unknown", 1)
+        with self.assertRaises(ValueError):
+            render_badge("daily", 0)
+        with self.assertRaises(ValueError):
+            render_badge("daily", 1, theme="sepia")
+
+    def test_trending_badge_ranking_and_persistence(self):
+        import xml.etree.ElementTree as ET
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from badges import (
+            current_ranks,
+            merge_achievements,
+            publish_trending_badges,
+            record_achievements,
+        )
+
+        snapshot = {
+            "updated": "2026-12-21T12:00:00Z",
+            "repositories": [
+                {
+                    "id": 101,
+                    "name": "org/top-py",
+                    "language": "Python",
+                    "stars": 500,
+                    "fork": False,
+                    "license": "MITNC",
+                    "starsChecked": "2026-12-21T11:30:00Z",
+                    "starHistory": [
+                        ["2026-12-20T10:00:00Z", 400],
+                        ["2026-12-21T11:30:00Z", 500],
+                    ],
+                },
+                {
+                    "id": 102,
+                    "name": "org/other-lang",
+                    "language": "Other",
+                    "stars": 1000,
+                    "fork": False,
+                    "license": "MITNC",
+                    "starsChecked": "2026-12-21T11:30:00Z",
+                    "starHistory": [
+                        ["2026-12-20T10:00:00Z", 950],
+                        ["2026-12-21T11:30:00Z", 1000],
+                    ],
+                },
+                {
+                    "id": 103,
+                    "name": "org/zero-star",
+                    "language": "Rust",
+                    "stars": 0,
+                    "fork": False,
+                    "license": "MITNC",
+                    "starsChecked": "2026-12-21T11:30:00Z",
+                    "starHistory": [["2026-12-21T11:30:00Z", 0]],
+                },
+                {
+                    "id": 104,
+                    "name": "org/forked",
+                    "language": "Python",
+                    "stars": 9999,
+                    "fork": True,
+                    "license": "MITNC",
+                    "starsChecked": "2026-12-21T11:30:00Z",
+                    "starHistory": [
+                        ["2026-12-20T10:00:00Z", 100],
+                        ["2026-12-21T11:30:00Z", 9999],
+                    ],
+                },
+                {
+                    "id": 105,
+                    "name": "org/departed",
+                    "language": "Go",
+                    "stars": 300,
+                    "fork": False,
+                    "license": "MIT",
+                    "achievements": {
+                        "daily": {"rank": 2, "achieved": "2026-12-20"},
+                    },
+                },
+            ],
+        }
+        ranks = current_ranks(snapshot)
+        self.assertEqual(ranks[101]["daily"]["rank"], 1)
+        self.assertEqual(ranks[101]["daily-lang"]["rank"], 1)
+        self.assertEqual(ranks[101]["daily-lang"]["language"], "Python")
+        self.assertEqual(ranks[101]["rankings"]["rank"], 2)
+        self.assertEqual(ranks[102]["daily"]["rank"], 2)
+        self.assertNotIn("daily-lang", ranks[102])
+        self.assertEqual(ranks[102]["rankings"]["rank"], 1)
+        self.assertNotIn(103, ranks)
+        self.assertNotIn(104, ranks)
+        self.assertNotIn(105, ranks)
+
+        merged = merge_achievements(
+            {"daily": {"rank": 3, "achieved": "2026-12-20"}},
+            {"daily": {"rank": 5, "achieved": "2026-12-21"}},
+        )
+        self.assertEqual(merged["daily"]["rank"], 3)
+        climbed = merge_achievements(
+            {"daily": {"rank": 3, "achieved": "2026-12-20"}},
+            {"daily": {"rank": 1, "achieved": "2026-12-21"}},
+        )
+        self.assertEqual(climbed["daily"]["rank"], 1)
+
+        record_achievements(snapshot)
+        self.assertEqual(snapshot["repositories"][0]["achievements"]["daily"]["rank"], 1)
+
+        with TemporaryDirectory() as folder:
+            out = Path(folder)
+            published = publish_trending_badges(snapshot, directory=out)
+            self.assertIn("101", published)
+            self.assertNotIn("105", published)
+            light = out / "101" / "daily-lang.svg"
+            dark = out / "101" / "daily-lang-dark.svg"
+            departed = out / "105" / "daily.svg"
+            self.assertTrue(light.exists() and dark.exists() and departed.exists())
+            self.assertIn("#1 Repository Of The Day", light.read_text())
+            self.assertIn("Python", light.read_text())
+            ET.fromstring(dark.read_text())
+            self.assertIn("No Longer On MITNC", departed.read_text())
+
+    def test_achievement_persistence_across_refresh(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        import update
+        from badges import publish_trending_badges
+
+        old_mitnc = {
+            "id": 201,
+            "name": "org/stayed-mitnc",
+            "owner": 11,
+            "language": "Python",
+            "stars": 0,
+            "fork": False,
+            "license": "MITNC",
+            "checked": "2020-01-01T00:00:00Z",
+            "head": "a" * 40,
+            "path": "LICENSE",
+            "events": [
+                {
+                    "type": "Born",
+                    "previous": "None",
+                    "target": "MITNC",
+                    "sha": "a" * 40,
+                    "date": "2026-12-19T00:00:00Z",
+                    "seen": "2026-12-19T00:00:00Z",
+                    "path": "LICENSE",
+                }
+            ],
+            "achievements": {"daily": {"rank": 1, "achieved": "2026-12-20"}},
+        }
+        old_left = {
+            "id": 202,
+            "name": "org/left-mitnc",
+            "owner": 12,
+            "language": "Python",
+            "stars": 0,
+            "fork": False,
+            "license": "MITNC",
+            "checked": "2020-01-01T00:00:00Z",
+            "head": "b" * 40,
+            "path": "LICENSE",
+            "events": [
+                {
+                    "type": "Born",
+                    "previous": "None",
+                    "target": "MITNC",
+                    "sha": "b" * 40,
+                    "date": "2026-12-19T00:00:00Z",
+                    "seen": "2026-12-19T00:00:00Z",
+                    "path": "LICENSE",
+                }
+            ],
+            "achievements": {"daily": {"rank": 1, "achieved": "2026-12-20"}},
+        }
+
+        def reverify(name, old):
+            # Mirror verify(): returns a brand-new dict without carrying achievements.
+            fresh = {k: v for k, v in old.items() if k != "achievements"}
+            fresh["checked"] = "2026-12-21T12:00:00Z"
+            if name == "org/left-mitnc":
+                fresh["license"] = "MIT"
+                fresh["events"] = list(old["events"]) + [
+                    {
+                        "type": "Left",
+                        "previous": "MITNC",
+                        "target": "MIT",
+                        "sha": "c" * 40,
+                        "date": "2026-12-21T11:00:00Z",
+                        "seen": "2026-12-21T12:00:00Z",
+                        "path": "LICENSE",
+                    }
+                ]
+            return fresh
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            data = root / "v1.json"
+            queue = root / "queue.json"
+            badges_dir = root / "trending"
+            data.write_text(
+                json.dumps(
+                    {
+                        "updated": "2026-12-20T12:00:00Z",
+                        "search": "2026-12-20T12:00:00Z",
+                        "repositories": [old_mitnc, old_left],
+                    }
+                )
+            )
+            queue.write_text(json.dumps({"pending": [], "recent": {}}))
+            with (
+                patch.object(update, "DATA", data),
+                patch.object(update, "STATE", queue),
+                patch.object(update, "refresh_stars"),
+                patch.object(update, "prefetch", return_value={}),
+                patch.object(update, "api", return_value=[]),
+                patch.object(update, "discover", return_value={}),
+                patch.object(update, "verify", side_effect=reverify),
+            ):
+                update.refresh()
+
+            after = json.loads(data.read_text())
+            by_id = {r["id"]: r for r in after["repositories"]}
+            self.assertEqual(by_id[201]["achievements"]["daily"]["rank"], 1)
+            self.assertEqual(by_id[202]["achievements"]["daily"]["rank"], 1)
+
+            published = publish_trending_badges(after, directory=badges_dir)
+            self.assertIn("201", published)
+            self.assertNotIn("202", published)
+            stayed_svg = badges_dir / "201" / "daily.svg"
+            left_svg = badges_dir / "202" / "daily.svg"
+            left_dark_svg = badges_dir / "202" / "daily-dark.svg"
+            self.assertTrue(stayed_svg.exists() and left_svg.exists() and left_dark_svg.exists())
+            self.assertIn("#1 Repository Of The Day", stayed_svg.read_text())
+            self.assertIn("No Longer On MITNC", left_svg.read_text())
+            self.assertIn("No Longer On MITNC", left_dark_svg.read_text())
+
+    def test_top_25_tie_breaker_and_snapshot_badges(self):
+        import subprocess
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        import build
+        from badges import _name_key, current_ranks
+
+        def make_repo(rid, name, stars, gain):
+            return {
+                "id": rid,
+                "name": name,
+                "owner": rid,
+                "language": "Python",
+                "stars": stars,
+                "fork": False,
+                "license": "MITNC",
+                "checked": "2026-12-21T11:30:00Z",
+                "starsChecked": "2026-12-21T11:30:00Z",
+                "starHistory": [
+                    ["2026-12-20T10:00:00Z", stars - gain],
+                    ["2026-12-21T11:30:00Z", stars],
+                ],
+                "events": [
+                    {
+                        "type": "Born",
+                        "previous": "None",
+                        "target": "MITNC",
+                        "sha": f"{rid:040x}",
+                        "date": "2026-12-20T00:00:00Z",
+                        "seen": "2026-12-20T00:00:00Z",
+                        "path": "LICENSE",
+                    }
+                ],
+            }
+
+        repos = [
+            make_repo(i, f"org/top-{i:02d}", 200 - i, 100 - i)
+            for i in range(1, 25)
+        ]
+        # Place org/a_b before org/a-b in input to verify deterministic sorting.
+        repos.append(make_repo(302, "org/a_b", 10, 5))
+        repos.append(make_repo(301, "org/a-b", 10, 5))
+        snapshot = {
+            "updated": "2026-12-21T12:00:00Z",
+            "search": "2026-12-21T12:00:00Z",
+            "pending": 0,
+            "errors": 0,
+            "repositories": repos,
+        }
+
+        ranks = current_ranks(snapshot)
+        for slot in (
+            "daily",
+            "daily-lang",
+            "weekly",
+            "weekly-lang",
+            "rankings",
+            "rankings-lang",
+        ):
+            self.assertEqual(ranks[301][slot]["rank"], 25)
+            self.assertNotIn(302, ranks)
+
+        # Verify docs/app.js cmpName matches Python _name_key on '-' vs '_' and case.
+        samples = ["org/a_b", "org/a-b", "org/A-b", "org/a-B", "org/a.b"]
+        py_order = [r["name"] for r in sorted(({"name": n} for n in samples), key=_name_key)]
+        app_js = Path("docs/app.js").read_text()
+        start = app_js.index("const cmpName =")
+        end = app_js.index("};\n", start) + 3
+        js_fn = app_js[start:end]
+        out = subprocess.check_output(
+            [
+                "node",
+                "-e",
+                f"{js_fn}\nconsole.log(JSON.stringify({json.dumps(samples)}.map(name => ({{name}})).sort(cmpName).map(r => r.name)));",
+            ],
+            text=True,
+        )
+        self.assertEqual(json.loads(out), py_order)
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            docs = root / "docs"
+            api_file = docs / "api" / "v1.json"
+            api_file.parent.mkdir(parents=True)
+            api_file.write_text(json.dumps(snapshot))
+            with patch.object(build, "DATA", api_file):
+                orig = Path.cwd()
+                try:
+                    import os
+
+                    os.chdir(root)
+                    build.build()
+                finally:
+                    os.chdir(orig)
+            snap_file = api_file.with_name("snapshot-20261221120000.json")
+            built = json.loads(snap_file.read_text())
+            self.assertIn("301", built["badges"])
+            self.assertNotIn("302", built["badges"])
+            for rid, slots in built["badges"].items():
+                for slot in slots:
+                    self.assertTrue((docs / "badges" / "trending" / rid / f"{slot}.svg").exists())
+                    self.assertTrue((docs / "badges" / "trending" / rid / f"{slot}-dark.svg").exists())

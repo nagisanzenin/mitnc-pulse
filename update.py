@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 import discover as source
+from badges import carry_achievements, record_achievements
 from batch import prefetch
 from discover import api, discover, valid
 from stars import carry_history, refresh_stars
@@ -105,7 +106,9 @@ def refresh():
         try:
             row = verify(name, old)
             if row:
-                carry_history(row, rows.get(row["id"]))
+                previous = rows.get(row["id"])
+                carry_history(row, previous)
+                carry_achievements(row, previous)
                 rows[row["id"]] = row
             recent[name] = today
         except source.BudgetReached:
@@ -147,6 +150,7 @@ def refresh():
         processed=len(attempted),
         warnings=warnings,
     )
+    record_achievements(data)
     save(data, queue)
     summary = f"Checked {len(attempted)} repositories, {errors} deferred, {len(queue['pending'])} queued, {source.rest_calls} core REST calls."
     print(summary)

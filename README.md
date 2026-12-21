@@ -92,3 +92,12 @@ The [active repository badge](https://mitncpulse.dev/badges/repositories.svg) re
 The collector refreshes up to 150 star counts per scan in three batches, prioritizing the 25 most starred projects and rotating the remaining slots by oldest measurement. In the API, `starsChecked` records the latest sample and `starHistory` stores timestamp/count pairs for the baseline and subsequent changes. No stargazer identities are stored.
 
 Pulse uses a dark theme. Choose Enter with sound to load the inline player. Light sync follows the playback clock at an estimated 90 BPM. The Activity feed highlights newly discovered events and honors reduced motion.
+
+## Trending and ranking badges
+
+Active non-fork repositories that reach the Top 25 on [Trending (24h)](https://mitncpulse.dev/#trending), [Trending (7d)](https://mitncpulse.dev/#trending?window=7d), or [Rankings](https://mitncpulse.dev/#rankings) — either across all languages or within their primary language — receive static `250×55` SVG achievement badges in both light and dark themes:
+
+- **Paths:** `/badges/trending/{id}/{slot}.svg` (light) and `/badges/trending/{id}/{slot}-dark.svg` (dark), where `{slot}` is one of `daily`, `daily-lang`, `weekly`, `weekly-lang`, `rankings`, or `rankings-lang` (with `monthly` and `yearly` styles also supported in `badges.py`).
+- **Tiers & shapes:** Gold (`#1`), Silver (`#2`), Bronze (`#3`), and MITNC Pulse emerald/cyan (`#4–#25`) medals — Circle (`daily`), Hexagon + star (`weekly`), Shield + diadem (`monthly`), Rosette + crown (`yearly`), and Laurel Wreath (`rankings`).
+- **Embed modal:** Click **Badge** on any Top 25 row in Trending or Rankings, or open a repository's detail page (`#repo/{owner}/{repo}`), to preview **Light**, **Dark**, and **System** (`<picture>` `prefers-color-scheme: dark`) embeds and copy the HTML or Markdown snippet.
+- **Persistence & removals:** Recorded best ranks persist in `achievements` and automatically refresh if a project climbs higher. If a project leaves MITNC, its badge URL renders a muted `No Longer On MITNC` notice instead of breaking.

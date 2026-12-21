@@ -1361,3 +1361,158 @@ main.wrap:has(.sky) {
 [data-theme="dark"] .filter-options input {
   accent-color: var(--green);
 }
+/* Trending & ranking badges and embed modal */
+.badge-count {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  font: 600 12px/1.2 var(--mono);
+  background: var(--gain-bg);
+  color: var(--green);
+  border-radius: 2px;
+  vertical-align: middle;
+}
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #293c44;
+  border-radius: 2px;
+  background: #0c171d;
+}
+.badge-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.badge-card-meta strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+.badge-card-art img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.embed-trigger {
+  font: 600 12px var(--mono);
+  padding: 7px 11px;
+  min-height: 34px;
+}
+.gain-cell,
+.cell-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.badge-btn {
+  padding: 5px 9px;
+  min-height: 30px;
+  font: 600 11px/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  border-color: #354c54;
+}
+.badge-btn:hover {
+  color: var(--green);
+  border-color: var(--green);
+}
+dialog.badge-dialog {
+  width: min(620px, 95%);
+}
+.badge-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+.badge-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.badge-group[hidden] {
+  display: none;
+}
+.badge-slot-group {
+  flex: 1 1 220px;
+}
+.badge-slot-group select {
+  width: 100%;
+  font-size: 13px;
+}
+.badge-group .segments button {
+  border: 0;
+  background: transparent;
+  padding: 7px 12px;
+  min-height: 34px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.badge-group .segments button.chosen {
+  background: #273c40;
+  color: #f1fffa;
+  box-shadow: 0 1px 3px #00000033;
+}
+.badge-preview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.badge-preview.dual {
+  grid-template-columns: 1fr 1fr;
+}
+.preview-stage {
+  display: grid;
+  place-items: center;
+  padding: 20px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.preview-stage.light {
+  background: #ffffff;
+  border-color: #d8dee4;
+}
+.preview-stage.dark {
+  background: #0d1117;
+  border-color: #30363d;
+}
+.preview-stage img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+#embed-code {
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+}
+@media (max-width: 620px) {
+  .badge-preview.dual {
+    grid-template-columns: 1fr;
+  }
+  .badge-grid {
+    grid-template-columns: 1fr;
+  }
+  .gain-cell,
+  .cell-actions {
+    gap: 6px;
+  }
+  .badge-btn {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+}
