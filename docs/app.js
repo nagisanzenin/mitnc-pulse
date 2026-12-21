@@ -238,13 +238,14 @@ function overview(refresh = false, period = "24") {
   if (!refresh) {
     $("#hero-slot").innerHTML = `<section class="sky">
       <div class="signal">GitHub license tracker</div>
-      <h1><a href="#active"><b><span>${fmt(active.length)}</span><i aria-hidden="true" class="incandescence" data-value="${fmt(active.length)}"></i><i aria-hidden="true" class="afterglow" data-value="${fmt(active.length)}"></i></b>Repositories on <em>MITNC</em></a></h1>
+      <h1><a href="#active"><b data-echo="${fmt(active.length)}"><span>${fmt(active.length)}</span><i aria-hidden="true" class="incandescence" data-value="${fmt(active.length)}"></i><i aria-hidden="true" class="afterglow" data-value="${fmt(active.length)}"></i></b>Repositories on <em>MITNC</em></a></h1>
       <div class="telemetry"><a class="daily" href="#last-day"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12l5-5 3 3 6-7m-6 0h6v6"/></svg> <strong>+${fmt(lastDay)}</strong> in 24h</a>${status()}</div>
       <div class="scene-info"></div>
     </section>`;
   } else {
     const total = fmt(active.length);
     $(".sky h1 b span").textContent = total;
+    $(".sky h1 b").dataset.echo = total;
     for (const layer of document.querySelectorAll(".sky h1 b [data-value]"))
       layer.dataset.value = total;
     $(".daily strong").textContent = "+" + fmt(lastDay);

@@ -369,6 +369,189 @@
     )
       panel.querySelector(".stop").click();
   });
+  // Slice the two skyline plates together so the sign, skyline and figure tear
+  // in the same coordinate space. Cache the color channels only while visible.
+  function createSignal(scene) {
+    const art = scene.querySelector(".art");
+    const number = scene.querySelector("h1 b");
+    const display = document.createElement("canvas");
+    display.className = "interference";
+    display.setAttribute("aria-hidden", "true");
+    display.hidden = true;
+    art.append(display);
+    const ctx = display.getContext("2d");
+    const plates = ["skyline.webp", "hirasaka.svg"].map((name) => {
+      const img = new Image();
+      img.src = document.querySelector(
+        'link[as="image"][href$="' + name + '"]',
+      ).href;
+      return img;
+    });
+    let timer,
+      active = false,
+      channels,
+      round = 0,
+      first = true,
+      last = -Infinity;
+    function prepareChannels() {
+      const width = art.clientWidth,
+        height = art.clientHeight;
+      if (
+        !ctx ||
+        !width ||
+        !height ||
+        plates.some((p) => !p.complete || !p.naturalWidth)
+      )
+        return false;
+      if (channels && width === display.width && height === display.height)
+        return true;
+      display.width = width;
+      display.height = height;
+      const style = getComputedStyle(art);
+      const coverage = style.backgroundSize.split(",")[0];
+      const h =
+        coverage === "cover"
+          ? Math.max(width / 3, height)
+          : (height * parseFloat(coverage.split(" ")[1])) / 100;
+      const left =
+        ((width - h * 3) * parseFloat(style.backgroundPositionX)) / 100;
+      channels = ["#ff0000", "#00ffff"].map((tint) => {
+        const plate = document.createElement("canvas");
+        plate.width = width;
+        plate.height = height;
+        const c = plate.getContext("2d");
+        for (const image of plates) c.drawImage(image, left, 0, h * 3, h);
+        c.globalCompositeOperation = "multiply";
+        c.fillStyle = tint;
+        c.fillRect(0, 0, width, h);
+        return plate;
+      });
+      return true;
+    }
+    function draw(step) {
+      if (!prepareChannels()) return;
+      const w = display.width,
+        h = display.height;
+      const unit = Math.max(0.57, Math.min(1.4, w / 1340));
+      const dir = step % 2 === 0 ? 1 : -1;
+      const amplitude = [0.42, 1, 0.72, 0.22, 0, 0.49, 0.11][step];
+      ctx.clearRect(0, 0, w, h);
+      display.hidden = !amplitude;
+      if (!amplitude) return;
+      // Hold the visual landmarks still between short skips. Use hard cuts,
+      // different heights and horizontal offsets rather than moving the page.
+      const y0 =
+        [0.265, 0.48, 0.19, 0.34][round % 4] +
+        [0.005, 0, 0.011, 0.026, 0, 0.103, 0.105][step];
+      const rows = [
+        [-0.085, 0.004, -26, 6],
+        [-0.044, 0.012, 10, 5],
+        [-0.018, 0.006, -18, 7],
+        [0, 0.035, 21, 8],
+        [0.035, 0.008, -33, 10],
+        [0.052, 0.003, 18, 4],
+        [0.081, 0.011, -11, 4],
+        [0.214, 0.004, 26, 9],
+        [0.226, 0.018, -16, 6],
+      ];
+      for (const [offset, depth, shift, split] of rows) {
+        const y = Math.round(h * (y0 + offset)),
+          size = Math.max(1, Math.round(h * depth));
+        const dx = Math.round(shift * unit * dir * amplitude);
+        const spread = Math.ceil(split * unit * amplitude) * dir;
+        const left = Math.floor(w * (w < 700 ? 0.03 : 0.32)),
+          width = w - left;
+        ctx.globalCompositeOperation = "source-over";
+        ctx.drawImage(
+          channels[0],
+          left,
+          y,
+          width,
+          size,
+          left + dx - spread,
+          y,
+          width,
+          size,
+        );
+        ctx.globalCompositeOperation = "lighter";
+        ctx.drawImage(
+          channels[1],
+          left,
+          y,
+          width,
+          size,
+          left + dx + spread,
+          y,
+          width,
+          size,
+        );
+      }
+      ctx.globalCompositeOperation = "source-over";
+      // Brief data dropouts travel with the split, never over the live text.
+      for (let i = 0; i < 48 * amplitude; i++) {
+        const x = Math.round(w * (0.38 + Math.random() * 0.62));
+        const y = Math.round(
+          h * (y0 + [0, 0.04, 0.084, 0.229][i % 4]) + Math.random() * 7,
+        );
+        ctx.fillStyle = ["#ff344c9c", "#05131ed9", "#60fff6bd", "#fdf651aa"][
+          i % 4
+        ];
+        ctx.fillRect(
+          x,
+          y,
+          Math.round((3 + Math.random() ** 3 * 76) * unit),
+          i % 7 === 0 ? 3 : 1,
+        );
+      }
+      ctx.fillStyle = "#0a0c1890";
+      for (let y = Math.round(h * y0); y < h * (y0 + 0.044); y += 3)
+        ctx.fillRect(0, y, w, 1);
+    }
+    function clear() {
+      clearTimeout(timer);
+      display.hidden = true;
+      number.removeAttribute("data-tear");
+    }
+    function hit() {
+      if (!active || performance.now() - last < 980) return;
+      if (number.classList.contains("counting")) {
+        clearTimeout(timer);
+        timer = setTimeout(hit, 1100);
+        return;
+      }
+      last = performance.now();
+      clear();
+      let step = 0;
+      const next = () => {
+        if (step === 7) {
+          clear();
+          round++;
+          timer = setTimeout(hit, 4400 + Math.random() * 3400);
+          return;
+        }
+        draw(step);
+        if (!number.classList.contains("counting")) number.dataset.tear = step;
+        timer = setTimeout(next, [48, 82, 55, 54, 94, 60, 70][step++]);
+      };
+      next();
+    }
+    number.addEventListener("pointerenter", hit);
+    number.parentElement.addEventListener("focus", hit);
+    return (running) => {
+      const enabled = running && !reduced.matches;
+      if (enabled === active) return;
+      active = enabled;
+      if (!enabled) {
+        clear();
+        channels = null;
+        display.width = display.height = 1;
+      } else {
+        timer = setTimeout(hit, first ? 1120 : 1530);
+        first = false;
+      }
+    };
+  }
+  let setSignal;
   // Paint a repeating strip per depth only when the banner changes size.
   // Each strip wraps by its own height along the same slope as its drops.
   function size() {
@@ -377,7 +560,7 @@
     if (!w || !h) return;
     for (const animation of rain) animation.cancel();
     rain = [];
-    sky.querySelectorAll("canvas").forEach((cv, i) => {
+    sky.querySelectorAll(".rain canvas").forEach((cv, i) => {
       const step = i ? 311 : 239;
       const drift = step * 0.31;
       cv.width = w + Math.ceil(drift);
@@ -414,6 +597,7 @@
   }
   function sync() {
     const running = visible && !paused && !document.hidden;
+    setSignal?.(running);
     for (const animation of rain)
       running ? animation.play() : animation.pause();
     if (!running) cancelAnimationFrame(pointerFrame);
@@ -456,6 +640,7 @@
         const text = node.textContent;
         if (!/^\+?[0-9,]+$/.test(text)) return;
         node.dataset.rolled = "true";
+        if (node.closest(".stat")) node.dataset.echo = text;
         const goal = Number(text.replaceAll(",", "")),
           prefix = text.startsWith("+") ? "+" : "";
         const show = () => {
@@ -498,11 +683,15 @@
   const chartChanges = new MutationObserver(metrics);
   function mount() {
     metrics();
+    const heading = document.querySelector(".intro h1");
+    if (heading) heading.dataset.echo = heading.textContent;
     chartChanges.disconnect();
     const plot = document.querySelector("#plot");
     if (plot) chartChanges.observe(plot, { childList: true });
     const el = document.querySelector(".sky");
     if (el === sky) return;
+    setSignal?.(false);
+    setSignal = null;
     observer?.disconnect();
     sizeObserver?.disconnect();
     cancelAnimationFrame(pointerFrame);
@@ -528,6 +717,7 @@
         behavior: paused || reduced.matches ? "instant" : "smooth",
       });
     };
+    setSignal = createSignal(sky);
     const btn = sky.querySelector(".toggle");
     sky.querySelector(".scene-info").append(btn);
     sky.querySelector(".music").innerHTML =

@@ -1597,3 +1597,141 @@ tr:hover .spark {
     font-size: 10px;
   }
 }
+
+/* Horizontal sync loss. Leave the real digits in place for screen readers. */
+.sky .interference {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sky .interference[hidden] {
+  display: none;
+}
+.sky .veil::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    #02060c11 0 1px,
+    transparent 1px 4px
+  );
+  mask-image: linear-gradient(to bottom, black 65%, transparent);
+}
+.sky h1 b span {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sky h1 b[data-tear] {
+    --distance: clamp(6px, 1vw, 16px);
+    --split: clamp(2px, 0.28vw, 5px);
+    --alpha: 0.96;
+    --a: 34%;
+    --b: 43%;
+    --c: 63%;
+    --d: 68%;
+  }
+  .sky h1 b:is([data-tear="0"], [data-tear="2"]) {
+    --a: 26%;
+    --b: 29%;
+    --c: 54%;
+    --d: 61%;
+    --distance: clamp(-12px, -0.72vw, -5px);
+  }
+  .sky h1 b:is([data-tear="3"], [data-tear="6"]) {
+    --a: 31%;
+    --b: 33%;
+    --c: 70%;
+    --d: 72%;
+    --distance: 3px;
+    --split: 1px;
+  }
+  .sky h1 b[data-tear="5"] {
+    --a: 47%;
+    --b: 52%;
+    --c: 74%;
+    --d: 75%;
+    --distance: -6px;
+    --split: 3px;
+  }
+  .sky h1 b[data-tear]:not([data-tear="4"], .counting) span {
+    clip-path: polygon(
+      -10% 0,
+      110% 0,
+      110% var(--a),
+      -10% var(--a),
+      -10% var(--b),
+      110% var(--b),
+      110% var(--c),
+      -10% var(--c),
+      -10% var(--d),
+      110% var(--d),
+      110% 100%,
+      -10% 100%
+    );
+    text-shadow:
+      -1px 0 #ff345a,
+      1px 0 #71fdff;
+  }
+  .sky h1 b[data-tear]:not([data-tear="4"], .counting)::before,
+  .sky h1 b[data-tear]:not([data-tear="4"], .counting)::after {
+    content: attr(data-echo) / "";
+    position: absolute;
+    inset: 0;
+    color: #fff45b;
+    opacity: var(--alpha);
+    pointer-events: none;
+    clip-path: inset(var(--a) -8% calc(100% - var(--b)));
+    transform: translateX(var(--distance));
+    text-shadow:
+      calc(-1 * var(--split)) 0 #ff2446,
+      var(--split) 0 #3effff;
+  }
+  .sky h1 b[data-tear]:not([data-tear="4"], .counting)::after {
+    clip-path: inset(var(--c) -8% calc(100% - var(--d)));
+    transform: translateX(calc(-0.78 * var(--distance)));
+  }
+  html:not(.still) .stat b,
+  html:not(.still) .intro h1 {
+    position: relative;
+  }
+  html:not(.still)
+    .stat:is(:hover, :focus-visible)
+    b[data-echo]:not(.counting)::before,
+  html:not(.still) .intro h1[data-echo]::before {
+    position: absolute;
+    inset: 0;
+    content: attr(data-echo) / "";
+    pointer-events: none;
+    text-shadow:
+      -2px 0 #fc335c,
+      2px 0 #34faff;
+    animation: signal-skip 0.34s steps(1, end) both;
+  }
+  @keyframes signal-skip {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+      clip-path: inset(22% -10% 61%);
+      transform: translateX(5px);
+    }
+    33% {
+      clip-path: inset(51% -10% 40%);
+      transform: translateX(-4px);
+    }
+    47% {
+      opacity: 0;
+    }
+    69% {
+      opacity: 0.8;
+      clip-path: inset(64% -10% 30%);
+      transform: translateX(3px);
+    }
+    86% {
+      opacity: 0;
+    }
+  }
+}
