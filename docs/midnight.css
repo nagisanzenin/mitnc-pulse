@@ -1556,7 +1556,7 @@ tr:hover .spark {
   }
   .radio-controls {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
   }
   :root[data-theme] .radio-controls button {
@@ -1567,14 +1567,6 @@ tr:hover .spark {
   }
   :root[data-theme] .radio-controls .stop {
     margin: 0;
-  }
-}
-@media (min-width: 701px) and (max-width: 795px), (max-width: 389px) {
-  :root[data-theme] .radio-controls button {
-    flex-direction: column;
-    gap: 5px;
-    min-height: 56px;
-    font-size: 10px;
   }
 }
 @media (max-width: 700px) {

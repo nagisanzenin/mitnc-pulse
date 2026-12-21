@@ -28,7 +28,6 @@
       </div>
       <strong>The Rebel Path <span>· Cello</span></strong>
       <div class="radio-controls">
-        <button class="amb" aria-pressed="false">${icon("M5 3 2 9m11-6L9 12m12-9-3 6M6 15l-3 6m12-6-3 6m10-9-3 6")} Rain audio</button>
         <button class="sync-light" aria-pressed="false">${icon("M2 12h5l3-8 4 16 3-8h5")} Light sync</button>
         <button class="stop">${icon("M3 9h4l5-4v14l-5-4H3Z M16 10l5 5m0-5-5 5")} Sound off</button>
       </div>
@@ -66,36 +65,7 @@
       );
     }
   }
-  const video = panel.querySelector(".video"),
-    amb = panel.querySelector(".amb");
-  let audio;
-  function silence() {
-    audio?.close();
-    audio = null;
-    amb.setAttribute("aria-pressed", "false");
-  }
-  amb.onclick = () => {
-    if (audio) return silence();
-    audio = new AudioContext();
-    const buf = audio.createBuffer(2, audio.sampleRate * 6, audio.sampleRate);
-    for (let i = 0; i < 2; i++) {
-      let s = buf.getChannelData(i),
-        b = 0;
-      for (let j = 0; j < s.length; j++) {
-        b = 0.964 * b + 0.036 * (Math.random() * 2 - 1);
-        s[j] = b + 0.033 * (Math.random() * 2 - 1);
-      }
-    }
-    const noise = audio.createBufferSource(),
-      g = audio.createGain();
-    noise.buffer = buf;
-    noise.loop = true;
-    g.gain.value = 0;
-    g.gain.linearRampToValueAtTime(0.32, audio.currentTime + 1.2);
-    noise.connect(g).connect(audio.destination);
-    noise.start();
-    amb.setAttribute("aria-pressed", "true");
-  };
+  const video = panel.querySelector(".video");
   const root = document.documentElement;
   let player;
   const toggle = panel.querySelector(".sync-light");
@@ -256,13 +226,11 @@
   }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
-      audio?.suspend();
       if (ready && player.getPlayerState() === 1) {
         resumeTrack = true;
         player.pauseVideo();
       }
     } else {
-      audio?.resume();
       if (resumeTrack || pendingStart) {
         resumeTrack = false;
         pendingStart = true;
@@ -350,7 +318,6 @@
   stopButton.onclick = () => panel.querySelector(".stop").click();
   panel.querySelector(".stop").onclick = () => {
     chooseEntry("silent");
-    silence();
     clearInterval(fadeTimer);
     ready = resumeTrack = pendingStart = fadePending = false;
     player?.destroy();
