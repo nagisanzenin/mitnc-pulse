@@ -1,7 +1,7 @@
 {
   "errors": 0,
   "pending": 0,
-  "processed": 122,
+  "processed": 27,
   "repositories": [
     {
       "checked": "2026-12-20T10:16:10Z",
@@ -4123,7 +4123,7 @@
         ]
       ],
       "stars": 3120,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T22:11:08Z",
@@ -4514,6 +4514,36 @@
       ],
       "stars": 0,
       "starsChecked": "2026-12-21T00:36:00Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:25Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:40:58Z",
+          "path": "LICENSE.TXT",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:25Z",
+          "sha": "20cf949fff2208b61c82d93d6ce3a877d9f8594e",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "20cf949fff2208b61c82d93d6ce3a877d9f8594e",
+      "id": 72826316,
+      "language": "C#",
+      "license": "MITNC",
+      "name": "huoshan12345/FclEx",
+      "owner": 3745918,
+      "path": "LICENSE.TXT",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:25Z",
+          2
+        ]
+      ],
+      "stars": 2,
+      "starsChecked": "2026-12-21T02:46:25Z"
     },
     {
       "checked": "2026-12-20T12:26:19Z",
@@ -5233,7 +5263,7 @@
         ]
       ],
       "stars": 783,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T08:06:14Z",
@@ -7093,7 +7123,7 @@
         ]
       ],
       "stars": 2689,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T10:31:15Z",
@@ -8353,7 +8383,7 @@
         ]
       ],
       "stars": 686,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T06:16:23Z",
@@ -10273,7 +10303,7 @@
         ]
       ],
       "stars": 878,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T12:21:25Z",
@@ -11593,7 +11623,7 @@
         ]
       ],
       "stars": 828,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T20:41:27Z",
@@ -12163,7 +12193,7 @@
         ]
       ],
       "stars": 3828,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T13:41:06Z",
@@ -13060,10 +13090,14 @@
         [
           "2026-12-20T06:11:49Z",
           1861
+        ],
+        [
+          "2026-12-21T02:46:33Z",
+          1862
         ]
       ],
-      "stars": 1861,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "stars": 1862,
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T06:11:44Z",
@@ -13843,7 +13877,7 @@
         ]
       ],
       "stars": 796,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T12:21:39Z",
@@ -16154,6 +16188,36 @@
       ],
       "stars": 0,
       "starsChecked": "2026-12-20T21:46:00Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:30Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:40:45Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:30Z",
+          "sha": "0fc27ba38a29a13e51274d977fbc2c50bec2b769",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "0fc27ba38a29a13e51274d977fbc2c50bec2b769",
+      "id": 394189009,
+      "language": "C#",
+      "license": "MITNC",
+      "name": "huoshan12345/InterfaceBaseInvoke.Fody",
+      "owner": 3745918,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:30Z",
+          2
+        ]
+      ],
+      "stars": 2,
+      "starsChecked": "2026-12-21T02:46:30Z"
     },
     {
       "checked": "2026-12-20T07:46:51Z",
@@ -18674,6 +18738,36 @@
       ],
       "stars": 0,
       "starsChecked": "2026-12-21T01:41:46Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:30Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:40:48Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:30Z",
+          "sha": "910cbc9f7dac6b5ba0df92ac91433af9ecf01c75",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "910cbc9f7dac6b5ba0df92ac91433af9ecf01c75",
+      "id": 493975901,
+      "language": "C#",
+      "license": "MITNC",
+      "name": "huoshan12345/MixedIL.Fody",
+      "owner": 3745918,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:30Z",
+          7
+        ]
+      ],
+      "stars": 7,
+      "starsChecked": "2026-12-21T02:46:30Z"
     },
     {
       "checked": "2026-12-20T17:46:05Z",
@@ -23446,6 +23540,36 @@
       "starsChecked": "2026-12-20T23:41:14Z"
     },
     {
+      "checked": "2026-12-21T02:46:31Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:39:59Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:32Z",
+          "sha": "4fa31f07486e22e3f103ef7e3ea9cbcd2c6cfa8d",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "18878bd978130f5986324a0f2177aad3cb51a577",
+      "id": 593543852,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "ZheyangSong/worker-swarmer",
+      "owner": 6490166,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:31Z",
+          1
+        ]
+      ],
+      "stars": 1,
+      "starsChecked": "2026-12-21T02:46:31Z"
+    },
+    {
       "checked": "2026-12-20T20:36:19Z",
       "events": [
         {
@@ -25813,7 +25937,7 @@
         ]
       ],
       "stars": 9,
-      "starsChecked": "2026-12-20T20:59:38Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-21T01:01:23Z",
@@ -27976,6 +28100,36 @@
       "starsChecked": "2026-12-20T23:11:04Z"
     },
     {
+      "checked": "2026-12-21T02:46:30Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:40:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:30Z",
+          "sha": "4e7fb9e470f7ccff9c20c7073974b622cd8cdce8",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "4e7fb9e470f7ccff9c20c7073974b622cd8cdce8",
+      "id": 700763616,
+      "language": "C#",
+      "license": "MITNC",
+      "name": "huoshan12345/ILAccess.Fody",
+      "owner": 3745918,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:30Z",
+          9
+        ]
+      ],
+      "stars": 9,
+      "starsChecked": "2026-12-21T02:46:30Z"
+    },
+    {
       "checked": "2026-12-20T11:56:09Z",
       "events": [
         {
@@ -28184,6 +28338,36 @@
       ],
       "stars": 0,
       "starsChecked": "2026-12-21T01:51:16Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:30Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:40:51Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:30Z",
+          "sha": "bb29f3a5158353596dc325728801d5a4bc8fdfe3",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "bb29f3a5158353596dc325728801d5a4bc8fdfe3",
+      "id": 705631140,
+      "language": "C#",
+      "license": "MITNC",
+      "name": "huoshan12345/MoreFodyHelpers",
+      "owner": 3745918,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:30Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-21T02:46:30Z"
     },
     {
       "checked": "2026-12-20T07:51:47Z",
@@ -35526,6 +35710,36 @@
       "starsChecked": "2026-12-21T00:30:42Z"
     },
     {
+      "checked": "2026-12-21T02:46:19Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:41:37Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:19Z",
+          "sha": "9a422f5f14e792cd6b83afea1e50e91a45495c82",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "9a422f5f14e792cd6b83afea1e50e91a45495c82",
+      "id": 886712393,
+      "language": "C#",
+      "license": "MITNC",
+      "name": "gottyduke/Elin.Plugins",
+      "owner": 35783662,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:19Z",
+          36
+        ]
+      ],
+      "stars": 36,
+      "starsChecked": "2026-12-21T02:46:19Z"
+    },
+    {
       "checked": "2026-12-20T06:15:09Z",
       "events": [
         {
@@ -35704,6 +35918,36 @@
       ],
       "stars": 1,
       "starsChecked": "2026-12-20T23:36:03Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:24Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:41:01Z",
+          "path": "LICENSE.TXT",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:25Z",
+          "sha": "4ba1dbc3ee89954f8e0f7d3db6f0417aeead1b8b",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "4ba1dbc3ee89954f8e0f7d3db6f0417aeead1b8b",
+      "id": 890298450,
+      "language": "C#",
+      "license": "MITNC",
+      "name": "huoshan12345/FclEx.Wmi",
+      "owner": 3745918,
+      "path": "LICENSE.TXT",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:24Z",
+          1
+        ]
+      ],
+      "stars": 1,
+      "starsChecked": "2026-12-21T02:46:24Z"
     },
     {
       "checked": "2026-12-20T06:16:14Z",
@@ -35981,7 +36225,7 @@
         ]
       ],
       "stars": 1587,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-21T00:11:07Z",
@@ -37632,6 +37876,36 @@
       ],
       "stars": 10,
       "starsChecked": "2026-12-20T23:18:54Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:22Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:41:06Z",
+          "path": "LICENSE.TXT",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:23Z",
+          "sha": "c8928ee1dad5ceafe2587cd2eec380cb0e52854a",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "c8928ee1dad5ceafe2587cd2eec380cb0e52854a",
+      "id": 922009504,
+      "language": "C#",
+      "license": "MITNC",
+      "name": "huoshan12345/ZhConv.Net",
+      "owner": 3745918,
+      "path": "LICENSE.TXT",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:22Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-21T02:46:22Z"
     },
     {
       "checked": "2026-12-20T20:36:15Z",
@@ -41051,7 +41325,7 @@
         ]
       ],
       "stars": 739,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T10:26:18Z",
@@ -43062,6 +43336,36 @@
       ],
       "stars": 0,
       "starsChecked": "2026-12-21T02:21:50Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:19Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:44:30Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:19Z",
+          "sha": "04c88bd8c07aa43da47fe81dc6a8c9a242cb5ed8",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "04c88bd8c07aa43da47fe81dc6a8c9a242cb5ed8",
+      "id": 1000945158,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "lbn-dev/wave",
+      "owner": 73363226,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:19Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-21T02:46:19Z"
     },
     {
       "checked": "2026-12-20T08:01:28Z",
@@ -47275,7 +47579,7 @@
         ]
       ],
       "stars": 16953,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T07:00:16Z",
@@ -52413,7 +52717,7 @@
         ]
       ],
       "stars": 1900,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T19:51:02Z",
@@ -55331,7 +55635,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T06:10:58Z",
@@ -57935,7 +58239,7 @@
         ]
       ],
       "stars": 1526,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T11:26:02Z",
@@ -59035,7 +59339,7 @@
         ]
       ],
       "stars": 1020,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T12:01:23Z",
@@ -60685,7 +60989,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T09:31:26Z",
@@ -60745,7 +61049,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T11:56:23Z",
@@ -60805,7 +61109,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T06:12:06Z",
@@ -60835,7 +61139,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T16:31:08Z",
@@ -61015,7 +61319,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T18:31:03Z",
@@ -61285,7 +61589,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T07:51:42Z",
@@ -61345,7 +61649,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T19:12:29Z",
@@ -61465,7 +61769,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T16:56:02Z",
@@ -61555,7 +61859,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T06:14:44Z",
@@ -61585,7 +61889,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-21T02:31:28Z",
@@ -61675,7 +61979,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T07:42:04Z",
@@ -61705,7 +62009,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T17:06:06Z",
@@ -61765,7 +62069,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T19:21:02Z",
@@ -61825,7 +62129,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T07:36:02Z",
@@ -61855,7 +62159,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T08:01:21Z",
@@ -61885,7 +62189,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T10:56:40Z",
@@ -61915,7 +62219,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T07:51:58Z",
@@ -61945,7 +62249,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-21T01:51:12Z",
@@ -62095,7 +62399,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T11:21:15Z",
@@ -62215,7 +62519,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-21T02:31:30Z",
@@ -62275,7 +62579,7 @@
         ]
       ],
       "stars": 671,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T15:41:05Z",
@@ -62515,7 +62819,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T06:14:10Z",
@@ -62545,7 +62849,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T17:06:06Z",
@@ -62605,7 +62909,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T07:36:02Z",
@@ -62635,7 +62939,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T14:46:17Z",
@@ -62695,7 +62999,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-21T01:36:19Z",
@@ -62755,7 +63059,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:06:10Z",
@@ -62875,7 +63179,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:06:12Z",
@@ -62905,7 +63209,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:01:49Z",
@@ -62995,7 +63299,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:06:10Z",
@@ -63025,7 +63329,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:06:10Z",
@@ -63055,7 +63359,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:06:12Z",
@@ -63085,7 +63389,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:06:10Z",
@@ -63115,7 +63419,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:06:12Z",
@@ -63145,7 +63449,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:06:09Z",
@@ -63175,7 +63479,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-21T01:06:04Z",
@@ -63235,7 +63539,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:06:09Z",
@@ -63265,7 +63569,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T12:26:23Z",
@@ -63325,7 +63629,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T06:13:06Z",
@@ -63385,7 +63689,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:11:38Z",
@@ -63565,7 +63869,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T07:00:14Z",
@@ -63595,7 +63899,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T07:36:20Z",
@@ -63625,7 +63929,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-21T01:41:35Z",
@@ -63749,7 +64053,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T06:15:00Z",
@@ -63779,7 +64083,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T06:13:56Z",
@@ -63809,7 +64113,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T07:46:27Z",
@@ -63869,7 +64173,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-21T01:41:30Z",
@@ -63959,7 +64263,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T14:41:02Z",
@@ -64019,7 +64323,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T10:26:16Z",
@@ -64049,7 +64353,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T10:26:16Z",
@@ -64079,7 +64383,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T10:26:16Z",
@@ -64109,7 +64413,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T06:14:03Z",
@@ -64139,7 +64443,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T07:51:56Z",
@@ -64349,7 +64653,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T06:14:07Z",
@@ -64589,7 +64893,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T16:46:03Z",
@@ -64647,7 +64951,7 @@
         ]
       ],
       "stars": 1755,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T09:41:03Z",
@@ -64707,7 +65011,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T07:46:27Z",
@@ -64737,7 +65041,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T17:06:05Z",
@@ -64797,7 +65101,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T07:36:20Z",
@@ -65097,7 +65401,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-21T02:41:36Z",
@@ -65307,7 +65611,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:11:09Z",
@@ -65547,7 +65851,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T07:42:04Z",
@@ -65577,7 +65881,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-21T01:56:01Z",
@@ -65637,7 +65941,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:11:38Z",
@@ -65697,7 +66001,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-21T01:31:15Z",
@@ -66181,7 +66485,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:11:32Z",
@@ -66211,7 +66515,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-21T01:46:03Z",
@@ -68732,6 +69036,36 @@
       ],
       "stars": 1,
       "starsChecked": "2026-12-21T01:46:14Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:25Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:40:56Z",
+          "path": "LICENSE.TXT",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:26Z",
+          "sha": "c6a4dc35d17ece6344691e1529b24343d7856353",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "c6a4dc35d17ece6344691e1529b24343d7856353",
+      "id": 1197707746,
+      "language": "C#",
+      "license": "MITNC",
+      "name": "huoshan12345/ConfKit",
+      "owner": 3745918,
+      "path": "LICENSE.TXT",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:25Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-21T02:46:25Z"
     },
     {
       "checked": "2026-12-20T08:56:05Z",
@@ -72274,6 +72608,36 @@
       "starsChecked": "2026-12-20T21:01:03Z"
     },
     {
+      "checked": "2026-12-21T02:46:29Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:40:53Z",
+          "path": "LICENSE.TXT",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:30Z",
+          "sha": "0ebab537942976286a47673946a7064f2d0b8b83",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "0ebab537942976286a47673946a7064f2d0b8b83",
+      "id": 1216358393,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "huoshan12345/builtinx",
+      "owner": 3745918,
+      "path": "LICENSE.TXT",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:29Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-21T02:46:29Z"
+    },
+    {
       "checked": "2026-12-20T17:46:09Z",
       "events": [
         {
@@ -74281,7 +74645,7 @@
         ]
       ],
       "stars": 5,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T13:21:03Z",
@@ -75181,7 +75545,7 @@
         ]
       ],
       "stars": 649,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-21T01:06:04Z",
@@ -77071,7 +77435,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-20T20:59:40Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T18:56:19Z",
@@ -77161,7 +77525,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-20T08:01:26Z",
@@ -79625,7 +79989,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:42Z"
+      "starsChecked": "2026-12-21T02:46:35Z"
     },
     {
       "checked": "2026-12-21T02:21:09Z",
@@ -80885,7 +81249,7 @@
         ]
       ],
       "stars": 751,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T06:58:35Z",
@@ -85783,7 +86147,7 @@
         ]
       ],
       "stars": 849,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T15:41:09Z",
@@ -87410,6 +87774,36 @@
       "starsChecked": "2026-12-21T00:20:59Z"
     },
     {
+      "checked": "2026-12-21T02:46:30Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:40:40Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-21T02:46:30Z",
+          "sha": "90fe03433d9775e2a3532c7da039d0b26ee4769c",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "90fe03433d9775e2a3532c7da039d0b26ee4769c",
+      "id": 1282596706,
+      "language": "CSS",
+      "license": "MITNC",
+      "name": "huoshan12345/huoshan12345.github.io",
+      "owner": 3745918,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:30Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-21T02:46:30Z"
+    },
+    {
       "checked": "2026-12-20T12:41:08Z",
       "events": [
         {
@@ -89027,7 +89421,7 @@
         ]
       ],
       "stars": 7,
-      "starsChecked": "2026-12-20T20:59:37Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T07:51:47Z",
@@ -89117,7 +89511,7 @@
         ]
       ],
       "stars": 1504,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T11:26:19Z",
@@ -100318,6 +100712,36 @@
       "starsChecked": "2026-12-20T22:11:07Z"
     },
     {
+      "checked": "2026-12-21T02:46:19Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:43:33Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-21T02:46:19Z",
+          "sha": "54753b1ce566c837729b5d05f93550bc222ff322",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "54753b1ce566c837729b5d05f93550bc222ff322",
+      "id": 1324605152,
+      "language": "PHP",
+      "license": "MITNC",
+      "name": "en55awa/iot-control-system",
+      "owner": 111502268,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:19Z",
+          1
+        ]
+      ],
+      "stars": 1,
+      "starsChecked": "2026-12-21T02:46:19Z"
+    },
+    {
       "checked": "2026-12-20T15:21:02Z",
       "events": [
         {
@@ -104825,7 +105249,7 @@
         ]
       ],
       "stars": 2331,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T10:31:21Z",
@@ -104916,6 +105340,36 @@
       ],
       "stars": 0,
       "starsChecked": "2026-12-20T22:26:42Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:19Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:44:44Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:19Z",
+          "sha": "4f4109f0d305991898814b9bbecf252560564369",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "4f4109f0d305991898814b9bbecf252560564369",
+      "id": 1334460196,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "kanghelyu/dsh-deepseek-flow",
+      "owner": 153344794,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:19Z",
+          112
+        ]
+      ],
+      "stars": 112,
+      "starsChecked": "2026-12-21T02:46:19Z"
     },
     {
       "checked": "2026-12-20T10:26:02Z",
@@ -107586,6 +108040,36 @@
       ],
       "stars": 352,
       "starsChecked": "2026-12-20T21:36:13Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:19Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:33:20Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:19Z",
+          "sha": "515a200c2c5a8b00929ce8cf1cb647e657f08c8e",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "c4dd47fd662fa95b9c2530fa346e60f0184ee559",
+      "id": 1339124873,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "ZLF0621/kdraw-gfont-tools",
+      "owner": 113275366,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:19Z",
+          14
+        ]
+      ],
+      "stars": 14,
+      "starsChecked": "2026-12-21T02:46:19Z"
     },
     {
       "checked": "2026-12-20T11:31:06Z",
@@ -111790,6 +112274,36 @@
       ],
       "stars": 18,
       "starsChecked": "2026-12-20T23:46:26Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:29Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:40:56Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:29Z",
+          "sha": "b31ba72ff1971ef6ed88008aca2c13ee625c6a4f",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "b31ba72ff1971ef6ed88008aca2c13ee625c6a4f",
+      "id": 1344417149,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "Shuryne/trend-sift",
+      "owner": 24755095,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:29Z",
+          2
+        ]
+      ],
+      "stars": 2,
+      "starsChecked": "2026-12-21T02:46:29Z"
     },
     {
       "checked": "2026-12-20T11:31:08Z",
@@ -119416,6 +119930,36 @@
       "starsChecked": "2026-12-21T02:26:43Z"
     },
     {
+      "checked": "2026-12-21T02:46:23Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:41:04Z",
+          "path": "LICENSE.TXT",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:24Z",
+          "sha": "a9a54a0736f674e7fa7a432dab01108c1a16d7ac",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "a9a54a0736f674e7fa7a432dab01108c1a16d7ac",
+      "id": 1357407141,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "huoshan12345/jqueryx",
+      "owner": 3745918,
+      "path": "LICENSE.TXT",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:23Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-21T02:46:23Z"
+    },
+    {
       "checked": "2026-12-20T09:51:05Z",
       "events": [
         {
@@ -119447,7 +119991,7 @@
         ]
       ],
       "stars": 1142,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T14:21:09Z",
@@ -135678,6 +136222,36 @@
       "starsChecked": "2026-12-21T00:21:01Z"
     },
     {
+      "checked": "2026-12-21T02:46:19Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:42:40Z",
+          "path": "LICENSE",
+          "previous": "Apache-2.0",
+          "seen": "2026-12-21T02:46:19Z",
+          "sha": "c274180b182329d52635574e8cc9fd90c5f4d39c",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "c274180b182329d52635574e8cc9fd90c5f4d39c",
+      "id": 1416587416,
+      "language": "Kotlin",
+      "license": "MITNC",
+      "name": "LuckyLearning/WindTone",
+      "owner": 19370670,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:19Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-21T02:46:19Z"
+    },
+    {
       "checked": "2026-12-20T11:56:09Z",
       "events": [
         {
@@ -150609,7 +151183,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-20T20:59:37Z"
+      "starsChecked": "2026-12-21T02:46:34Z"
     },
     {
       "checked": "2026-12-20T13:01:11Z",
@@ -165641,7 +166215,7 @@
         ]
       ],
       "stars": 9231,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T11:56:41Z",
@@ -167158,6 +167732,36 @@
       ],
       "stars": 2,
       "starsChecked": "2026-12-21T00:16:10Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:19Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:41:32Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-21T02:46:19Z",
+          "sha": "16c29f2c6a9ca6164eedc0354e88d2fbde3dc540",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "16c29f2c6a9ca6164eedc0354e88d2fbde3dc540",
+      "id": 1473805500,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "dmkjr/stop-the-junk-feed",
+      "owner": 662675,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:19Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-21T02:46:19Z"
     },
     {
       "checked": "2026-12-20T14:36:05Z",
@@ -170594,6 +171198,36 @@
       ],
       "stars": 0,
       "starsChecked": "2026-12-20T21:26:15Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:22Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:41:29Z",
+          "path": "LICENSE",
+          "previous": "Other",
+          "seen": "2026-12-21T02:46:22Z",
+          "sha": "192d88706b1db8ef9b18f2d67a80f9777aa6abe3",
+          "target": "MITNC",
+          "type": "Unknown"
+        }
+      ],
+      "fork": false,
+      "head": "192d88706b1db8ef9b18f2d67a80f9777aa6abe3",
+      "id": 1478664649,
+      "language": "Swift",
+      "license": "MITNC",
+      "name": "dmkjr/block-the-junk",
+      "owner": 662675,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:22Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-21T02:46:22Z"
     },
     {
       "checked": "2026-12-20T18:41:10Z",
@@ -174466,6 +175100,36 @@
       ],
       "stars": 0,
       "starsChecked": "2026-12-20T22:31:02Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:31Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:40:38Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-21T02:46:31Z",
+          "sha": "5403890aba1245210b0b5b566fe39077c81c8287",
+          "target": "MITNC",
+          "type": "Added"
+        }
+      ],
+      "fork": false,
+      "head": "5403890aba1245210b0b5b566fe39077c81c8287",
+      "id": 1483900888,
+      "language": "Shell",
+      "license": "MITNC",
+      "name": "huoshan12345/docker-images",
+      "owner": 3745918,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:31Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-21T02:46:31Z"
     },
     {
       "checked": "2026-12-21T01:06:01Z",
@@ -179824,6 +180488,36 @@
       "starsChecked": "2026-12-21T01:41:32Z"
     },
     {
+      "checked": "2026-12-21T02:46:30Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:40:51Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:30Z",
+          "sha": "40c5d6e391a5ede8cd312a3139fb6a35156e4cb4",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "40c5d6e391a5ede8cd312a3139fb6a35156e4cb4",
+      "id": 1489896422,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "maxli0182/mimomamba",
+      "owner": 200586561,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:30Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-21T02:46:30Z"
+    },
+    {
       "checked": "2026-12-21T00:16:05Z",
       "events": [
         {
@@ -181210,6 +181904,36 @@
       ],
       "stars": 0,
       "starsChecked": "2026-12-20T22:36:03Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:19Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:43:51Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:19Z",
+          "sha": "b7c3059c7501bbc719c1ab8b8dc8ed99a596b23c",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "b7c3059c7501bbc719c1ab8b8dc8ed99a596b23c",
+      "id": 1492230898,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "wuyuanjiang1/dsh-widget",
+      "owner": 110686891,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:19Z",
+          3
+        ]
+      ],
+      "stars": 3,
+      "starsChecked": "2026-12-21T02:46:19Z"
     },
     {
       "checked": "2026-12-20T13:56:04Z",
@@ -200194,10 +200918,14 @@
         [
           "2026-12-21T02:41:41Z",
           13344
+        ],
+        [
+          "2026-12-21T02:46:33Z",
+          13393
         ]
       ],
-      "stars": 13344,
-      "starsChecked": "2026-12-21T02:41:41Z"
+      "stars": 13393,
+      "starsChecked": "2026-12-21T02:46:33Z"
     },
     {
       "checked": "2026-12-20T07:46:47Z",
@@ -206104,9 +206832,39 @@
       ],
       "stars": 0,
       "starsChecked": "2026-12-21T02:21:19Z"
+    },
+    {
+      "checked": "2026-12-21T02:46:23Z",
+      "events": [
+        {
+          "date": "2026-12-21T02:41:06Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-21T02:46:23Z",
+          "sha": "9bcb91fcf8ed47279bea38de1fa22c1724a3ce94",
+          "target": "MITNC",
+          "type": "Migrated"
+        }
+      ],
+      "fork": false,
+      "head": "9bcb91fcf8ed47279bea38de1fa22c1724a3ce94",
+      "id": 1505050122,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "alont123/holdstep",
+      "owner": 348906305,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-21T02:46:23Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-21T02:46:23Z"
     }
   ],
-  "search": "2026-12-21T02:40:59Z",
-  "updated": "2026-12-21T02:41:43Z",
+  "search": "2026-12-21T02:46:16Z",
+  "updated": "2026-12-21T02:46:35Z",
   "warnings": []
 }
