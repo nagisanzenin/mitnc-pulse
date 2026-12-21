@@ -25,7 +25,7 @@
   panel.className = "player";
   panel.hidden = true;
   panel.setAttribute("aria-label", "Soundtrack");
-  panel.innerHTML = `<div class="row"><strong>The Rebel Path / Cello</strong><button class="stop" aria-label="Stop audio and close">✕</button></div><div class="video"></div><div class="row"><button class="amb" aria-pressed="false">Rain audio +</button><a target="_blank" rel="noopener" href="https://youtu.be/AGsjA1pXajk">Open YouTube ↗</a></div>`;
+  panel.innerHTML = `<div class="row"><strong>The Rebel Path / Cello</strong><button class="stop" title="Stop music and turn off autoplay" aria-label="Stop music and turn off autoplay">Sound off ×</button></div><div class="video"></div><div class="row"><button class="amb" aria-pressed="false">Rain audio +</button><a target="_blank" rel="noopener" href="https://youtu.be/AGsjA1pXajk">Open YouTube ↗</a></div>`;
   document.body.append(panel);
   const video = panel.querySelector(".video"),
     amb = panel.querySelector(".amb");
@@ -91,12 +91,14 @@
     }
     // Use the YouTube transport clock, including seeks and playback speed.
     const beat = (player.getCurrentTime() * 90) / 60;
-    const wave = (1 + Math.cos(beat * Math.PI * 2)) / 2;
+    // The second, softer crest follows the first by about 150 ms.
+    const phase = beat % 1;
+    const peak = (center, width) =>
+      Math.exp(-(((phase - center) / width) ** 2));
+    const wave =
+      peak(0.095, 0.084) + 0.42 * peak(0.32, 0.12) + peak(1.095, 0.084);
     const swell = (1 + Math.cos((beat * Math.PI) / 2)) / 2;
-    root.style.setProperty(
-      "--beat",
-      (wave ** 2 * (0.55 + 0.45 * swell)).toFixed(3),
-    );
+    root.style.setProperty("--beat", (wave * (0.68 + 0.32 * swell)).toFixed(3));
     root.style.setProperty("--swell", swell.toFixed(3));
   }
   function resync() {
@@ -110,20 +112,111 @@
     );
     resync();
   };
-  document.addEventListener("visibilitychange", resync);
+  let manualStart = false,
+    fadeTimer,
+    fadePending = false,
+    resumeTrack = false,
+    ready = false,
+    pendingStart = false;
+  function fadeIn() {
+    if (!fadePending) return;
+    fadePending = false;
+    let volume = 1;
+    clearInterval(fadeTimer);
+    fadeTimer = setInterval(() => {
+      // Stop fading immediately if the listener changes the volume.
+      if (
+        !player ||
+        player.getPlayerState() !== 1 ||
+        player.isMuted() ||
+        player.getVolume() !== volume
+      ) {
+        clearInterval(fadeTimer);
+        return;
+      }
+      player.setVolume(++volume);
+      if (volume >= 16) clearInterval(fadeTimer);
+    }, 200);
+  }
+  function startTrack() {
+    if (
+      !ready ||
+      document.hidden ||
+      panel.hidden ||
+      panel.classList.contains("blocked")
+    )
+      return;
+    const rect = video.getBoundingClientRect();
+    if (
+      !rect.height ||
+      Math.min(rect.bottom, innerHeight) - Math.max(0, rect.top) <=
+        rect.height / 2
+    )
+      return;
+    pendingStart = false;
+    player.playVideo();
+  }
+  function blocked() {
+    if (panel.hidden) return;
+    pendingStart = resumeTrack = false;
+    retry.hidden = false;
+    panel.classList.add("blocked");
+    resync();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      audio?.suspend();
+      if (ready && player.getPlayerState() === 1) {
+        resumeTrack = true;
+        player.pauseVideo();
+      }
+    } else {
+      audio?.resume();
+      if (resumeTrack || pendingStart) {
+        resumeTrack = false;
+        startTrack();
+      }
+    }
+    resync();
+  });
+  window.addEventListener("resize", () => {
+    if (pendingStart) startTrack();
+  });
   function attach() {
     if (!video.firstChild || player || !window.YT?.Player) return;
     player = new YT.Player(video.firstChild, {
       events: {
-        onReady: resync,
+        onReady(e) {
+          if (e.target !== player) return;
+          ready = true;
+          fadePending = true;
+          player.setVolume(1);
+          pendingStart = true;
+          startTrack();
+        },
         onStateChange(e) {
-          if (e.data === 1) retry.hidden = true;
+          if (e.target !== player) return;
+          if (e.data === 1) {
+            if (document.hidden) {
+              resumeTrack = true;
+              player.pauseVideo();
+              return;
+            }
+            panel.classList.remove("blocked");
+            retry.hidden = true;
+            fadeIn();
+          }
           resync();
         },
-        onAutoplayBlocked() {
-          retry.hidden = false;
+        onAutoplayBlocked(e) {
+          if (e.target === player && !manualStart) blocked();
         },
-        onError: resync,
+        onError(e) {
+          if (e.target === player) {
+            retry.textContent = "Open YouTube ↗";
+            blocked();
+          }
+        },
       },
     });
   }
@@ -135,14 +228,14 @@
   const auto = preference.querySelector("input");
   const key = "pulse-autoplay";
   try {
-    auto.checked = localStorage.getItem(key) === "yes";
+    auto.checked = localStorage.getItem(key) !== "no";
   } catch {
     preference.hidden = true;
   }
   auto.onchange = () => {
     try {
       if (auto.checked) localStorage.setItem(key, "yes");
-      else localStorage.removeItem(key);
+      else localStorage.setItem(key, "no");
     } catch {
       auto.checked = false;
       preference.textContent = "Cannot save this preference";
@@ -151,12 +244,27 @@
   const retry = document.createElement("button");
   retry.textContent = "▶ Play music";
   retry.hidden = true;
-  retry.onclick = () => player?.playVideo();
+  retry.onclick = () => {
+    if (!ready || retry.textContent.includes("YouTube")) {
+      window.open("https://youtu.be/AGsjA1pXajk", "_blank", "noopener");
+      return;
+    }
+    manualStart = true;
+    panel.classList.remove("blocked");
+    retry.hidden = true;
+    startTrack();
+  };
   video.after(retry);
   function music(restore = false) {
+    if (!panel.hidden) {
+      if (!retry.hidden) retry.click();
+      return;
+    }
+    manualStart = restore !== true;
     panel.hidden = false;
+    retry.textContent = "▶ Play music";
     video.innerHTML =
-      '<iframe title="The Rebel Path (Cello Version) — OST Station" src="https://www.youtube-nocookie.com/embed/AGsjA1pXajk?autoplay=1&loop=1&playlist=AGsjA1pXajk&playsinline=1&enablejsapi=1&origin=' +
+      '<iframe title="The Rebel Path (Cello Version) — OST Station" src="https://www.youtube-nocookie.com/embed/AGsjA1pXajk?autoplay=0&loop=1&playlist=AGsjA1pXajk&playsinline=1&enablejsapi=1&origin=' +
       encodeURIComponent(location.origin) +
       '" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>';
     if (window.YT?.Player) attach();
@@ -164,6 +272,11 @@
       const script = document.createElement("script");
       script.src = "https://www.youtube.com/iframe_api";
       script.id = "yt-api";
+      script.onerror = () => {
+        retry.textContent = "Open YouTube ↗";
+        blocked();
+        script.remove();
+      };
       document.head.append(script);
     }
     if (restore !== true)
@@ -174,6 +287,9 @@
     auto.onchange();
     retry.hidden = true;
     silence();
+    panel.classList.remove("blocked");
+    clearInterval(fadeTimer);
+    ready = resumeTrack = pendingStart = fadePending = false;
     player?.destroy();
     player = null;
     resync();
