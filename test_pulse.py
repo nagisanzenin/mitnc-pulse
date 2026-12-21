@@ -989,3 +989,133 @@ class Tests(unittest.TestCase):
                 for slot in slots:
                     self.assertTrue((docs / "badges" / "trending" / rid / f"{slot}.svg").exists())
                     self.assertTrue((docs / "badges" / "trending" / rid / f"{slot}-dark.svg").exists())
+
+    def test_copyright_normalization_and_guards(self):
+        from pathlib import Path
+
+        canonical = Path("LICENSE").read_text()
+        self.assertEqual(identify(canonical), "MITNC")
+        line = "Copyright (c) 2026 nagisanzenin"
+        self.assertIn(line, canonical)
+        for valid_variant in (
+            canonical.replace(line, "Copyright (C) 2026  XQ"),
+            canonical.replace(line, "Copyright © 2026 Alice"),
+            canonical.replace(line, "Copyright ©2026 Alice"),
+            canonical.replace(line, "Copyright 2026 lizhian and contributors"),
+            canonical.replace(line, "    Copyright (c) 2026 望满天星辰"),
+            canonical.replace(
+                line,
+                "Copyright (c) 2016-2026 Alice\nCopyright (c) 2015 Bob",
+            ),
+            canonical.replace(
+                line,
+                "Copyright (c) 2020 Alice\n\nCopyright 2026 Bob",
+            ),
+            "\ufeff" + canonical,
+            canonical.replace("\n", "\r\n"),
+        ):
+            self.assertEqual(identify(valid_variant), "MITNC")
+
+        # Security guards: never strip appended clauses, lowercase prose, or non-copyright lines.
+        self.assertEqual(
+            identify(canonical + "\nCopyright (c) 2026 extra clause"),
+            "Variant",
+        )
+        self.assertEqual(
+            identify(canonical.replace(line, "Copyright is hereby waived")),
+            "Variant",
+        )
+        self.assertEqual(
+            identify(canonical.replace(line, "copyright (c) 2026 lowercase")),
+            "Variant",
+        )
+        self.assertEqual(
+            identify(canonical.replace("Anthropic, PBC", "Anthropic Inc.")),
+            "Variant",
+        )
+
+    def test_code_search_rotates_size_slices_and_preserves_cursor_on_429(self):
+        import urllib.parse
+
+        import discover
+
+        self.addCleanup(discover.search_failures.clear)
+        self.addCleanup(discover.search_skipped.clear)
+
+        full_page = [
+            {"path": "LICENSE", "repository": {"full_name": f"o/r{i}", "id": i, "private": False}}
+            for i in range(100)
+        ]
+        short_page = [
+            {"path": "LICENSE", "repository": {"full_name": "o/last", "id": 999, "private": False}}
+        ]
+
+        calls = []
+        state = {}
+        responses = iter([
+            {"items": []},
+            {"items": full_page},
+            {"items": []},
+            {"items": short_page},
+            {"items": []},
+            discover.RateLimited("HTTP 429", 60),
+        ])
+
+        def fake_api(url):
+            calls.append(url)
+            res = next(responses)
+            if isinstance(res, Exception):
+                raise res
+            return res
+
+        with (
+            patch.object(discover, "api", side_effect=fake_api),
+            patch.object(discover.time, "sleep"),
+            patch.object(discover.time, "time", side_effect=[1000.0, 1000.0, 2000.0, 2000.0, 3000.0, 3000.0]),
+        ):
+            # Run 1: slice 0 page 1 returns 100 items -> advances to slice 0 page 2.
+            discover.discover(state=state)
+            self.assertEqual(state["code_slice"], 0)
+            self.assertEqual(state["code_page"], 2)
+            # Run 2: slice 0 page 2 returns <100 items -> advances to slice 1 page 1.
+            discover.discover(state=state)
+            self.assertEqual(state["code_slice"], 1)
+            self.assertEqual(state["code_page"], 1)
+            # Run 3: slice 1 page 1 hits 429 -> cursor MUST stay at slice 1 page 1.
+            discover.discover(state=state)
+            self.assertEqual(state["code_slice"], 1)
+            self.assertEqual(state["code_page"], 1)
+            self.assertEqual(discover.search_failures, [])
+
+        code_calls = [urllib.parse.unquote(u) for u in calls if u.startswith("search/code")]
+        self.assertIn(discover.CODE_SLICES[0], code_calls[0])
+        self.assertIn("&page=1", code_calls[0])
+        self.assertIn(discover.CODE_SLICES[0], code_calls[1])
+        self.assertIn("&page=2", code_calls[1])
+        self.assertIn(discover.CODE_SLICES[1], code_calls[2])
+        self.assertIn("&page=1", code_calls[2])
+
+    def test_refresh_stars_batch_300(self):
+        import stars
+
+        rows = [
+            {
+                "id": i,
+                "name": f"o/r{i}",
+                "license": "MITNC",
+                "fork": False,
+                "stars": i,
+                "checked": f"2026-12-20T00:{i // 60:02d}:{i % 60:02d}Z",
+            }
+            for i in range(1, 401)
+        ]
+        seen_chunks = []
+
+        def fake_query(parts):
+            seen_chunks.append(len(parts))
+            return {}
+
+        with patch.object(stars, "query", side_effect=fake_query):
+            stars.refresh_stars(rows, stars.time.monotonic())
+        self.assertEqual(sum(seen_chunks), 300)
+        self.assertEqual(seen_chunks, [50, 50, 50, 50, 50, 50])

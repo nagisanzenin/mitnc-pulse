@@ -9,6 +9,16 @@ import urllib.parse
 
 CODE_SEARCH_COOLDOWN = 480
 RATE_LIMIT_MARGIN = 5
+CODE_SLICES = (
+    '"LicenseRef-MITNC-1.0" path:/ size:5165..5168',
+    '"LicenseRef-MITNC-1.0" path:/ size:5169..5171',
+    '"LicenseRef-MITNC-1.0" path:/ size:5172..5175',
+    '"LicenseRef-MITNC-1.0" path:/ size:5176..5180',
+    '"LicenseRef-MITNC-1.0" path:/ size:5181..5200',
+    '"LicenseRef-MITNC-1.0" path:/ size:5201..5270',
+    '"LicenseRef-MITNC-1.0" path:/ size:5000..5164',
+    '"LicenseRef-MITNC-1.0" path:/ size:5271..5600',
+)
 
 
 class BudgetReached(Exception):
@@ -69,52 +79,76 @@ def discover(full=False, state=None):
     state = state if state is not None else {}
     backoff = state.setdefault("search_backoff", {})
     names = {}
-    for kind, query, limit in [
-        ("commits", "MITNC", 10 if full else 2),
-        ("code", '"MITNC-1.0" path:/', 10 if full else 1),
-    ]:
-        if kind == "code":
-            until = float(backoff.get("code") or 0)
-            if time.time() < until:
-                search_skipped.append(kind)
-                print(
-                    "Search deferred",
-                    kind,
-                    "until",
-                    time.strftime("%H:%M:%S UTC", time.gmtime(until)),
-                    flush=True,
-                )
-                continue
-        completed = True
-        for page in range(1, limit + 1):
-            extra = "&sort=committer-date&order=desc" if kind == "commits" else ""
-            try:
-                data = api(
-                    f"search/{kind}?q={urllib.parse.quote(query)}&per_page=100&page={page}{extra}"
-                )
-            except RateLimited as e:
-                if kind == "code":
-                    delay = max(e.retry_after or 0, CODE_SEARCH_COOLDOWN)
-                    backoff["code"] = int(time.time() + delay + RATE_LIMIT_MARGIN)
-                    print("Search deferred", kind, e, flush=True)
-                else:
-                    search_failures.append(kind)
-                    print("Search unavailable", kind, e, flush=True)
-                completed = False
-                break
-            except (RuntimeError, subprocess.TimeoutExpired, LookupError) as e:
-                search_failures.append(kind)
-                print("Search unavailable", kind, e, flush=True)
-                completed = False
-                break
-            for row in data["items"]:
-                r = row["repository"]
-                if not r["private"] and (kind == "commits" or "/" not in row["path"]):
-                    names[r["full_name"]] = r["id"]
-            print(kind, page, len(names), flush=True)
-            if len(data["items"]) < 100 or page == limit:
-                break
-            time.sleep(6.2 if kind == "code" else 2.1)
-        if kind == "code" and completed:
-            backoff["code"] = int(time.time() + CODE_SEARCH_COOLDOWN)
+    commit_limit = 10 if full else 2
+    for page in range(1, commit_limit + 1):
+        try:
+            data = api(
+                f"search/commits?q={urllib.parse.quote('MITNC')}&per_page=100&page={page}&sort=committer-date&order=desc"
+            )
+        except (RateLimited, RuntimeError, subprocess.TimeoutExpired, LookupError) as e:
+            search_failures.append("commits")
+            print("Search unavailable", "commits", e, flush=True)
+            break
+        for row in data["items"]:
+            r = row["repository"]
+            if not r["private"]:
+                names[r["full_name"]] = r["id"]
+        print("commits", page, len(names), flush=True)
+        if len(data["items"]) < 100 or page == commit_limit:
+            break
+        time.sleep(2.1)
+
+    until = float(backoff.get("code") or 0)
+    if time.time() < until:
+        search_skipped.append("code")
+        print(
+            "Search deferred",
+            "code",
+            "until",
+            time.strftime("%H:%M:%S UTC", time.gmtime(until)),
+            flush=True,
+        )
+        return names
+
+    code_limit = 10 if full else 1
+    slice_idx = int(state.get("code_slice") or 0) % len(CODE_SLICES)
+    code_page = max(1, min(10, int(state.get("code_page") or 1)))
+    seen_cursors = set()
+    completed = True
+    for step in range(code_limit):
+        if (slice_idx, code_page) in seen_cursors:
+            break
+        seen_cursors.add((slice_idx, code_page))
+        query = CODE_SLICES[slice_idx]
+        try:
+            data = api(
+                f"search/code?q={urllib.parse.quote(query)}&per_page=100&page={code_page}"
+            )
+        except RateLimited as e:
+            delay = max(e.retry_after or 0, CODE_SEARCH_COOLDOWN)
+            backoff["code"] = int(time.time() + delay + RATE_LIMIT_MARGIN)
+            print("Search deferred", "code", e, flush=True)
+            completed = False
+            break
+        except (RuntimeError, subprocess.TimeoutExpired, LookupError) as e:
+            search_failures.append("code")
+            print("Search unavailable", "code", e, flush=True)
+            completed = False
+            break
+        for row in data["items"]:
+            r = row["repository"]
+            if not r["private"] and "/" not in row["path"]:
+                names[r["full_name"]] = r["id"]
+        print("code", f"s{slice_idx}:p{code_page}", len(names), flush=True)
+        if len(data["items"]) < 100 or code_page >= 10:
+            slice_idx = (slice_idx + 1) % len(CODE_SLICES)
+            code_page = 1
+        else:
+            code_page += 1
+        state["code_slice"] = slice_idx
+        state["code_page"] = code_page
+        if step + 1 < code_limit:
+            time.sleep(6.2)
+    if completed:
+        backoff["code"] = int(time.time() + CODE_SEARCH_COOLDOWN)
     return names

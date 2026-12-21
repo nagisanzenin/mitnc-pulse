@@ -35,8 +35,8 @@ def refresh_stars(rows, started):
     # Prioritize popular projects, then rotate through the rest by sample age.
     oldest = sorted(current, key=lambda r: r.get("starsChecked", r["checked"]))
     popular = sorted(current, key=lambda r: -r["stars"])[:25]
-    selected = {r["id"]: r for r in popular + oldest[:150]}
-    targets = list(selected.values())[:150]
+    selected = {r["id"]: r for r in popular + oldest[:300]}
+    targets = list(selected.values())[:300]
     for i in range(0, len(targets), 50):
         if time.monotonic() - started > 208:
             break

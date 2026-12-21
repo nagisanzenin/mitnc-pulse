@@ -19,6 +19,11 @@ def api(path):
 
 REFERENCE = "bc8d0643b011cede4a1d27c413a438071597829b7492bf761d0a4c99ba44c8e9"
 ROOT = re.compile(r"(?:licen[cs]e|copying)(?:\.(?:md|txt|rst))?", re.IGNORECASE)
+_COPYRIGHT_LINE = r"[ \t]*(?:Copyright|COPYRIGHT)[ \t]+(?:(?:\([cC]\)|©)[ \t]*[^\n]+|\d[^\n]+)"
+COPYRIGHT_BLOCK = re.compile(
+    rf"^{_COPYRIGHT_LINE}(?:\r?\n(?:[ \t]*\r?\n)*{_COPYRIGHT_LINE})*$",
+    re.MULTILINE,
+)
 
 
 def now():
@@ -26,11 +31,8 @@ def now():
 
 
 def identify(text):
-    normal = " ".join(
-        re.sub(
-            r"^Copyright \(c\) [^\n]+$", "", text, count=1, flags=re.MULTILINE
-        ).split()
-    )
+    cleaned = text.lstrip("\ufeff")
+    normal = " ".join(COPYRIGHT_BLOCK.sub("", cleaned, count=1).split())
     if hashlib.sha256(normal.encode()).hexdigest() == REFERENCE:
         return "MITNC"
     if re.search(r"MITNC|NO CLAUDE", text, re.IGNORECASE):
