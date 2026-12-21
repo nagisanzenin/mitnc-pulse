@@ -19,8 +19,39 @@
   panel.className = "player";
   panel.hidden = true;
   panel.setAttribute("aria-label", "Soundtrack");
-  panel.innerHTML = `<div class="row"><strong>The Rebel Path / Cello</strong><button class="stop" title="Stop music and turn off autoplay" aria-label="Stop music and turn off autoplay">Sound off ×</button></div><div class="video"></div><div class="row"><button class="amb" aria-pressed="false">Rain audio +</button><a target="_blank" rel="noopener" href="https://youtu.be/AGsjA1pXajk">Open YouTube ↗</a></div>`;
-  document.body.append(panel);
+  panel.innerHTML = `<div class="video"></div><div class="radio-info"><small>Night radio // OST Station</small><strong>The Rebel Path · Cello</strong><div class="row"><button class="amb" aria-pressed="false">Rain audio +</button><button class="stop">Sound off ×</button></div><a href="https://youtu.be/AGsjA1pXajk" target="_blank" rel="noopener">Open YouTube ↗</a><span class="radio-note" role="status"></span></div>`;
+  document.querySelector("#hero-slot").after(panel);
+  const note = panel.querySelector(".radio-note");
+  const stopButton = document.querySelector("#audio-stop");
+  let entered = false;
+  try {
+    entered =
+      !!localStorage.getItem("pulse-entry") ||
+      localStorage.getItem("pulse-autoplay") === "no";
+  } catch {}
+  function chooseEntry(choice) {
+    entered = true;
+    try {
+      localStorage.setItem("pulse-entry", choice);
+    } catch {}
+    if (!sky?.classList.contains("welcome")) return;
+    sky.classList.remove("welcome");
+    if (!reduced.matches && !paused) {
+      sky
+        .querySelector(".art")
+        .animate(
+          [{ transform: "scale(1.11)" }, { transform: "scale(1.035)" }],
+          { duration: 720, easing: "cubic-bezier(.2,.65,.25,1)" },
+        );
+      document.querySelector("#main").animate(
+        [
+          { opacity: 0.65, transform: "translateY(12px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 400, easing: "ease-out" },
+      );
+    }
+  }
   const video = panel.querySelector(".video"),
     amb = panel.querySelector(".amb");
   let audio;
@@ -136,8 +167,7 @@
     );
     resync();
   };
-  let manualStart = false,
-    fadeTimer,
+  let fadeTimer,
     fadePending = false,
     resumeTrack = false,
     ready = false,
@@ -163,13 +193,7 @@
     }, 200);
   }
   function startTrack() {
-    if (
-      !ready ||
-      document.hidden ||
-      panel.hidden ||
-      panel.classList.contains("blocked")
-    )
-      return;
+    if (!ready || panel.hidden || document.hidden) return;
     const rect = video.getBoundingClientRect();
     if (
       !rect.height ||
@@ -180,11 +204,16 @@
     pendingStart = false;
     player.playVideo();
   }
-  function blocked() {
+  new IntersectionObserver(
+    () => {
+      if (pendingStart) startTrack();
+    },
+    { threshold: [0.51, 1] },
+  ).observe(video);
+  function blocked(message) {
     if (panel.hidden) return;
     pendingStart = resumeTrack = false;
-    retry.hidden = false;
-    panel.classList.add("blocked");
+    note.textContent = message;
     resync();
   }
   document.addEventListener("visibilitychange", () => {
@@ -198,6 +227,7 @@
       audio?.resume();
       if (resumeTrack || pendingStart) {
         resumeTrack = false;
+        pendingStart = true;
         startTrack();
       }
     }
@@ -226,67 +256,28 @@
               player.pauseVideo();
               return;
             }
-            panel.classList.remove("blocked");
-            retry.hidden = true;
+            note.textContent = "";
             fadeIn();
           }
           resync();
         },
         onAutoplayBlocked(e) {
-          if (e.target === player && !manualStart) blocked();
+          if (e.target === player) blocked("Press play in the video to start.");
         },
         onError(e) {
-          if (e.target === player) {
-            retry.textContent = "Open YouTube ↗";
-            blocked();
-          }
+          if (e.target === player)
+            blocked("Playback unavailable. Try the YouTube link.");
         },
       },
     });
   }
   window.onYouTubeIframeAPIReady = attach;
-  const preference = document.createElement("label");
-  preference.className = "auto-pref";
-  preference.innerHTML = '<input type="checkbox"> Autoplay on next visit';
-  panel.append(preference);
-  const auto = preference.querySelector("input");
-  const key = "pulse-autoplay";
-  try {
-    auto.checked = localStorage.getItem(key) !== "no";
-  } catch {
-    preference.hidden = true;
-  }
-  auto.onchange = () => {
-    try {
-      if (auto.checked) localStorage.setItem(key, "yes");
-      else localStorage.setItem(key, "no");
-    } catch {
-      auto.checked = false;
-      preference.textContent = "Cannot save this preference";
-    }
-  };
-  const retry = document.createElement("button");
-  retry.textContent = "▶ Play music";
-  retry.hidden = true;
-  retry.onclick = () => {
-    if (!ready || retry.textContent.includes("YouTube")) {
-      window.open("https://youtu.be/AGsjA1pXajk", "_blank", "noopener");
-      return;
-    }
-    manualStart = true;
-    panel.classList.remove("blocked");
-    retry.hidden = true;
-    startTrack();
-  };
-  video.after(retry);
-  function music(restore = false) {
-    if (!panel.hidden) {
-      if (!retry.hidden) retry.click();
-      return;
-    }
-    manualStart = restore !== true;
+  function music() {
+    if (!panel.hidden) return;
+    chooseEntry("sound");
     panel.hidden = false;
-    retry.textContent = "▶ Play music";
+    stopButton.hidden = false;
+    note.textContent = "Connecting…";
     video.innerHTML =
       '<iframe title="The Rebel Path (Cello Version) — OST Station" src="https://www.youtube-nocookie.com/embed/AGsjA1pXajk?autoplay=0&loop=1&playlist=AGsjA1pXajk&playsinline=1&enablejsapi=1&origin=' +
       encodeURIComponent(location.origin) +
@@ -297,26 +288,27 @@
       script.src = "https://www.youtube.com/iframe_api";
       script.id = "yt-api";
       script.onerror = () => {
-        retry.textContent = "Open YouTube ↗";
-        blocked();
+        blocked("Playback unavailable. Try the YouTube link.");
         script.remove();
       };
       document.head.append(script);
     }
-    if (restore !== true)
-      panel.querySelector(".stop").focus({ preventScroll: true });
+    panel.querySelector(".stop").focus({ preventScroll: true });
+    panel.scrollIntoView({
+      block: "nearest",
+      behavior: reduced.matches ? "instant" : "smooth",
+    });
   }
+  stopButton.onclick = () => panel.querySelector(".stop").click();
   panel.querySelector(".stop").onclick = () => {
-    auto.checked = false;
-    auto.onchange();
-    retry.hidden = true;
+    chooseEntry("silent");
     silence();
-    panel.classList.remove("blocked");
     clearInterval(fadeTimer);
     ready = resumeTrack = pendingStart = fadePending = false;
     player?.destroy();
     player = null;
     resync();
+    stopButton.hidden = true;
     video.replaceChildren();
     panel.hidden = true;
     sky?.querySelector(".music").focus({ preventScroll: true });
@@ -472,14 +464,19 @@
     sky = el;
     resync();
     if (!sky) return;
+    sky.classList.toggle("welcome", !entered);
     sky.insertAdjacentHTML(
       "afterbegin",
       '<div class="art"></div><div class="rain" aria-hidden="true"><canvas></canvas><canvas></canvas></div><div class="reflection" aria-hidden="true"></div><div class="veil"></div>',
     );
     sky.insertAdjacentHTML(
       "beforeend",
-      `<div class="deck" role="group" aria-label="Scene controls"><button class="toggle"></button><button class="music" aria-label="Play The Rebel Path on YouTube">${play}<span><small>Night radio</small>The Rebel Path</span><div class="wave">${[6, 12, 18, 10, 22, 14, 8, 16, 8].map((a) => '<i style="height:' + a + 'px"></i>').join("")}</div></button></div>`,
+      `<div class="deck" role="group" aria-label="Scene controls"><button class="music">${play} Enter with sound</button><button class="silent">Enter silently ↓</button><button class="toggle"></button></div>`,
     );
+    sky.querySelector(".silent").onclick = () => {
+      chooseEntry("silent");
+      sky.querySelector(".music").focus({ preventScroll: true });
+    };
     const btn = sky.querySelector(".toggle");
     function change() {
       btn.innerHTML =
@@ -521,7 +518,7 @@
     });
     observer.observe(sky);
   }
-  new MutationObserver(mount).observe(document.querySelector("main"), {
+  new MutationObserver(mount).observe(document.querySelector("#main"), {
     childList: true,
   });
   reduced.onchange = (e) => {
@@ -569,5 +566,4 @@
   for (const ev of ["pointerout", "focusout", "scroll", "change"])
     document.addEventListener(ev, () => (tip.hidden = true), true);
   mount();
-  if (auto.checked) music(true);
 })();

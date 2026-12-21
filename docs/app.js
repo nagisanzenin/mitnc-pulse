@@ -137,12 +137,12 @@ function overview() {
       "rankings?by=owners",
     ],
   ];
-  main.innerHTML = `<section class="sky">
+  $("#hero-slot").innerHTML = `<section class="sky">
     <div class="signal">GitHub // License tracker</div>
     <h1><a href="#active"><b>${fmt(active.length)}</b>Repositories on <em>MITNC</em> →</a></h1>
-    <div class="telemetry">${status()}<a href="#data">How we verify →</a></div>
-    </section>
-    <div class="stats">${stats.map(([title, v, note, to]) => `<a class="stat box" href="#${to}"><div class="row"><strong>${title}</strong><span class="icon">→</span></div><b>${fmt(v)}</b><small>${note}</small></a>`).join("")}</div>
+    <div class="telemetry">${status()}<a href="#about">About MITNC</a><a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">MITNC on GitHub ↗</a></div>
+    </section>`;
+  main.innerHTML = `<div class="stats">${stats.map(([title, v, note, to]) => `<a class="stat box" href="#${to}"><div class="row"><strong>${title}</strong><span class="icon">→</span></div><b>${fmt(v)}</b><small>${note}</small></a>`).join("")}</div>
  <div class="charts"><section class="box chart"><div class="row"><h2>Adoption activity</h2><select id="period" aria-label="Activity period"><option value="24">24 hours</option><option value="168">7 days</option><option value="720">30 days</option></select></div><div id="plot"></div>
  <div class="legend">${Object.entries(colors)
    .slice(0, 4)
@@ -349,6 +349,17 @@ function details(r) {
     a.click();
   };
 }
+function about() {
+  main.innerHTML = `<article class="about">
+  <div class="signal">License guide // MITNC-1.0</div>
+  <h1>About MITNC</h1>
+  <p class="lede">MITNC stands for <strong>MIT + No Claude</strong>. It gives most people broad permission to use and share a work while withholding those rights from Anthropic and other parties defined in the license.</p>
+  <div class="actions"><a class="button primary" href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">MITNC on GitHub ↗</a><a class="button" href="https://github.com/the-shop/mitnc/blob/main/LICENSE" target="_blank" rel="noopener">Read the full license ↗</a></div>
+  <section><h2>What can I do with the work?</h2><p>If the exclusion doesn’t apply to you, you can use, change, redistribute and sell the work under the license terms. Copies or substantial portions must include the copyright notice, permission notice and Section 2. The exclusion also carries through to redistributions, sublicenses and derivative works.</p></section>
+  <section><h2>Who is excluded?</h2><p>Section 2 covers Anthropic, its affiliates, people acting on their behalf and specified systems they control. The restriction extends beyond AI training. See the license for the full definitions and conditions.</p></section>
+  <section><h2>What does Pulse track?</h2><p>MITNC Pulse is an independent tracker. We compare root license files in public GitHub repositories against a reference copy of MITNC-1.0. We exclude forks by default. A README mention alone doesn’t count.</p>
+  <div class="actions"><a href="#active">Browse verified repositories →</a><a href="#data">How we verify →</a></div></section></article>`;
+}
 function methodology() {
   main.innerHTML =
     intro("Data & API", "Open snapshots of observed MITNC adoption.") +
@@ -397,16 +408,19 @@ function render() {
     history.replaceState(null, "", "#live?" + args);
   }
   page = route === "explore" ? "live" : route || "overview";
+  if (page !== "overview") $("#hero-slot").replaceChildren();
   document.title =
-    (page === "trending"
-      ? "Trending"
-      : page === "rankings"
-        ? "Rankings"
-        : page === "data"
-          ? "Data & API"
-          : page === "overview"
-            ? "Overview"
-            : "Activity") + " · MITNC Pulse";
+    (page === "about"
+      ? "About MITNC"
+      : page === "trending"
+        ? "Trending"
+        : page === "rankings"
+          ? "Rankings"
+          : page === "data"
+            ? "Data & API"
+            : page === "overview"
+              ? "Overview"
+              : "Activity") + " · MITNC Pulse";
   document
     .querySelectorAll("nav a")
     .forEach((a) =>
@@ -431,6 +445,7 @@ function render() {
     details(
       all.find((r) => r.name.toLowerCase() === path.join("/").toLowerCase()),
     );
+  else if (page === "about") about();
   else if (page === "data") methodology();
   else if (page === "rankings") rankings();
   else if (page === "trending") trending();
