@@ -140,7 +140,14 @@ def discover(full=False, state=None):
             if not r["private"] and "/" not in row["path"]:
                 names[r["full_name"]] = r["id"]
         print("code", f"s{slice_idx}:p{code_page}", len(names), flush=True)
-        if len(data["items"]) < 100 or code_page >= 10:
+        total = data.get("total_count")
+        exhausted = (
+            not data["items"]
+            or code_page >= 10
+            or (total is not None and code_page * 100 >= total)
+            or (total is None and len(data["items"]) < 100)
+        )
+        if exhausted:
             slice_idx = (slice_idx + 1) % len(CODE_SLICES)
             code_page = 1
         else:

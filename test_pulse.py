@@ -1044,7 +1044,7 @@ class Tests(unittest.TestCase):
 
         full_page = [
             {"path": "LICENSE", "repository": {"full_name": f"o/r{i}", "id": i, "private": False}}
-            for i in range(100)
+            for i in range(99)
         ]
         short_page = [
             {"path": "LICENSE", "repository": {"full_name": "o/last", "id": 999, "private": False}}
@@ -1054,9 +1054,9 @@ class Tests(unittest.TestCase):
         state = {}
         responses = iter([
             {"items": []},
-            {"items": full_page},
+            {"total_count": 250, "items": full_page},
             {"items": []},
-            {"items": short_page},
+            {"total_count": 200, "items": short_page},
             {"items": []},
             discover.RateLimited("HTTP 429", 60),
         ])
