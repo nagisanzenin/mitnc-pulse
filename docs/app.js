@@ -45,9 +45,243 @@ let data,
   all,
   active,
   events,
+  achievementsById = new Map(),
   page,
   limit = 25,
   view;
+const BADGE_TOP = 25;
+const BADGE_SLOT_ORDER = [
+  "daily-lang",
+  "daily",
+  "weekly-lang",
+  "weekly",
+  "monthly-lang",
+  "monthly",
+  "yearly-lang",
+  "yearly",
+  "rankings-lang",
+  "rankings",
+];
+const BADGE_META = {
+  daily: ["Daily trending", "Repository Of The Day"],
+  weekly: ["Weekly trending", "Repository Of The Week"],
+  monthly: ["Monthly trending", "Repository Of The Month"],
+  yearly: ["Yearly trending", "Repository Of The Year"],
+  rankings: ["Top starred", "Most Starred Repo"],
+};
+const cmpName = (a, b) => {
+  const la = a.name.toLowerCase(),
+    lb = b.name.toLowerCase();
+  if (la !== lb) return la < lb ? -1 : 1;
+  return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+};
+const badgeKind = (slot) => slot.replace(/-lang$/, "");
+const badgePath = (id, slot, dark = false) =>
+  `badges/trending/${id}/${slot}${dark ? "-dark" : ""}.svg`;
+const badgeUrl = (id, slot, dark = false) => base + badgePath(id, slot, dark);
+const hasBadge = (id, slot, lang = null) => {
+  const entry = achievementsById.get(id)?.[slot];
+  return Boolean(entry && (!lang || entry.language === lang));
+};
+function computeAchievements() {
+  const byId = new Map();
+  if (data.badges && typeof data.badges === "object") {
+    for (const [id, slots] of Object.entries(data.badges)) {
+      byId.set(Number(id), slots);
+    }
+    achievementsById = byId;
+    return;
+  }
+  const achieved = data.updated.slice(0, 10);
+  const put = (id, slot, entry) => {
+    let map = byId.get(id);
+    if (!map) {
+      map = {};
+      byId.set(id, map);
+    }
+    const prev = map[slot];
+    if (
+      !prev ||
+      (slot.endsWith("-lang") && prev.language !== entry.language) ||
+      entry.rank < prev.rank
+    )
+      map[slot] = { ...entry };
+  };
+  for (const r of all) {
+    if (r.achievements) {
+      for (const [slot, entry] of Object.entries(r.achievements))
+        put(r.id, slot, entry);
+    }
+  }
+  const boards = [
+    ["daily", movers(24).map((x) => x.r)],
+    ["weekly", movers(168).map((x) => x.r)],
+    [
+      "rankings",
+      active
+        .filter((r) => r.stars > 0)
+        .sort((a, b) => b.stars - a.stars || cmpName(a, b)),
+    ],
+  ];
+  for (const [kind, ordered] of boards) {
+    ordered.slice(0, BADGE_TOP).forEach((r, i) => {
+      put(r.id, kind, { rank: i + 1, achieved });
+    });
+    const counts = new Map();
+    for (const r of ordered) {
+      if (!r.language || r.language === "Other") continue;
+      const n = (counts.get(r.language) || 0) + 1;
+      if (n > BADGE_TOP) continue;
+      counts.set(r.language, n);
+      put(r.id, `${kind}-lang`, { rank: n, language: r.language, achieved });
+    }
+  }
+  achievementsById = byId;
+}
+function repoAchievements(r) {
+  if (r.license !== "MITNC" || r.fork) return [];
+  const map = achievementsById.get(r.id);
+  if (!map) return [];
+  return BADGE_SLOT_ORDER.filter(
+    (slot) => map[slot] && BADGE_META[badgeKind(slot)],
+  ).map((slot) => {
+    const entry = map[slot];
+    const kind = badgeKind(slot);
+    return {
+      slot,
+      kind,
+      rank: entry.rank,
+      language: slot.endsWith("-lang") ? entry.language : null,
+      achieved: entry.achieved || "",
+      lightSrc: badgePath(r.id, slot, false),
+      darkSrc: badgePath(r.id, slot, true),
+      lightUrl: badgeUrl(r.id, slot, false),
+      darkUrl: badgeUrl(r.id, slot, true),
+    };
+  });
+}
+function badgeEmbedCode(r, ach, theme, format) {
+  const repoUrl = `${base}#repo/${r.name}`;
+  const alt = `${r.name} | MITNC Pulse`;
+  if (theme === "system") {
+    return `<a href="${repoUrl}" target="_blank" rel="noopener noreferrer">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="${ach.darkUrl}"/>\n    <img src="${ach.lightUrl}" alt="${alt}" width="250" height="55"/>\n  </picture>\n</a>`;
+  }
+  const src = theme === "dark" ? ach.darkUrl : ach.lightUrl;
+  if (format === "markdown") return `[![${alt}](${src})](${repoUrl})`;
+  return `<a href="${repoUrl}" target="_blank" rel="noopener noreferrer"><img src="${src}" alt="${alt}" width="250" height="55"/></a>`;
+}
+function openBadgeDialog(r, initialAch) {
+  const achs = repoAchievements(r);
+  let ach = initialAch;
+  let theme = "system";
+  let format = "html";
+  dialog.classList.add("badge-dialog");
+  const slotPicker =
+    achs.length > 1
+      ? `<div class="badge-group badge-slot-group"><small>Badge</small><select id="badge-slot" aria-label="Choose achievement badge">${achs
+          .map((item) => {
+            const [label] = BADGE_META[item.kind];
+            const scope = item.language || "All languages";
+            return `<option value="${esc(item.slot)}"${item.slot === ach.slot ? " selected" : ""}>${esc(label)} · ${esc(scope)} (#${item.rank})</option>`;
+          })
+          .join("")}</select></div>`
+      : "";
+  $("#panel").innerHTML = `<h2>Embed MITNC Pulse badge</h2>
+ <p id="badge-summary"></p>
+ <div class="badge-controls">
+  ${slotPicker}
+  <div class="badge-group"><small>Theme</small><div class="segments" role="group" aria-label="Badge theme">
+   <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+   <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+   <button type="button" data-theme-choice="system" aria-pressed="true" class="chosen">System</button>
+  </div></div>
+  <div class="badge-group" id="format-group"><small>Format</small><div class="segments" role="group" aria-label="Embed format">
+   <button type="button" data-format-choice="html" aria-pressed="true" class="chosen">HTML</button>
+   <button type="button" data-format-choice="markdown" aria-pressed="false">Markdown</button>
+  </div></div>
+ </div>
+ <small id="theme-note"></small>
+ <div id="badge-preview" class="badge-preview"></div>
+ <div class="row"><h3>Embed code</h3><button type="button" id="copy-embed">Copy</button></div>
+ <pre id="embed-code"></pre>
+ <small>Badge updates automatically if the repository earns a better rank on MITNC Pulse.</small>`;
+  function sync() {
+    const [groupLabel] = BADGE_META[ach.kind];
+    const scope = ach.language || "All languages";
+    $("#badge-summary").innerHTML =
+      `Add this badge to your website or GitHub README to highlight <strong>${esc(r.name)}</strong> (${esc(groupLabel)} · ${esc(scope)} · #${ach.rank}).`;
+    $("#panel")
+      .querySelectorAll("[data-theme-choice]")
+      .forEach((b) => {
+        const on = b.dataset.themeChoice === theme;
+        b.classList.toggle("chosen", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    const formatGroup = $("#format-group");
+    formatGroup.hidden = theme === "system";
+    if (theme === "system") format = "html";
+    $("#panel")
+      .querySelectorAll("[data-format-choice]")
+      .forEach((b) => {
+        const on = b.dataset.formatChoice === format;
+        b.classList.toggle("chosen", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    $("#theme-note").textContent =
+      theme === "system"
+        ? "Uses <picture> so GitHub READMEs switch automatically with the reader’s light or dark theme."
+        : theme === "dark"
+          ? "Fixed dark badge tuned for dark README themes and sites."
+          : "Fixed light badge tuned for light README themes and sites.";
+    const preview = $("#badge-preview");
+    preview.classList.toggle("dual", theme === "system");
+    const lightCard = `<div class="preview-stage light"><img src="${ach.lightSrc}" alt="${esc(r.name)} light badge" width="250" height="55"></div>`;
+    const darkCard = `<div class="preview-stage dark"><img src="${ach.darkSrc}" alt="${esc(r.name)} dark badge" width="250" height="55"></div>`;
+    preview.innerHTML =
+      theme === "system"
+        ? lightCard + darkCard
+        : theme === "dark"
+          ? darkCard
+          : lightCard;
+    $("#embed-code").textContent = badgeEmbedCode(r, ach, theme, format);
+    $("#copy-embed").textContent = "Copy";
+  }
+  if ($("#badge-slot")) {
+    $("#badge-slot").onchange = (e) => {
+      const next = achs.find((item) => item.slot === e.target.value);
+      if (next) {
+        ach = next;
+        sync();
+      }
+    };
+  }
+  $("#panel").onclick = async (e) => {
+    const t = e.target.closest("[data-theme-choice]");
+    if (t) {
+      theme = t.dataset.themeChoice;
+      sync();
+      return;
+    }
+    const f = e.target.closest("[data-format-choice]");
+    if (f) {
+      format = f.dataset.formatChoice;
+      sync();
+      return;
+    }
+    if (e.target.closest("#copy-embed")) {
+      try {
+        await navigator.clipboard.writeText($("#embed-code").textContent);
+        const btn = $("#copy-embed");
+        if (btn) btn.textContent = "Copied";
+      } catch {
+        const btn = $("#copy-embed");
+        if (btn) btn.textContent = "Select code below";
+      }
+    }
+  };
+  sync();
+  dialog.showModal();
+}
 const link = (r) =>
   `<a class="name" href="#repo/${r.name}"><img alt="" width="26" height="26" loading="lazy" src="https://avatars.githubusercontent.com/u/${r.owner}?s=52"><b><span>${r.name.split("/")[0]} / </span>${r.name.split("/")[1]}</b></a>`;
 const status = () => {
@@ -423,12 +657,28 @@ function details(r) {
   }
   const url = base + "#repo/" + r.name,
     badge = base + "badges/" + r.id + ".svg";
+  const achs = repoAchievements(r);
+  const achievementSection = achs.length
+    ? `<section class="panel box achievements"><div class="row"><h2>Trending &amp; ranking badges <span class="badge-count">${achs.length}</span></h2><a href="#trending">View trending →</a></div>
+ <p>Dynamic SVG badges mark the best Top ${BADGE_TOP} rank observed on MITNC Pulse and refresh automatically as the repository climbs.</p>
+ <div class="badge-grid">${achs
+   .map((ach) => {
+     const [groupLabel, suffix] = BADGE_META[ach.kind];
+     const scope = ach.language || "All languages";
+     const note = ach.achieved ? ` · Observed ${ach.achieved}` : "";
+     return `<div class="badge-card"><div class="badge-card-meta"><strong>${esc(groupLabel)} · ${esc(scope)}</strong><small>#${ach.rank}${esc(note)}</small></div>
+  <div class="badge-card-art"><img src="${ach.darkSrc}" alt="${esc(r.name)} #${ach.rank} ${esc(suffix)}" width="250" height="55"></div>
+  <button type="button" class="embed-trigger" data-badge-repo="${r.id}" data-badge-slot="${ach.slot}">&lt;/&gt; Embed badge</button></div>`;
+   })
+   .join("")}</div></section>`
+    : "";
   main.innerHTML = `<a href="#live">← Activity</a><section class="panel box"><h1>${r.name}</h1>
  <p>${esc(r.language)} · ☆ ${fmt(r.stars)} · ${r.fork ? "Fork · " : ""}Last verified ${date(r.checked)} ${r.stale ? "· Recheck pending" : ""}</p>
  ${starDetail(r)}
  <h2>${r.license === "MITNC" ? "MITNC-1.0 verified" : "No longer verified as MITNC"}</h2>
  <div class="actions"><a class="button" href="${gh + r.name}">GitHub ↗</a>${r.path ? `<a class="button" href="${gh + r.name}/blob/${r.head}/${r.path}">License evidence ↗</a>` : ""}<button id="share">Download share card</button></div>
- <h3>README badge</h3><img src="${badge}" alt="MITNC status"><pre id="markdown">[![MITNC Pulse](${badge})](${url})</pre><button id="copy">Copy Markdown</button></section>
+ <h3>License status badge</h3><img src="${badge}" alt="MITNC status"><pre id="markdown">[![MITNC Pulse](${badge})](${url})</pre><button id="copy">Copy Markdown</button></section>
+ ${achievementSection}
  <h2 class="section">Recorded history</h2>${table([...r.events].reverse().map((e) => ({ r, e })))}`;
   $("#copy").onclick = async () => {
     try {
@@ -493,6 +743,8 @@ function methodology() {
   <h2>Traffic</h2><p>Page visits are counted with Cloudflare Web Analytics, without cookies.</p><a href="${project}/issues/new">Report a correction ↗</a></section>`;
 }
 $("#submit").onclick = () => {
+  dialog.classList.remove("badge-dialog");
+  $("#panel").onclick = null;
   $("#panel").innerHTML =
     `<h2>Submit a repository</h2><p>Enter a public GitHub URL or owner/repository. You’ll review a public issue on GitHub before submitting.</p>
  <input aria-label="GitHub URL" placeholder="https://github.com/owner/project"><div id="check" aria-live="polite"></div>`;
@@ -649,14 +901,14 @@ function table(items) {
   <td class="wide">${e.previous === "None" ? "—" : `<a href="${filterLink("prev", e.previous, "live")}">${esc(e.previous)}</a>`}</td>
   <td class="hide"><a href="${filterLink("lang", r.language)}">${esc(r.language)}</a></td>
   <td class="wide"><a class="stars" href="${gh + r.name}/stargazers">☆ ${fmt(r.stars)}</a></td>
-  <td><a href="${gh + r.name}/commit/${e.sha}" title="${title}" aria-label="${title}">${when} ↗</a></td></tr>`;
+  <td>${ranked && i < BADGE_TOP && hasBadge(r.id, "rankings") ? `<div class="cell-actions"><button type="button" class="badge-btn" data-badge-repo="${r.id}" data-badge-slot="rankings" title="Embed ranking badge">Badge</button><a href="${gh + r.name}/commit/${e.sha}" title="${title}" aria-label="${title}">${when} ↗</a></div>` : `<a href="${gh + r.name}/commit/${e.sha}" title="${title}" aria-label="${title}">${when} ↗</a>`}</td></tr>`;
     })
     .join("")}</tbody></table></div>`;
 }
 function rankings() {
   const rows = active
     .slice()
-    .sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
+    .sort((a, b) => b.stars - a.stars || cmpName(a, b));
   const owners = new Map();
   for (const r of rows) {
     if (!owners.has(r.owner)) owners.set(r.owner, { r, n: 0, stars: 0 });
@@ -757,6 +1009,7 @@ async function load(force = false) {
     failed = false;
     all = data.repositories.map((r) => ({ ...r, last: r.events.at(-1) }));
     active = all.filter((r) => !r.fork && r.license === "MITNC");
+    computeAchievements();
     events = all
       .filter((r) => !r.fork)
       .flatMap((r) => r.events.map((e) => ({ r, e })))
@@ -827,10 +1080,7 @@ function movers(hours) {
       return [{ r, gain, base, partial: Date.parse(base[0]) > start }];
     })
     .sort(
-      (a, b) =>
-        b.gain - a.gain ||
-        b.r.stars - a.r.stars ||
-        a.r.name.localeCompare(b.r.name),
+      (a, b) => b.gain - a.gain || b.r.stars - a.r.stars || cmpName(a.r, b.r),
     );
 }
 function historyPlot(r, base, start) {
@@ -883,11 +1133,15 @@ function trending() {
  <div id="trends"></div>`;
   if (languages.includes(language)) $("#trend-lang").value = language;
   function draw() {
+    const selectedLang = $("#trend-lang").selectedIndex
+      ? $("#trend-lang").value
+      : "";
     const filtered = rows.filter(
-      (x) =>
-        !$("#trend-lang").selectedIndex ||
-        x.r.language === $("#trend-lang").value,
+      (x) => !selectedLang || x.r.language === selectedLang,
     );
+    const baseKind = week ? "weekly" : "daily";
+    const rowSlot =
+      selectedLang && selectedLang !== "Other" ? `${baseKind}-lang` : baseKind;
     $("#trends").innerHTML = filtered.length
       ? `<div class="table box"><table class="trend-table"><thead><tr><th>Rank · Repository</th><th class="hide">Language</th><th class="wide">Measured from</th><th>Stars</th><th>Gain · ${range}</th></tr></thead><tbody>${filtered
           .slice(0, limit)
@@ -895,11 +1149,17 @@ function trending() {
             const start = partial
               ? Date.parse(base[0])
               : Date.parse(data.updated) - hours * 3600000;
+            const badgeBtn =
+              i < BADGE_TOP &&
+              selectedLang !== "Other" &&
+              hasBadge(r.id, rowSlot, selectedLang || null)
+                ? `<button type="button" class="badge-btn" data-badge-repo="${r.id}" data-badge-slot="${rowSlot}" title="Embed trending badge">Badge</button>`
+                : "";
             return `<tr><td><div class="identity"><strong class="rank">${i + 1}</strong>${repoName(r)}</div></td>
  <td class="hide"><a href="${filterLink("lang", r.language, "active")}">${esc(r.language)}</a></td>
  <td class="wide"><small title="Baseline ${fmt(base[1])} stars · Sampled ${date(base[0])}">${date(start)}</small></td>
  <td><a class="stars" href="${gh + r.name}/stargazers">☆ ${fmt(r.stars)}</a></td>
- <td><a class="gain" href="#repo/${r.name}" title="${fmt(base[1])} → ${fmt(r.stars)} stars · Checked ${date(r.starsChecked)}">${historyPlot(r, base, start)}↗ +${fmt(gain)}</a></td></tr>`;
+ <td><div class="gain-cell"><a class="gain" href="#repo/${r.name}" title="${fmt(base[1])} → ${fmt(r.stars)} stars · Checked ${date(r.starsChecked)}">${historyPlot(r, base, start)}↗ +${fmt(gain)}</a>${badgeBtn}</div></td></tr>`;
           })
           .join("")}</tbody></table></div>` +
         (filtered.length > limit ? '<button id="more">Load more</button>' : "")
@@ -1000,11 +1260,24 @@ function animateFeed(previous) {
 }
 
 window.onhashchange = render;
+dialog.addEventListener("close", () => {
+  dialog.classList.remove("badge-dialog");
+  $("#panel").onclick = null;
+});
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) load();
 });
 main.addEventListener("click", (e) => {
   if (e.target.closest("#refresh")) load(true);
+  const trigger = e.target.closest("[data-badge-repo]");
+  if (trigger) {
+    const repo = all?.find((r) => String(r.id) === trigger.dataset.badgeRepo);
+    const ach = repo
+      ? repoAchievements(repo).find((a) => a.slot === trigger.dataset.badgeSlot)
+      : null;
+    if (repo && ach) openBadgeDialog(repo, ach);
+    return;
+  }
   if (!e.target.closest("a,button") && !document.getSelection()?.toString()) {
     const row = e.target.closest("tbody tr,.owner-row");
     row?.querySelector(".repo,.identity a")?.click();
