@@ -8,19 +8,13 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let paused = reduced.matches,
     sky,
-    frame,
     observer,
+    sizeObserver,
     visible = false,
-    ctx,
-    t = 0,
-    x = 0,
-    y = 0,
-    tx = 0,
-    ty = 0,
-    w,
-    h,
-    particles = [],
-    last = 0;
+    pointerFrame,
+    rain = [],
+    beatEffects = [],
+    beatTimer;
   const panel = document.createElement("aside");
   panel.className = "player";
   panel.hidden = true;
@@ -60,50 +54,80 @@
     amb.setAttribute("aria-pressed", "true");
   };
   const root = document.documentElement;
-  let player,
-    pulseFrame,
-    lastPulse = 0;
+  let player;
   const toggle = document.createElement("button");
   toggle.className = "sync-light";
   toggle.textContent = "Light sync";
   toggle.setAttribute("aria-pressed", String(!reduced.matches));
   toggle.title = "Pulse with the playback clock";
   amb.after(toggle);
-  function pulse(now) {
-    if (
-      !player?.getPlayerState ||
-      paused ||
-      document.hidden ||
-      toggle.getAttribute("aria-pressed") !== "true" ||
-      player.getPlayerState() !== 1
-    ) {
-      root.style.removeProperty("--beat");
-      root.style.removeProperty("--swell");
-      return;
-    }
-    pulseFrame = requestAnimationFrame(pulse);
-    if (now - lastPulse < 32) return;
-    lastPulse = now;
+  // Keep music timing local. Animate cached layers instead of invalidating
+  // inherited styles on every element with each audio frame.
+  const period = 60000 / 90;
+  function stopEffects() {
+    for (const effect of beatEffects) effect.cancel();
+    beatEffects = [];
+  }
+  function alignBeat() {
     if (player.isMuted() || player.getVolume() === 0) {
-      root.style.removeProperty("--beat");
-      root.style.removeProperty("--swell");
+      stopEffects();
       return;
     }
-    // Use the YouTube transport clock, including seeks and playback speed.
-    const beat = (player.getCurrentTime() * 90) / 60;
-    // The second, softer crest follows the first by about 150 ms.
-    const phase = beat % 1;
-    const peak = (center, width) =>
-      Math.exp(-(((phase - center) / width) ** 2));
-    const wave =
-      peak(0.095, 0.084) + 0.42 * peak(0.32, 0.12) + peak(1.095, 0.084);
-    const swell = (1 + Math.cos((beat * Math.PI) / 2)) / 2;
-    root.style.setProperty("--beat", (wave * (0.68 + 0.32 * swell)).toFixed(3));
-    root.style.setProperty("--swell", swell.toFixed(3));
+    const time = player.getCurrentTime() * 1000;
+    const speed = player.getPlaybackRate() || 1;
+    if (!beatEffects.length) {
+      const cycle = (node, keyframes, beats) => {
+        const anim = node.animate(keyframes, {
+          duration: period * beats,
+          iterations: Infinity,
+        });
+        anim.currentTime = time;
+        anim.playbackRate = speed;
+        beatEffects.push(anim);
+      };
+      cycle(
+        sky.querySelector("h1 b"),
+        [0, 0.095, 0.21, 0.32, 0.55, 1].map((offset, i) => ({
+          offset,
+          transform: "scale(" + [1, 1.009, 1, 1.004, 1, 1][i] + ")",
+          easing: "ease-in-out",
+        })),
+        1,
+      );
+      cycle(
+        sky.querySelector(".signal"),
+        [{ opacity: 1 }, { opacity: 0.75 }, { opacity: 1 }],
+        2,
+      );
+      cycle(
+        sky.querySelector(".reflection"),
+        [{ opacity: 0.95 }, { opacity: 0.32 }, { opacity: 0.95 }],
+        4,
+      );
+    } else {
+      for (const effect of beatEffects) {
+        if (Math.abs(effect.currentTime - time) > 85) effect.currentTime = time;
+        if (effect.playbackRate !== speed) effect.updatePlaybackRate(speed);
+      }
+    }
   }
   function resync() {
-    cancelAnimationFrame(pulseFrame);
-    pulse(performance.now());
+    clearInterval(beatTimer);
+    if (
+      !sky ||
+      !visible ||
+      paused ||
+      reduced.matches ||
+      document.hidden ||
+      toggle.getAttribute("aria-pressed") !== "true" ||
+      !player?.getPlayerState ||
+      player.getPlayerState() !== 1
+    ) {
+      stopEffects();
+      return;
+    }
+    alignBeat();
+    beatTimer = setInterval(alignBeat, 750);
   }
   toggle.onclick = () => {
     toggle.setAttribute(
@@ -305,73 +329,55 @@
     )
       panel.querySelector(".stop").click();
   });
+  // Paint a repeating strip per depth only when the banner changes size.
+  // Each strip wraps by its own height along the same slope as its drops.
   function size() {
-    const cv = sky.querySelector("canvas"),
-      d = Math.min(1.5, devicePixelRatio);
-    w = sky.clientWidth;
-    h = sky.clientHeight;
-    cv.width = w * d;
-    cv.height = h * d;
-    ctx = cv.getContext("2d");
-    ctx.scale(d, d);
-    particles = Array.from({ length: Math.min(590, w * 0.45) }, () => [
-      Math.random(),
-      Math.random(),
-      Math.random(),
-    ]);
-    draw();
-  }
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    sky.querySelector(".art").style.transform =
-      "translate3d(" + x * 7 + "px," + y * 4 + "px,0) scale(1.035)";
-    const hue = "183,216,233";
-    function glow(cx, cy, r, c, a) {
-      let g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-      g.addColorStop(0, "rgba(" + c + "," + a + ")");
-      g.addColorStop(1, "rgba(" + c + ",0)");
-      ctx.fillStyle = g;
-      ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r);
-    }
-    glow(
-      w * (0.47 + 0.12 * Math.sin(0.4 * t)),
-      h * 0.82,
-      h * 0.72,
-      hue,
-      0.09 + 0.03 * Math.sin(t),
-    );
-    ctx.lineWidth = 0.8;
-    ctx.strokeStyle = "#c1faff";
-    ctx.font = "11px monospace";
-    for (let i = 0; i < particles.length; i++) {
-      const [u, v, z] = particles[i];
-
-      const cy = ((v + t * (0.56 + z * 1.15)) % 1) * (h + 60) - 30;
-      const cx =
-        ((u * (w + 180) - cy * 0.31 + 180 + x * z * 13) % (w + 180)) - 60;
-      const len = 5 + z * z * 27;
-      ctx.globalAlpha = 0.08 + z * z * 0.36;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(cx - len * 0.31, cy + len);
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }
-  function loop(now) {
-    if (!visible || paused || document.hidden || !sky) return;
-    frame = requestAnimationFrame(loop);
-    if (now - last < 32) return;
-    t += Math.min(0.055, (now - last) / 1000);
-    last = now;
-    x += (tx - x) * 0.09;
-    y += (ty - y) * 0.09;
-    draw();
+    const w = sky.clientWidth,
+      h = sky.clientHeight;
+    if (!w || !h) return;
+    for (const animation of rain) animation.cancel();
+    rain = [];
+    sky.querySelectorAll("canvas").forEach((cv, i) => {
+      const step = i ? 311 : 239;
+      const drift = step * 0.31;
+      cv.width = w + Math.ceil(drift);
+      cv.height = h + step;
+      cv.style.width = cv.width + "px";
+      cv.style.height = cv.height + "px";
+      const ctx = cv.getContext("2d");
+      ctx.strokeStyle = "#d2f3ff";
+      ctx.lineWidth = i ? 1 : 0.75;
+      const count = Math.min(210, Math.ceil(cv.width * (i ? 0.046 : 0.13)));
+      for (let n = 0; n < count; n++) {
+        const u = Math.random() * (cv.width + cv.height * 0.31);
+        const v = Math.random() * step;
+        const length = (i ? 15 : 5) + Math.random() * (i ? 17 : 10);
+        ctx.globalAlpha = (i ? 0.2 : 0.07) + Math.random() * (i ? 0.2 : 0.12);
+        ctx.beginPath();
+        for (let y = v - step; y < cv.height; y += step) {
+          const x = u - y * 0.31;
+          ctx.moveTo(x, y);
+          ctx.lineTo(x - length * 0.31, y + length);
+        }
+        ctx.stroke();
+      }
+      const move = cv.animate(
+        [
+          { transform: "translate3d(0," + -step + "px,0)" },
+          { transform: "translate3d(" + -drift + "px,0,0)" },
+        ],
+        { duration: i ? 530 : 870, iterations: Infinity },
+      );
+      rain.push(move);
+    });
+    sync();
   }
   function sync() {
-    cancelAnimationFrame(frame);
-    if (sky && visible && !paused && !document.hidden)
-      frame = requestAnimationFrame(loop);
+    const running = visible && !paused && !document.hidden;
+    for (const animation of rain)
+      running ? animation.play() : animation.pause();
+    if (!running) cancelAnimationFrame(pointerFrame);
+    resync();
   }
   document.addEventListener("visibilitychange", sync);
   root.classList.toggle("still", paused);
@@ -458,12 +464,17 @@
     const el = document.querySelector(".sky");
     if (el === sky) return;
     observer?.disconnect();
-    cancelAnimationFrame(frame);
+    sizeObserver?.disconnect();
+    cancelAnimationFrame(pointerFrame);
+    for (const a of rain) a.cancel();
+    rain = [];
+    visible = false;
     sky = el;
+    resync();
     if (!sky) return;
     sky.insertAdjacentHTML(
       "afterbegin",
-      '<div class="art"></div><canvas aria-hidden="true"></canvas><div class="veil"></div>',
+      '<div class="art"></div><div class="rain" aria-hidden="true"><canvas></canvas><canvas></canvas></div><div class="reflection" aria-hidden="true"></div><div class="veil"></div>',
     );
     sky.insertAdjacentHTML(
       "beforeend",
@@ -475,26 +486,36 @@
         (paused ? play : pause) + (paused ? "Resume rain" : "Pause rain");
       btn.title = paused ? "Resume motion" : "Pause motion";
       btn.setAttribute("aria-label", btn.title);
-      draw();
       sync();
     }
     btn.onclick = () => {
       paused = !paused;
       if (paused) for (const el of waiting.keys()) reveal(el);
       root.classList.toggle("still", paused);
-      resync();
       change();
     };
     sky.querySelector(".music").onclick = music;
+    const art = sky.querySelector(".art");
     sky.onpointermove = (e) => {
-      let r = sky.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / w) * 2 - 1;
-      ty = ((e.clientY - r.top) / h) * 2 - 1;
+      if (!visible || paused || e.pointerType !== "mouse") return;
+      cancelAnimationFrame(pointerFrame);
+      pointerFrame = requestAnimationFrame(() => {
+        const r = sky.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 14;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 8;
+        art.style.transform =
+          "translate3d(" + dx + "px," + dy + "px,0) scale(1.035)";
+      });
     };
-    sky.onpointerleave = () => (tx = ty = 0);
-    size();
+    sky.onpointerleave = () => {
+      cancelAnimationFrame(pointerFrame);
+      art.style.transform = "";
+    };
     change();
+    sizeObserver = new ResizeObserver(size);
+    sizeObserver.observe(sky);
     observer = new IntersectionObserver((entries) => {
+      if (entries[0].target !== sky) return;
       visible = entries[0].isIntersecting;
       sync();
     });
@@ -503,7 +524,6 @@
   new MutationObserver(mount).observe(document.querySelector("main"), {
     childList: true,
   });
-  window.addEventListener("resize", () => sky && size());
   reduced.onchange = (e) => {
     if (e.matches && sky && !paused) sky.querySelector(".toggle").click();
   };
