@@ -215,13 +215,46 @@ class Tests(unittest.TestCase):
 
         sha = "a" * 40
         data = {
+            "updated": "2026-12-21T12:00:00Z",
             "repositories": [
                 {
+                    "id": 42,
                     "name": "org/verified",
+                    "language": "Python",
+                    "stars": 0,
+                    "fork": False,
                     "license": "MITNC",
                     "events": [{"type": "Added", "sha": sha}],
-                }
-            ]
+                },
+                {
+                    "id": 99,
+                    "name": "org/top-ranked",
+                    "language": "Rust",
+                    "stars": 500,
+                    "fork": False,
+                    "license": "MITNC",
+                    "starsChecked": "2026-12-21T11:30:00Z",
+                    "starHistory": [
+                        ["2026-12-20T10:00:00Z", 400],
+                        ["2026-12-21T11:30:00Z", 500],
+                    ],
+                    "events": [{"type": "Born", "sha": sha}],
+                },
+                {
+                    "id": 100,
+                    "name": "org/forked",
+                    "language": "Go",
+                    "stars": 900,
+                    "fork": True,
+                    "license": "MITNC",
+                    "events": [{"type": "Added", "sha": sha}],
+                },
+                {
+                    "name": "org/minimal",
+                    "license": "MITNC",
+                    "events": [{"type": "Added", "sha": sha}],
+                },
+            ],
         }
         queue = {"recent": {"org/not-verified": "2026-12-20"}}
         issues = [
@@ -231,13 +264,36 @@ class Tests(unittest.TestCase):
             {"number": 4, "title": "not a submission"},
             {"number": 5, "title": "Submit: not a repository"},
             {"number": 6, "title": "Submit: org/verified", "pull_request": {}},
+            {"number": 7, "title": "Submit: org/top-ranked"},
+            {"number": 8, "title": "Submit: org/forked"},
+            {"number": 9, "title": "Submit: org/minimal"},
         ]
         actions = submissions.plan(issues, data, queue)
-        self.assertEqual([a["number"] for a in actions], [1, 2])
-        self.assertEqual([a["outcome"] for a in actions], ["verified", "not-verified"])
-        self.assertEqual([a["reason"] for a in actions], ["completed", "not planned"])
-        self.assertIn(sha, actions[0]["comment"])
-        self.assertIn("could not verify", actions[1]["comment"])
+        self.assertEqual([a["number"] for a in actions], [1, 2, 7, 8, 9])
+        self.assertEqual(
+            [a["outcome"] for a in actions],
+            ["verified", "not-verified", "verified", "verified", "verified"],
+        )
+        self.assertEqual(
+            [a["reason"] for a in actions],
+            ["completed", "not planned", "completed", "completed", "completed"],
+        )
+        by_num = {a["number"]: a["comment"] for a in actions}
+        self.assertIn(sha, by_num[1])
+        self.assertIn("https://mitncpulse.dev/badges/42.svg", by_num[1])
+        self.assertIn("#badges?repo=org/verified", by_num[1])
+        self.assertNotIn("<picture>", by_num[1])
+        self.assertIn("could not verify", by_num[2])
+        self.assertNotIn("badges/", by_num[2])
+        self.assertIn("https://mitncpulse.dev/badges/99.svg", by_num[7])
+        self.assertIn(
+            "https://mitncpulse.dev/badges/trending/99/daily-lang-dark.svg", by_num[7]
+        )
+        self.assertIn("Daily trending · Rust (#1)", by_num[7])
+        self.assertIn("https://mitncpulse.dev/badges/100.svg", by_num[8])
+        self.assertNotIn("<picture>", by_num[8])
+        self.assertIn("#badges?repo=org/minimal", by_num[9])
+        self.assertNotIn("None.svg", by_num[9])
 
     def test_lifetime_counts(self):
         from metrics import metrics

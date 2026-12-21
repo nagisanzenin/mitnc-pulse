@@ -160,6 +160,25 @@ function repoAchievements(r) {
     };
   });
 }
+function normalizeRepoQuery(raw) {
+  const trimmed = String(raw || "").trim();
+  const isUrl = /^https?:\/\/github\.com\//i.test(trimmed);
+  let clean = trimmed
+    .replace(/^https?:\/\/github\.com\//i, "")
+    .replace(/[?#].*$/, "")
+    .replace(/\/+$/, "")
+    .replace(/\.git$/i, "");
+  if (isUrl) clean = clean.replace(/^([^/]+\/[^/]+)\/.*$/, "$1");
+  return clean;
+}
+function licenseBadgeCode(r, format) {
+  const repoUrl = `${base}#repo/${r.name}`;
+  const src = `${base}badges/${r.id}.svg`;
+  if (format === "html") {
+    return `<a href="${repoUrl}" target="_blank" rel="noopener noreferrer"><img src="${src}" alt="${r.name} | MITNC Pulse" width="118" height="22"/></a>`;
+  }
+  return `[![MITNC Pulse](${src})](${repoUrl})`;
+}
 function badgeEmbedCode(r, ach, theme, format) {
   const repoUrl = `${base}#repo/${r.name}`;
   const alt = `${r.name} | MITNC Pulse`;
@@ -724,7 +743,242 @@ function about() {
   <section><h2>What can I do with the work?</h2><p>If the exclusion doesn’t apply to you, you can use, change, redistribute and sell the work under the license terms. Copies or substantial portions must include the copyright notice, permission notice and Section 2. The exclusion also carries through to redistributions, sublicenses and derivative works.</p></section>
   <section><h2>Who is excluded?</h2><p>Section 2 covers Anthropic, its affiliates, people acting on their behalf and specified systems they control. The restriction extends beyond AI training. See the license for the full definitions and conditions.</p></section>
   <section><h2>What does Pulse track?</h2><p>MITNC Pulse is an independent tracker. We compare root license files in public GitHub repositories against a reference copy of MITNC-1.0. We exclude forks by default. A README mention alone doesn’t count.</p>
-  <div class="actions"><a href="#active">Browse verified repositories →</a><a href="#data">How we verify →</a></div></section></article>`;
+  <div class="actions"><a href="#active">Browse verified repositories →</a><a href="#badges">Get a badge →</a><a href="#data">How we verify →</a></div></section></article>`;
+}
+function badgesPage() {
+  const initial = params().get("repo") || "";
+  const featured = active
+    .filter((r) => repoAchievements(r).length > 0)
+    .sort(
+      (a, b) =>
+        repoAchievements(b).length - repoAchievements(a).length ||
+        b.stars - a.stars ||
+        cmpName(a, b),
+    )
+    .slice(0, 5);
+  const sampleRepo = featured[0] || active[0];
+  const sampleAch = sampleRepo ? repoAchievements(sampleRepo)[0] : null;
+  main.innerHTML =
+    intro(
+      "Get a badge",
+      "Find any verified repository to copy its MITNC status badge or adaptive Top 25 achievement badges.",
+    ) +
+    `<section class="panel box badge-finder">
+  <label class="badge-finder-label" for="badge-lookup">Repository URL or owner/name</label>
+  <div class="badge-finder-row">
+    <input id="badge-lookup" type="search" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/project or owner/repo" value="${esc(initial)}">
+    <button type="button" id="badge-clear"${initial ? "" : " hidden"}>Clear</button>
+  </div>
+  <p class="badge-finder-hint">Search across ${fmt(active.length)} verified MITNC projects or paste any public GitHub URL.</p>
+  ${
+    featured.length
+      ? `<div class="badge-picks"><span>Featured:</span>${featured
+          .map(
+            (r) =>
+              `<button type="button" class="badge-pick" data-pick-repo="${esc(r.name)}">${esc(r.name)}</button>`,
+          )
+          .join("")}</div>`
+      : ""
+  }
+</section>
+<div id="badge-result" aria-live="polite"></div>`;
+  const input = $("#badge-lookup");
+  const clearBtn = $("#badge-clear");
+  const result = $("#badge-result");
+  let licenseFormat = "markdown";
+  function renderOverviewCards() {
+    const sampleLicense = sampleRepo
+      ? `<img src="badges/${sampleRepo.id}.svg" alt="MITNC verified" width="118" height="22">`
+      : "";
+    const sampleAchievement =
+      sampleRepo && sampleAch
+        ? `<div class="badge-overview-dual">
+            <div class="preview-stage light"><img src="${sampleAch.lightSrc}" alt="${esc(sampleRepo.name)} light badge" width="250" height="55"></div>
+            <div class="preview-stage dark"><img src="${sampleAch.darkSrc}" alt="${esc(sampleRepo.name)} dark badge" width="250" height="55"></div>
+          </div>`
+        : "";
+    result.innerHTML = `<div class="badge-overview-grid">
+  <section class="panel box badge-workbench-card">
+    <div class="row"><h2>License status badge</h2><span class="badge-pill">All verified repos</span></div>
+    <p>Every indexed MITNC repository receives a lightweight status SVG that updates automatically if the root license changes.</p>
+    <div class="badge-license-stage">${sampleLicense}</div>
+    ${sampleRepo ? `<button type="button" class="badge-pick" data-pick-repo="${esc(sampleRepo.name)}">Try ${esc(sampleRepo.name)} →</button>` : ""}
+  </section>
+  <section class="panel box badge-workbench-card">
+    <div class="row"><h2>Trending &amp; ranking badges</h2><span class="badge-pill">Top ${BADGE_TOP} boards</span></div>
+    <p>Active non-fork repositories reaching Top ${BADGE_TOP} in Trending (24h/7d) or Rankings — overall or by primary language — unlock adaptive Light/Dark SVG medals.</p>
+    ${sampleAchievement}
+    <div class="badge-overview-links"><a href="#trending">View Trending →</a><a href="#rankings">View Rankings →</a></div>
+  </section>
+</div>`;
+  }
+  function renderRepoWorkbench(r) {
+    const achs = repoAchievements(r);
+    const verified = r.license === "MITNC";
+    const statusText = verified
+      ? "MITNC-1.0 verified"
+      : "No longer verified as MITNC";
+    const achievementsHtml = achs.length
+      ? `<section class="panel box achievements">
+  <div class="row"><h2>Trending &amp; ranking badges <span class="badge-count">${achs.length}</span></h2><a href="#trending">View trending →</a></div>
+  <p>Copy an adaptive Light/Dark <code>&lt;picture&gt;</code> embed in one click, or customize theme and format.</p>
+  <div class="badge-grid">${achs
+    .map((ach) => {
+      const [groupLabel, suffix] = BADGE_META[ach.kind];
+      const scope = ach.language || "All languages";
+      const note = ach.achieved ? ` · Observed ${ach.achieved}` : "";
+      return `<div class="badge-card"><div class="badge-card-meta"><strong>${esc(groupLabel)} · ${esc(scope)}</strong><small>#${ach.rank}${esc(note)}</small></div>
+  <div class="badge-card-art"><img src="${ach.darkSrc}" alt="${esc(r.name)} #${ach.rank} ${esc(suffix)}" width="250" height="55"></div>
+  <div class="badge-card-actions"><button type="button" class="embed-copy" data-copy-repo="${r.id}" data-copy-slot="${ach.slot}">Copy embed</button><button type="button" class="embed-trigger" data-badge-repo="${r.id}" data-badge-slot="${ach.slot}">&lt;/&gt; Customize</button></div></div>`;
+    })
+    .join("")}</div>
+</section>`
+      : `<section class="panel box badge-empty-ach">
+  <h2>Trending &amp; ranking badges</h2>
+  <p>${
+    r.fork
+      ? "Forks receive the license status badge above; Top 25 Trending and Ranking badges are reserved for active non-fork repositories."
+      : !verified
+        ? "This repository is no longer verified as MITNC-1.0, so new achievement badges are paused."
+        : `No Top ${BADGE_TOP} Trending or Ranking badge yet. Reach the Top ${BADGE_TOP} in Trending (24h/7d) or Rankings — overall or within ${esc(r.language)} — and your dynamic achievement badge will unlock here automatically.`
+  }</p>
+  <div class="badge-overview-links"><a href="#trending">Explore Trending →</a><a href="#rankings">View Rankings →</a></div>
+</section>`;
+    result.innerHTML = `<div class="panel box badge-repo-bar">
+  <div class="badge-repo-id">${avatar(r)}<div><a href="#repo/${r.name}"><strong>${esc(r.name)}</strong></a><small>${esc(r.language)} · ☆ ${fmt(r.stars)}${r.fork ? " · Fork" : ""} · ${statusText}</small></div></div>
+  <a class="badge-repo-link" href="#repo/${r.name}">Full history &amp; stats →</a>
+</div>
+<section class="panel box badge-workbench-card">
+  <div class="row">
+    <h2>License status badge</h2>
+    <div class="segments" role="group" aria-label="License badge format">
+      <button type="button" data-license-format="markdown" aria-pressed="${licenseFormat === "markdown"}" class="${licenseFormat === "markdown" ? "chosen" : ""}">Markdown</button>
+      <button type="button" data-license-format="html" aria-pressed="${licenseFormat === "html"}" class="${licenseFormat === "html" ? "chosen" : ""}">HTML</button>
+    </div>
+  </div>
+  <div class="badge-license-stage"><img src="badges/${r.id}.svg" alt="MITNC ${verified ? "verified" : "inactive"}" width="118" height="22"></div>
+  <div class="row"><h3>Embed code</h3><button type="button" id="copy-license">Copy</button></div>
+  <pre id="license-code"></pre>
+</section>
+${achievementsHtml}`;
+    const syncLicense = () => {
+      result.querySelectorAll("[data-license-format]").forEach((b) => {
+        const on = b.dataset.licenseFormat === licenseFormat;
+        b.classList.toggle("chosen", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      $("#license-code").textContent = licenseBadgeCode(r, licenseFormat);
+      $("#copy-license").textContent = "Copy";
+    };
+    syncLicense();
+    result.onclick = async (e) => {
+      const fmtBtn = e.target.closest("[data-license-format]");
+      if (fmtBtn) {
+        licenseFormat = fmtBtn.dataset.licenseFormat;
+        syncLicense();
+        return;
+      }
+      if (e.target.closest("#copy-license")) {
+        try {
+          await navigator.clipboard.writeText($("#license-code").textContent);
+          const btn = $("#copy-license");
+          if (btn) btn.textContent = "Copied";
+        } catch {
+          const btn = $("#copy-license");
+          if (btn) btn.textContent = "Select code below";
+        }
+        return;
+      }
+      const copyBtn = e.target.closest("[data-copy-slot]");
+      if (copyBtn) {
+        const ach = repoAchievements(r).find(
+          (a) => a.slot === copyBtn.dataset.copySlot,
+        );
+        if (!ach) return;
+        try {
+          await navigator.clipboard.writeText(
+            badgeEmbedCode(r, ach, "system", "html"),
+          );
+          if (copyBtn.isConnected) {
+            copyBtn.textContent = "Copied";
+            setTimeout(() => {
+              if (copyBtn.isConnected) copyBtn.textContent = "Copy embed";
+            }, 1800);
+          }
+        } catch {
+          openBadgeDialog(r, ach);
+        }
+      }
+    };
+  }
+  function update(raw, pushUrl = false) {
+    result.onclick = null;
+    clearBtn.hidden = !raw.trim();
+    const q = normalizeRepoQuery(raw);
+    if (!q) {
+      if (pushUrl) history.replaceState(null, "", "#badges");
+      renderOverviewCards();
+      return;
+    }
+    const exact = all.find((r) => r.name.toLowerCase() === q.toLowerCase());
+    if (exact) {
+      if (pushUrl) history.replaceState(null, "", "#badges?repo=" + exact.name);
+      renderRepoWorkbench(exact);
+      return;
+    }
+    const ql = q.toLowerCase();
+    const matches = all
+      .filter((r) => r.name.toLowerCase().includes(ql))
+      .sort(
+        (a, b) =>
+          (b.license === "MITNC") - (a.license === "MITNC") ||
+          b.stars - a.stars ||
+          cmpName(a, b),
+      )
+      .slice(0, 8);
+    const validName = /^[\w-]{1,39}\/[\w.-]{1,100}$/.test(q) && !q.includes("/.");
+    const submitHref = `${project}/issues/new?title=${encodeURIComponent("Submit: " + q)}&body=${encodeURIComponent("Please verify " + gh + q)}`;
+    if (matches.length) {
+      result.innerHTML = `<section class="panel box badge-match-panel">
+  <div class="row"><h2>Matching repositories</h2><small>${matches.length === 8 ? "Top 8 matches" : `${matches.length} ${matches.length === 1 ? "match" : "matches"}`}</small></div>
+  <div class="badge-matches">${matches
+    .map((r) => {
+      const n = repoAchievements(r).length;
+      const summary = n
+        ? `${n} achievement ${n === 1 ? "badge" : "badges"} + license badge`
+        : "License status badge";
+      return `<button type="button" class="badge-match-row" data-pick-repo="${esc(r.name)}"><span class="badge-match-id">${avatar(r)}<strong>${esc(r.name)}</strong></span><span class="badge-match-meta">${esc(r.language)} · ☆ ${fmt(r.stars)} · ${summary}</span></button>`;
+    })
+    .join("")}</div>
+  ${validName ? `<p class="badge-finder-hint">Looking for <strong>${esc(q)}</strong>? <a href="${submitHref}">Submit it on GitHub ↗</a></p>` : ""}
+</section>`;
+      return;
+    }
+    if (validName) {
+      result.innerHTML = `<section class="panel box badge-empty-ach">
+  <h2>${esc(q)} is not indexed yet</h2>
+  <p>Submit the repository on GitHub so Pulse can verify its root MITNC-1.0 license. Once verified (usually within 5–10 minutes), Pulse closes the issue with your ready-to-paste README badge.</p>
+  <div class="actions"><a class="button primary" href="${submitHref}">Submit ${esc(q)} on GitHub ↗</a></div>
+</section>`;
+      return;
+    }
+    result.innerHTML = `<section class="panel box badge-empty-ach">
+  <p>No matching repository found for “${esc(q)}”. Enter <code>owner/repository</code> or paste a public GitHub URL.</p>
+</section>`;
+  }
+  input.oninput = () => update(input.value, false);
+  clearBtn.onclick = () => {
+    input.value = "";
+    update("", true);
+    input.focus();
+  };
+  main.onclick = (e) => {
+    const pick = e.target.closest("[data-pick-repo]");
+    if (!pick) return;
+    input.value = pick.dataset.pickRepo;
+    update(input.value, true);
+  };
+  update(initial, false);
 }
 function methodology() {
   main.innerHTML =
@@ -755,7 +1009,7 @@ $("#submit").onclick = () => {
       .replace(/\/$|\.git$/, "");
     const r = all?.find((r) => r.name.toLowerCase() === n.toLowerCase());
     $("#check").innerHTML = r
-      ? `Already indexed. ${link(r)}`
+      ? `Already indexed. ${link(r)} · <a href="#badges?repo=${r.name}">Get badges →</a>`
       : /^[\w-]{1,39}\/[\w.-]{1,100}$/.test(n) && !n.includes("/.")
         ? `<a class="button primary" href="${project}/issues/new?title=${encodeURIComponent("Submit: " + n)}&body=${encodeURIComponent("Please verify " + gh + n)}">Continue to GitHub ↗</a>`
         : "Enter a valid owner and repository.";
@@ -767,6 +1021,7 @@ function render() {
   dialog.close();
   $("#feed-notice").hidden = true;
   main.oninput = null;
+  main.onclick = null;
   refreshView = null;
   limit = 25;
   const [route, ...path] = location.hash.slice(1).split("?")[0].split("/");
@@ -780,15 +1035,17 @@ function render() {
   document.title =
     (page === "about"
       ? "About MITNC"
-      : page === "trending"
-        ? "Trending"
-        : page === "rankings"
-          ? "Rankings"
-          : page === "data"
-            ? "Data & API"
-            : page === "overview"
-              ? "Overview"
-              : "Activity") + " · MITNC Pulse";
+      : page === "badges"
+        ? "Get a badge"
+        : page === "trending"
+          ? "Trending"
+          : page === "rankings"
+            ? "Rankings"
+            : page === "data"
+              ? "Data & API"
+              : page === "overview"
+                ? "Overview"
+                : "Activity") + " · MITNC Pulse";
   document
     .querySelectorAll("nav a")
     .forEach((a) =>
@@ -814,6 +1071,7 @@ function render() {
       all.find((r) => r.name.toLowerCase() === path.join("/").toLowerCase()),
     );
   else if (page === "about") about();
+  else if (page === "badges") badgesPage();
   else if (page === "data") methodology();
   else if (page === "rankings") rankings();
   else if (page === "trending") trending();
@@ -1035,6 +1293,12 @@ async function load(force = false) {
     else if (page === "rankings") rankings();
     else if (page === "trending") trending();
     else if (page === "data") methodology();
+    else if (
+      page === "badges" &&
+      !dialog.open &&
+      document.activeElement?.id !== "badge-lookup"
+    )
+      badgesPage();
     else if (
       page === "repo" &&
       !dialog.open &&
