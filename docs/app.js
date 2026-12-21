@@ -91,18 +91,21 @@ function chart() {
     const d = new Date(g.t).toISOString(),
       tick = hours === 24 ? d.slice(11, 13) + "h" : d.slice(5, 10);
     svg += `<g>${g.total ? `<a href="#live?from=${g.t}&amp;step=${step}" aria-label="${d.slice(0, 13)} UTC, ${g.total} adoptions">` : ""}<title>${d.slice(0, 13)} UTC · ${g.total} adoptions</title>`;
+    svg += `<g class="stack" style="--lag:${Math.round((360 * i) / n)}ms">`;
     for (const k of ["Migrated", "Born", "Added", "Unknown"]) {
       const h = ((g.v[k] || 0) * 152) / max;
       y -= h;
       if (h)
-        svg += `<rect x="${x + w * 0.15}" y="${y}" width="${w * 0.7}" height="${h}" rx="2" fill="${colors[k]}"/>`;
+        svg += `<rect class="${k.toLowerCase()}-bar" x="${x + w * 0.15}" y="${y}" width="${w * 0.7}" height="${h}" rx="2" fill="${colors[k]}"/>`;
     }
+    svg += "</g>";
     if (i % Math.ceil(n / 6) === 0)
       svg += `<text x="${x + w * 0.5}" y="186" text-anchor="middle">${tick}</text>`;
     svg += g.total ? "</a></g>" : "</g>";
   });
+  const total = groups.reduce((s, g) => s + g.total, 0);
   $("#plot").innerHTML =
-    `<svg role="group" aria-label="${groups.reduce((s, g) => s + g.total, 0)} adoption events over ${hours} hours UTC" viewBox="0 0 620 194">${svg}</svg>`;
+    `<div class="plot-total"><b>${fmt(total)}</b> adoption events</div><svg role="group" aria-label="${total} adoption events over ${hours} hours UTC" viewBox="0 0 620 194"><defs><linearGradient id="aqua" x2="0%" y2="100%"><stop stop-color="#5effff"/><stop offset="1" stop-color="#13959f"/></linearGradient></defs>${svg}</svg>`;
 }
 function bars(pairs, key = "prev") {
   const max = pairs[0]?.[1] || 1;
