@@ -297,6 +297,116 @@ class Tests(unittest.TestCase):
         self.assertIn("#badges?repo=org/minimal", by_num[9])
         self.assertNotIn("None.svg", by_num[9])
 
+        # Stale recent cache older than a newly opened Submit issue must not close it.
+        stale_queue = {"recent": {"org/fixed-later": "2026-12-21T01:00:00Z"}}
+        reopen_issue = [
+            {
+                "number": 10,
+                "title": "Submit: org/fixed-later",
+                "created_at": "2026-12-21T02:00:00Z",
+            }
+        ]
+        self.assertEqual(submissions.plan(reopen_issue, data, stale_queue), [])
+        fresh_queue = {"recent": {"org/fixed-later": "2026-12-21T02:05:00Z"}}
+        planned = submissions.plan(reopen_issue, data, fresh_queue)
+        self.assertEqual(len(planned), 1)
+        self.assertEqual(planned[0]["outcome"], "not-verified")
+
+    def test_resubmission_rechecks_after_stale_recent_and_dual_identical_mitnc(self):
+        import base64
+        import hashlib
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        import update
+        import verify as ver
+
+        text = "Example title\nCopyright (c) Example\nKeep these terms"
+        digest = hashlib.sha256(b"Example title Keep these terms").hexdigest()
+        b64 = base64.b64encode(text.encode()).decode()
+        other_b64 = base64.b64encode(b"Some other license text").decode()
+        with (
+            patch.object(ver, "REFERENCE", digest),
+            patch.object(
+                ver,
+                "api",
+                side_effect=[{"content": b64}, {"content": b64}],
+            ),
+        ):
+            self.assertEqual(
+                ver.read(
+                    "org/dual-mitnc",
+                    [
+                        {"path": "LICENSE.txt", "sha": "1", "size": len(text)},
+                        {"path": "LICENSE", "sha": "2", "size": len(text)},
+                    ],
+                ),
+                "MITNC",
+            )
+            self.assertEqual(
+                ver.primary_file(
+                    [{"path": "LICENSE.txt"}, {"path": "LICENSE"}]
+                ),
+                "LICENSE",
+            )
+        with (
+            patch.object(ver, "REFERENCE", digest),
+            patch.object(
+                ver,
+                "api",
+                side_effect=[{"content": b64}, {"content": other_b64}],
+            ),
+        ):
+            self.assertEqual(
+                ver.read(
+                    "org/conflicting",
+                    [
+                        {"path": "LICENSE", "sha": "1", "size": len(text)},
+                        {"path": "LICENSE.md", "sha": "2", "size": 24},
+                    ],
+                ),
+                "Multiple",
+            )
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            data = root / "v1.json"
+            queue = root / "queue.json"
+            data.write_text(json.dumps({"repositories": []}))
+            queue.write_text(
+                json.dumps(
+                    {
+                        "pending": [],
+                        "recent": {"org/fixed-later": "2026-12-21T01:00:00Z"},
+                    }
+                )
+            )
+            with (
+                patch.object(update, "DATA", data),
+                patch.object(update, "STATE", queue),
+                patch.object(update, "refresh_stars"),
+                patch.object(update, "prefetch", return_value={}),
+                patch.object(update, "discover", return_value={}),
+                patch.object(
+                    update,
+                    "api",
+                    return_value=[
+                        {
+                            "title": "Submit: org/fixed-later",
+                            "created_at": "2026-12-21T02:00:00Z",
+                        }
+                    ],
+                ),
+                patch.object(update, "verify", return_value=None) as verifier,
+            ):
+                update.refresh()
+                self.assertEqual(
+                    [call.args[0] for call in verifier.call_args_list],
+                    ["org/fixed-later"],
+                )
+                saved = json.loads(queue.read_text())["recent"]["org/fixed-later"]
+                self.assertGreater(saved, "2026-12-21T02:00:00Z")
+
     def test_lifetime_counts(self):
         from metrics import metrics
 

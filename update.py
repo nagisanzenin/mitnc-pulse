@@ -45,14 +45,18 @@ def refresh():
     if found:
         data["search"] = now()
     # Submissions go through GitHub's issue controls and the same verification path.
-    submitted = []
+    submitted = {}
     try:
         for issue in api(
             "repos/nagisanzenin/mitnc-pulse/issues?state=open&per_page=50"
         ):
+            if "pull_request" in issue:
+                continue
             name = issue["title"].removeprefix("Submit: ").strip()
             if issue["title"].startswith("Submit: ") and valid(name):
-                submitted.append(name)
+                created = issue.get("created_at", "")
+                if name not in submitted or created > submitted[name]:
+                    submitted[name] = created
     except (RuntimeError, LookupError, subprocess.TimeoutExpired):
         source.search_failures.append("issues")
         print("Issue search unavailable")
@@ -61,11 +65,16 @@ def refresh():
         .date()
         .isoformat()
     )
-    recent = {k: v for k, v in queue["recent"].items() if v >= cutoff}
+    recent = {k: v for k, v in queue["recent"].items() if v[:10] >= cutoff}
     known = {r["name"] for r in rows.values()}
     pending = list(dict.fromkeys(queue["pending"] + list(found)))
     pending = [n for n in pending if valid(n) and n not in known and n not in recent]
-    priority = [n for n in submitted if n not in known and n not in recent][:3]
+    # Re-check submitted repos whenever a newer issue opens after the cached check.
+    priority = [
+        n
+        for n, created in submitted.items()
+        if n not in known and (n not in recent or (created and created > recent[n]))
+    ][:6]
     oldest = sorted(rows.values(), key=lambda r: r.get("attempted", r["checked"]))
     due = [
         r
@@ -110,7 +119,7 @@ def refresh():
                 carry_history(row, previous)
                 carry_achievements(row, previous)
                 rows[row["id"]] = row
-            recent[name] = today
+            recent[name] = now()
         except source.BudgetReached:
             attempted.discard(name)
             break

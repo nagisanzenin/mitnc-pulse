@@ -117,10 +117,12 @@ def plan(issues, data, queue):
         if not name:
             continue
         row = rows.get(name)
+        checked_at = recent.get(name, "")
+        created_at = issue.get("created_at", "")
         if row and row.get("license") == "MITNC":
             outcome, reason = "verified", "completed"
             achievement = featured_achievement(row, fresh_ranks)
-        elif name in recent:
+        elif checked_at and (not created_at or checked_at >= created_at):
             outcome, reason = "not-verified", "not planned"
             achievement = None
         else:

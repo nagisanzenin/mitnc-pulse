@@ -74,8 +74,10 @@ def evidence(repo, info, cache, blobs):
             "tree": files,
             "truncated": False,
         }
-        if len(files) == 1 and files[0]["size"] <= 150000:
-            blobs.setdefault(files[0]["sha"], repo)
+        if 1 <= len(files) <= 4:
+            for f in files:
+                if f["size"] <= 150000:
+                    blobs.setdefault(f["sha"], repo)
 
     store_tree(head, "HEAD")
     for change in head["history"]["nodes"]:

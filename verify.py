@@ -71,16 +71,31 @@ def tree(repo, ref):
     ]
 
 
+def primary_file(files):
+    if not files:
+        return None
+    return min(
+        files,
+        key=lambda f: (f["path"].lower() != "license", len(f["path"]), f["path"]),
+    )["path"]
+
+
 def read(repo, files):
     if not files:
         return "None"
-    if len(files) > 1:
+    if len(files) > 4:
         return "Multiple"
-    f = files[0]
-    if f["size"] > 150000:
-        return "Other"
-    b = api(f"repos/{repo}/git/blobs/{f['sha']}")
-    return identify(base64.b64decode(b["content"]).decode("utf8", "replace"))
+    labels = []
+    for f in files:
+        if f["size"] > 150000:
+            return "Multiple" if len(files) > 1 else "Other"
+        b = api(f"repos/{repo}/git/blobs/{f['sha']}")
+        labels.append(
+            identify(base64.b64decode(b["content"]).decode("utf8", "replace"))
+        )
+    if len(files) == 1:
+        return labels[0]
+    return "MITNC" if all(label == "MITNC" for label in labels) else "Multiple"
 
 
 def verify(repo, old=None):
@@ -105,7 +120,7 @@ def verify(repo, old=None):
         "checked": now(),
         "head": head,
         "license": current,
-        "path": files[0]["path"] if files else None,
+        "path": primary_file(files),
         "events": list(old["events"]) if old else [],
     }
     if old and old["license"] == current:
