@@ -128,31 +128,37 @@ def verify(repo, old=None):
     path = row["path"] if current == "MITNC" else old["path"]
     if current != "MITNC" and old["license"] != "MITNC":
         return row
-    history = api(f"repos/{repo}/commits?sha={head}&path={path}&per_page=12")
-    # The fast path has only the last change. Fetch older revisions when
-    # that commit merely edited an already adopted license.
-    for c in history:
-        parents = c["parents"]
-        before = "None" if not parents else read(repo, tree(repo, parents[0]["sha"])[1])
-        if current == "MITNC" and before == "MITNC":
-            key = f"repos/{repo}/commits?sha={head}&path={path}&per_page=12"
-            if key in CACHE:
-                CACHE.pop(key)
-                history.extend(api(key)[1:])
-            continue
-        if current != "MITNC" and before != "MITNC":
-            break
-        kind = classify(before, not parents) if current == "MITNC" else "Left"
-        event = {
-            "type": kind,
-            "sha": c["sha"],
-            "date": c["commit"]["committer"]["date"],
-            "previous": before,
-            "target": current,
-            "seen": now(),
-            "path": path,
-        }
-        if not any(e["sha"] == event["sha"] for e in row["events"]):
-            row["events"].append(event)
-        return row
+    paths = (
+        [path] + [f["path"] for f in files if f["path"] != path]
+        if current == "MITNC"
+        else [path]
+    )
+    for candidate in paths:
+        history = api(f"repos/{repo}/commits?sha={head}&path={candidate}&per_page=12")
+        # The fast path has only the last change. Fetch older revisions when
+        # that commit merely edited an already adopted license.
+        for c in history:
+            parents = c["parents"]
+            before = "None" if not parents else read(repo, tree(repo, parents[0]["sha"])[1])
+            if current == "MITNC" and before == "MITNC":
+                key = f"repos/{repo}/commits?sha={head}&path={candidate}&per_page=12"
+                if key in CACHE:
+                    CACHE.pop(key)
+                    history.extend(api(key)[1:])
+                continue
+            if current != "MITNC" and before != "MITNC":
+                break
+            kind = classify(before, not parents) if current == "MITNC" else "Left"
+            event = {
+                "type": kind,
+                "sha": c["sha"],
+                "date": c["commit"]["committer"]["date"],
+                "previous": before,
+                "target": current,
+                "seen": now(),
+                "path": candidate,
+            }
+            if not any(e["sha"] == event["sha"] for e in row["events"]):
+                row["events"].append(event)
+            return row
     raise ValueError("history inconclusive")
