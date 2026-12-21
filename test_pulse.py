@@ -439,10 +439,21 @@ class Tests(unittest.TestCase):
             render_badge("daily", 1, language="Python", theme="dark", active=False)
         )
         self.assertIn("No longer verified", inactive.attrib["aria-label"])
+        rankings_long = render_badge(
+            "rankings", 1, language="Common Workflow Language", theme="dark"
+        )
+        ET.fromstring(rankings_long)
+        self.assertIn(" · Common Workflow…", rankings_long)
+        rankings_jupyter = render_badge(
+            "rankings", 1, language="Jupyter Notebook", theme="dark"
+        )
+        self.assertIn(" · Jupyter Notebook", rankings_jupyter)
         with self.assertRaises(ValueError):
             render_badge("unknown", 1)
         with self.assertRaises(ValueError):
             render_badge("daily", 0)
+        with self.assertRaises(ValueError):
+            render_badge("daily", True)
         with self.assertRaises(ValueError):
             render_badge("daily", 1, theme="sepia")
 
@@ -759,6 +770,26 @@ class Tests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(json.loads(out), py_order)
+        hb_start = app_js.index("const hasBadge =")
+        hb_end = app_js.index("};\n", hb_start) + 3
+        hb_fn = app_js[hb_start:hb_end]
+        hb_out = subprocess.check_output(
+            [
+                "node",
+                "-e",
+                (
+                    "const achievementsById = new Map([[1, {'daily-lang': {rank: 1, language: 'Python'}}]]);\n"
+                    f"{hb_fn}\n"
+                    "console.log(JSON.stringify(["
+                    "hasBadge(1, 'daily-lang'),"
+                    "hasBadge(1, 'daily-lang', 'Python'),"
+                    "hasBadge(1, 'daily-lang', 'TypeScript')"
+                    "]));"
+                ),
+            ],
+            text=True,
+        )
+        self.assertEqual(json.loads(hb_out), [True, True, False])
 
         with TemporaryDirectory() as folder:
             root = Path(folder)

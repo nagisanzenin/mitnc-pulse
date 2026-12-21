@@ -79,7 +79,10 @@ const badgeKind = (slot) => slot.replace(/-lang$/, "");
 const badgePath = (id, slot, dark = false) =>
   `badges/trending/${id}/${slot}${dark ? "-dark" : ""}.svg`;
 const badgeUrl = (id, slot, dark = false) => base + badgePath(id, slot, dark);
-const hasBadge = (id, slot) => Boolean(achievementsById.get(id)?.[slot]);
+const hasBadge = (id, slot, lang = null) => {
+  const entry = achievementsById.get(id)?.[slot];
+  return Boolean(entry && (!lang || entry.language === lang));
+};
 function computeAchievements() {
   const byId = new Map();
   if (data.badges && typeof data.badges === "object") {
@@ -187,14 +190,14 @@ function openBadgeDialog(r, initialAch) {
  <p id="badge-summary"></p>
  <div class="badge-controls">
   ${slotPicker}
-  <div class="badge-group"><small>Theme</small><div class="segments" role="radiogroup" aria-label="Badge theme">
-   <button type="button" data-theme-choice="light" role="radio" aria-checked="false">Light</button>
-   <button type="button" data-theme-choice="dark" role="radio" aria-checked="false">Dark</button>
-   <button type="button" data-theme-choice="system" role="radio" aria-checked="true" class="chosen">System</button>
+  <div class="badge-group"><small>Theme</small><div class="segments" role="group" aria-label="Badge theme">
+   <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+   <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+   <button type="button" data-theme-choice="system" aria-pressed="true" class="chosen">System</button>
   </div></div>
-  <div class="badge-group" id="format-group"><small>Format</small><div class="segments" role="radiogroup" aria-label="Embed format">
-   <button type="button" data-format-choice="html" role="radio" aria-checked="true" class="chosen">HTML</button>
-   <button type="button" data-format-choice="markdown" role="radio" aria-checked="false">Markdown</button>
+  <div class="badge-group" id="format-group"><small>Format</small><div class="segments" role="group" aria-label="Embed format">
+   <button type="button" data-format-choice="html" aria-pressed="true" class="chosen">HTML</button>
+   <button type="button" data-format-choice="markdown" aria-pressed="false">Markdown</button>
   </div></div>
  </div>
  <small id="theme-note"></small>
@@ -212,7 +215,7 @@ function openBadgeDialog(r, initialAch) {
       .forEach((b) => {
         const on = b.dataset.themeChoice === theme;
         b.classList.toggle("chosen", on);
-        b.setAttribute("aria-checked", String(on));
+        b.setAttribute("aria-pressed", String(on));
       });
     const formatGroup = $("#format-group");
     formatGroup.hidden = theme === "system";
@@ -222,7 +225,7 @@ function openBadgeDialog(r, initialAch) {
       .forEach((b) => {
         const on = b.dataset.formatChoice === format;
         b.classList.toggle("chosen", on);
-        b.setAttribute("aria-checked", String(on));
+        b.setAttribute("aria-pressed", String(on));
       });
     $("#theme-note").textContent =
       theme === "system"
@@ -268,9 +271,11 @@ function openBadgeDialog(r, initialAch) {
     if (e.target.closest("#copy-embed")) {
       try {
         await navigator.clipboard.writeText($("#embed-code").textContent);
-        $("#copy-embed").textContent = "Copied";
+        const btn = $("#copy-embed");
+        if (btn) btn.textContent = "Copied";
       } catch {
-        $("#copy-embed").textContent = "Select code below";
+        const btn = $("#copy-embed");
+        if (btn) btn.textContent = "Select code below";
       }
     }
   };
@@ -895,7 +900,7 @@ function table(items) {
   <td class="wide">${e.previous === "None" ? "—" : `<a href="${filterLink("prev", e.previous, "live")}">${esc(e.previous)}</a>`}</td>
   <td class="hide"><a href="${filterLink("lang", r.language)}">${esc(r.language)}</a></td>
   <td class="wide"><a class="stars" href="${gh + r.name}/stargazers">☆ ${fmt(r.stars)}</a></td>
-  <td>${ranked && hasBadge(r.id, "rankings") ? `<div class="cell-actions"><button type="button" class="badge-btn" data-badge-repo="${r.id}" data-badge-slot="rankings" title="Embed ranking badge">Badge</button><a href="${gh + r.name}/commit/${e.sha}" title="${title}" aria-label="${title}">${when} ↗</a></div>` : `<a href="${gh + r.name}/commit/${e.sha}" title="${title}" aria-label="${title}">${when} ↗</a>`}</td></tr>`;
+  <td>${ranked && i < BADGE_TOP && hasBadge(r.id, "rankings") ? `<div class="cell-actions"><button type="button" class="badge-btn" data-badge-repo="${r.id}" data-badge-slot="rankings" title="Embed ranking badge">Badge</button><a href="${gh + r.name}/commit/${e.sha}" title="${title}" aria-label="${title}">${when} ↗</a></div>` : `<a href="${gh + r.name}/commit/${e.sha}" title="${title}" aria-label="${title}">${when} ↗</a>`}</td></tr>`;
     })
     .join("")}</tbody></table></div>`;
 }
@@ -1144,7 +1149,9 @@ function trending() {
               ? Date.parse(base[0])
               : Date.parse(data.updated) - hours * 3600000;
             const badgeBtn =
-              !(selectedLang === "Other") && hasBadge(r.id, rowSlot)
+              i < BADGE_TOP &&
+              selectedLang !== "Other" &&
+              hasBadge(r.id, rowSlot, selectedLang || null)
                 ? `<button type="button" class="badge-btn" data-badge-repo="${r.id}" data-badge-slot="${rowSlot}" title="Embed trending badge">Badge</button>`
                 : "";
             return `<tr><td><div class="identity"><strong class="rank">${i + 1}</strong>${repoName(r)}</div></td>

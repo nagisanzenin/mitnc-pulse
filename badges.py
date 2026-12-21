@@ -313,12 +313,17 @@ def render_badge(kind, rank, *, language=None, theme="light", active=True):
         raise ValueError(f"Unsupported badge kind: {kind}")
     if theme not in THEMES:
         raise ValueError(f"Unsupported badge theme: {theme}")
-    if not isinstance(rank, int) or rank < 1:
+    if isinstance(rank, bool) or not isinstance(rank, int) or rank < 1:
         raise ValueError(f"Rank must be a positive integer: {rank}")
 
     palette = THEMES[theme]
     eyebrow, headline_suffix, shape = PERIODS[kind]
-    lang = _trim_language(language) if language and language != "Other" else ""
+    lang_limit = 16 if kind == "rankings" else 20
+    lang = (
+        _trim_language(language, limit=lang_limit)
+        if language and language != "Other"
+        else ""
+    )
     esc_lang = html.escape(lang)
 
     if not active:

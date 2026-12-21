@@ -1404,8 +1404,7 @@ main.wrap:has(.sky) {
 }
 .embed-trigger {
   font: 600 12px var(--mono);
-  padding: 7px 11px;
-  min-height: 34px;
+  padding: 7px 14px;
 }
 .gain-cell,
 .cell-actions {
@@ -1414,7 +1413,7 @@ main.wrap:has(.sky) {
   justify-content: flex-end;
   gap: 8px;
 }
-.badge-btn {
+:root[data-theme="dark"] button.badge-btn {
   padding: 5px 9px;
   min-height: 30px;
   font: 600 11px/1.2 var(--mono);
@@ -1423,12 +1422,18 @@ main.wrap:has(.sky) {
   color: var(--muted);
   border-color: #354c54;
 }
-.badge-btn:hover {
+:root[data-theme="dark"] button.badge-btn:hover {
   color: var(--green);
   border-color: var(--green);
 }
 dialog.badge-dialog {
-  width: min(620px, 95%);
+  width: min(636px, 95%);
+}
+dialog.badge-dialog h2 {
+  padding-right: 40px;
+}
+dialog.badge-dialog #panel > small {
+  display: block;
 }
 .badge-controls {
   display: flex;
@@ -1455,7 +1460,7 @@ dialog.badge-dialog {
   border: 0;
   background: transparent;
   padding: 7px 12px;
-  min-height: 34px;
+  min-height: 40px;
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
@@ -1477,7 +1482,7 @@ dialog.badge-dialog {
   display: grid;
   place-items: center;
   padding: 20px 14px;
-  border-radius: 6px;
+  border-radius: 2px;
   border: 1px solid var(--line);
 }
 .preview-stage.light {
@@ -1507,12 +1512,16 @@ dialog.badge-dialog {
   .badge-grid {
     grid-template-columns: 1fr;
   }
+  .badge-group .segments button {
+    min-height: 44px;
+  }
   .gain-cell,
   .cell-actions {
     gap: 6px;
   }
-  .badge-btn {
-    padding: 4px 6px;
+  :root[data-theme="dark"] button.badge-btn {
+    padding: 6px 8px;
+    min-height: 36px;
     font-size: 10px;
   }
 }
