@@ -1,15 +1,39 @@
-"""Generate compact README badges from one timestamped Pulse snapshot."""
+"""Generate compact Midnight Rain telemetry README badges from one snapshot."""
 
 import datetime
 import json
 from pathlib import Path
 
+from badges import render_micro_plate
+
+# Semantic Midnight Rain channels (zero rogue purple / legacy emerald).
+# Each entry: (label, dark=(bg, fg, accent), light=(bg, fg, accent))
 LABELS = {
-    "all-time": ("all-time adopters", 120, "#08785b"),
-    "migrated": ("migrated", 74, "#38649b"),
-    "repositories": ("MITNC repos", 94, "#08785b"),
-    "owners": ("unique owners", 103, "#aa5700"),
-    "adoptions-24h": ("adoptions / 24h", 110, "#6953aa"),
+    "all-time": (
+        "ALL-TIME ADOPTERS",
+        ("#0f2730", "#7cf0ee", "#62e7e4"),
+        ("#d9eff2", "#085d6b", "#0a7485"),
+    ),
+    "migrated": (
+        "MIGRATED",
+        ("#18203c", "#a5b6ff", "#99a9ff"),
+        ("#e1e6f7", "#364682", "#47599e"),
+    ),
+    "repositories": (
+        "MITNC REPOS",
+        ("#0c2b33", "#62e7e4", "#62e7e4"),
+        ("#d7eff2", "#085d6b", "#0a7485"),
+    ),
+    "owners": (
+        "UNIQUE OWNERS",
+        ("#2e1818", "#ff9582", "#ff816e"),
+        ("#f7e3df", "#9e3729", "#ba4636"),
+    ),
+    "adoptions-24h": (
+        "ADOPTIONS / 24H",
+        ("#28240c", "#ffef30", "#ffef30"),
+        ("#f5edd2", "#7d5d00", "#9e7800"),
+    ),
 }
 
 
@@ -34,26 +58,27 @@ def metrics(snapshot):
     }
 
 
-def svg(key, value):
-    label, left, color = LABELS[key]
+def svg(key, value, *, theme="dark"):
+    label, dark_style, light_style = LABELS[key]
+    right_bg, right_fg, accent = dark_style if theme == "dark" else light_style
     text = f"{value:,}"
-    right = max(34, len(text) * 8 + 14)
-    width = left + right
-    title = f"{label} {text}"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="20" role="img" aria-label="{title}">
-<title>{title}</title>
-<clipPath id="round"><rect width="{width}" height="20" rx="3"/></clipPath>
-<g clip-path="url(#round)"><rect width="{left}" height="20" fill="#555"/><rect x="{left}" width="{right}" height="20" fill="{color}"/></g>
-<g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" fill="#fff" text-anchor="middle">
-<text x="{left / 2}" y="14">{label}</text><text x="{left + right / 2}" y="14">{text}</text>
-</g></svg>"""
+    return render_micro_plate(
+        label,
+        text,
+        right_bg=right_bg,
+        right_fg=right_fg,
+        accent=accent,
+        theme=theme,
+        aria_label=f"{label.lower()} {text}",
+    )
 
 
 def publish(snapshot, directory=Path("docs/badges")):
     directory.mkdir(exist_ok=True)
     counts = metrics(snapshot)
     for key, value in counts.items():
-        (directory / f"{key}.svg").write_text(svg(key, value))
+        (directory / f"{key}.svg").write_text(svg(key, value, theme="dark"))
+        (directory / f"{key}-light.svg").write_text(svg(key, value, theme="light"))
     (directory / "metrics.json").write_text(
         json.dumps({"updated": snapshot["updated"], **counts}, indent=2) + "\n"
     )

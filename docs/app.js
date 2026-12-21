@@ -63,12 +63,14 @@ const BADGE_SLOT_ORDER = [
   "rankings",
 ];
 const BADGE_META = {
-  daily: ["Daily trending", "Repository Of The Day"],
-  weekly: ["Weekly trending", "Repository Of The Week"],
-  monthly: ["Monthly trending", "Repository Of The Month"],
-  yearly: ["Yearly trending", "Repository Of The Year"],
+  daily: ["Daily trending", "Repository of the Day"],
+  weekly: ["Weekly trending", "Repository of the Week"],
+  monthly: ["Monthly trending", "Repository of the Month"],
+  yearly: ["Yearly trending", "Repository of the Year"],
   rankings: ["Top starred", "Most Starred Repo"],
 };
+const tierOf = (rank) =>
+  rank === 1 ? "gold" : rank === 2 ? "silver" : rank === 3 ? "bronze" : "cyan";
 const cmpName = (a, b) => {
   const la = a.name.toLowerCase(),
     lb = b.name.toLowerCase();
@@ -171,13 +173,134 @@ function normalizeRepoQuery(raw) {
   if (isUrl) clean = clean.replace(/^([^/]+\/[^/]+)\/.*$/, "$1");
   return clean;
 }
-function licenseBadgeCode(r, format) {
+function licenseBadgeCode(r, theme, format) {
   const repoUrl = `${base}#repo/${r.name}`;
-  const src = `${base}badges/${r.id}.svg`;
+  const darkSrc = `${base}badges/${r.id}.svg`;
+  const lightSrc = `${base}badges/${r.id}-light.svg`;
+  if (theme === "system") {
+    return `<a href="${repoUrl}" target="_blank" rel="noopener noreferrer">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="${darkSrc}"/>\n    <img src="${lightSrc}" alt="${r.name} | MITNC Pulse" width="138" height="24"/>\n  </picture>\n</a>`;
+  }
+  const src = theme === "light" ? lightSrc : darkSrc;
   if (format === "html") {
-    return `<a href="${repoUrl}" target="_blank" rel="noopener noreferrer"><img src="${src}" alt="${r.name} | MITNC Pulse" width="118" height="22"/></a>`;
+    return `<a href="${repoUrl}" target="_blank" rel="noopener noreferrer"><img src="${src}" alt="${r.name} | MITNC Pulse" width="138" height="24"/></a>`;
   }
   return `[![MITNC Pulse](${src})](${repoUrl})`;
+}
+function renderMedalCards(r, achs) {
+  return achs
+    .map((ach) => {
+      const [groupLabel, suffix] = BADGE_META[ach.kind];
+      const scope = ach.language || "All languages";
+      const note = ach.achieved ? ` · Observed ${ach.achieved}` : "";
+      return `<div class="badge-card" data-tier="${tierOf(ach.rank)}"><div class="badge-card-meta"><strong>${esc(groupLabel)} · ${esc(scope)}</strong><small>#${ach.rank}${esc(note)}</small></div>
+  <div class="badge-card-art"><img src="${ach.darkSrc}" alt="${esc(r.name)} #${ach.rank} ${esc(suffix)}" width="250" height="55"></div>
+  <div class="badge-card-actions"><button type="button" class="embed-copy" data-copy-repo="${r.id}" data-copy-slot="${ach.slot}">Copy embed</button><button type="button" class="embed-trigger" data-badge-repo="${r.id}" data-badge-slot="${ach.slot}">&lt;/&gt; Customize</button></div></div>`;
+    })
+    .join("");
+}
+function renderLicensePlateSection(r, licenseTheme, licenseFormat, compact = false) {
+  const verified = r.license === "MITNC";
+  const cls = compact
+    ? "panel box badge-workbench-card badge-license-compact"
+    : "repo-license-workbench";
+  return `<section class="${cls}">
+  <div class="row">
+    <h2>License status plate</h2>
+    <div class="badge-license-toggles">
+      <div class="segments" role="group" aria-label="License badge theme">
+        <button type="button" data-license-theme="system" aria-pressed="${licenseTheme === "system"}" class="${licenseTheme === "system" ? "chosen" : ""}">System</button>
+        <button type="button" data-license-theme="dark" aria-pressed="${licenseTheme === "dark"}" class="${licenseTheme === "dark" ? "chosen" : ""}">Dark</button>
+        <button type="button" data-license-theme="light" aria-pressed="${licenseTheme === "light"}" class="${licenseTheme === "light" ? "chosen" : ""}">Light</button>
+      </div>
+      <div class="segments" id="license-format-group" role="group" aria-label="License badge format"${licenseTheme === "system" ? " hidden" : ""}>
+        <button type="button" data-license-format="markdown" aria-pressed="${licenseFormat === "markdown"}" class="${licenseFormat === "markdown" ? "chosen" : ""}">Markdown</button>
+        <button type="button" data-license-format="html" aria-pressed="${licenseFormat === "html"}" class="${licenseFormat === "html" ? "chosen" : ""}">HTML</button>
+      </div>
+    </div>
+  </div>
+  <div class="badge-license-deck">
+    <div class="badge-license-pair">
+      <div class="preview-stage dark compact"><span class="stage-tag">Dark</span><img src="badges/${r.id}.svg" alt="MITNC ${verified ? "verified" : "inactive"} (dark)" width="138" height="24"></div>
+      <div class="preview-stage light compact"><span class="stage-tag">Light</span><img src="badges/${r.id}-light.svg" alt="MITNC ${verified ? "verified" : "inactive"} (light)" width="138" height="24"></div>
+    </div>
+    <div class="badge-license-snippet">
+      <pre id="license-code"></pre>
+      <button type="button" id="copy-license">Copy</button>
+    </div>
+  </div>
+</section>`;
+}
+function bindBadgeWorkbench(root, r, state) {
+  const syncLicense = () => {
+    root.querySelectorAll("[data-license-theme]").forEach((b) => {
+      const on = b.dataset.licenseTheme === state.theme;
+      b.classList.toggle("chosen", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    const fmtGroup = root.querySelector("#license-format-group");
+    if (fmtGroup) fmtGroup.hidden = state.theme === "system";
+    if (state.theme === "system") state.format = "html";
+    root.querySelectorAll("[data-license-format]").forEach((b) => {
+      const on = b.dataset.licenseFormat === state.format;
+      b.classList.toggle("chosen", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    const code = root.querySelector("#license-code");
+    if (code)
+      code.textContent = licenseBadgeCode(r, state.theme, state.format);
+    const copyBtn = root.querySelector("#copy-license");
+    if (copyBtn) copyBtn.textContent = "Copy";
+  };
+  syncLicense();
+  root.onclick = async (e) => {
+    const themeBtn = e.target.closest("[data-license-theme]");
+    if (themeBtn) {
+      state.theme = themeBtn.dataset.licenseTheme;
+      if (state.theme !== "system" && state.format === "html")
+        state.format = "markdown";
+      syncLicense();
+      return;
+    }
+    const fmtBtn = e.target.closest("[data-license-format]");
+    if (fmtBtn) {
+      state.format = fmtBtn.dataset.licenseFormat;
+      syncLicense();
+      return;
+    }
+    if (e.target.closest("#copy-license")) {
+      try {
+        await navigator.clipboard.writeText(
+          root.querySelector("#license-code").textContent,
+        );
+        const btn = root.querySelector("#copy-license");
+        if (btn) btn.textContent = "Copied";
+      } catch {
+        const btn = root.querySelector("#copy-license");
+        if (btn) btn.textContent = "Select code";
+      }
+      return;
+    }
+    const copyBtn = e.target.closest("[data-copy-slot]");
+    if (copyBtn) {
+      const ach = repoAchievements(r).find(
+        (a) => a.slot === copyBtn.dataset.copySlot,
+      );
+      if (!ach) return;
+      try {
+        await navigator.clipboard.writeText(
+          badgeEmbedCode(r, ach, "system", "html"),
+        );
+        if (copyBtn.isConnected) {
+          copyBtn.textContent = "Copied";
+          setTimeout(() => {
+            if (copyBtn.isConnected) copyBtn.textContent = "Copy embed";
+          }, 1800);
+        }
+      } catch {
+        openBadgeDialog(r, ach);
+      }
+    }
+  };
 }
 function badgeEmbedCode(r, ach, theme, format) {
   const repoUrl = `${base}#repo/${r.name}`;
@@ -254,8 +377,8 @@ function openBadgeDialog(r, initialAch) {
           : "Fixed light badge tuned for light README themes and sites.";
     const preview = $("#badge-preview");
     preview.classList.toggle("dual", theme === "system");
-    const lightCard = `<div class="preview-stage light"><img src="${ach.lightSrc}" alt="${esc(r.name)} light badge" width="250" height="55"></div>`;
-    const darkCard = `<div class="preview-stage dark"><img src="${ach.darkSrc}" alt="${esc(r.name)} dark badge" width="250" height="55"></div>`;
+    const lightCard = `<div class="preview-stage light"><span class="stage-tag">GitHub Light</span><img src="${ach.lightSrc}" alt="${esc(r.name)} light badge" width="250" height="55"></div>`;
+    const darkCard = `<div class="preview-stage dark"><span class="stage-tag">GitHub Dark</span><img src="${ach.darkSrc}" alt="${esc(r.name)} dark badge" width="250" height="55"></div>`;
     preview.innerHTML =
       theme === "system"
         ? lightCard + darkCard
@@ -674,39 +797,23 @@ function details(r) {
       "<h1>Repository not indexed</h1><p>Use Submit repo to request verification.</p>";
     return;
   }
-  const url = base + "#repo/" + r.name,
-    badge = base + "badges/" + r.id + ".svg";
+  const url = base + "#repo/" + r.name;
   const achs = repoAchievements(r);
+  const licenseState = { theme: "system", format: "html" };
   const achievementSection = achs.length
-    ? `<section class="panel box achievements"><div class="row"><h2>Trending &amp; ranking badges <span class="badge-count">${achs.length}</span></h2><a href="#trending">View trending →</a></div>
- <p>Dynamic SVG badges mark the best Top ${BADGE_TOP} rank observed on MITNC Pulse and refresh automatically as the repository climbs.</p>
- <div class="badge-grid">${achs
-   .map((ach) => {
-     const [groupLabel, suffix] = BADGE_META[ach.kind];
-     const scope = ach.language || "All languages";
-     const note = ach.achieved ? ` · Observed ${ach.achieved}` : "";
-     return `<div class="badge-card"><div class="badge-card-meta"><strong>${esc(groupLabel)} · ${esc(scope)}</strong><small>#${ach.rank}${esc(note)}</small></div>
-  <div class="badge-card-art"><img src="${ach.darkSrc}" alt="${esc(r.name)} #${ach.rank} ${esc(suffix)}" width="250" height="55"></div>
-  <button type="button" class="embed-trigger" data-badge-repo="${r.id}" data-badge-slot="${ach.slot}">&lt;/&gt; Embed badge</button></div>`;
-   })
-   .join("")}</div></section>`
+    ? `<section class="panel box achievements"><div class="row"><h2>Trending &amp; ranking medals <span class="badge-count">${achs.length}</span></h2><a href="#trending">View trending →</a></div>
+ <p>Copy an adaptive Light/Dark <code>&lt;picture&gt;</code> embed in one click, or customize theme and format.</p>
+ <div class="badge-grid">${renderMedalCards(r, achs)}</div></section>`
     : "";
-  main.innerHTML = `<a href="#live">← Activity</a><section class="panel box"><h1>${r.name}</h1>
+  main.innerHTML = `<div class="repo-hero"><a href="#live">← Activity</a></div><div id="repo-workbench"><section class="panel box repo-card"><h1>${r.name}</h1>
  <p>${esc(r.language)} · ☆ ${fmt(r.stars)} · ${r.fork ? "Fork · " : ""}Last verified ${date(r.checked)} ${r.stale ? "· Recheck pending" : ""}</p>
  ${starDetail(r)}
  <h2>${r.license === "MITNC" ? "MITNC-1.0 verified" : "No longer verified as MITNC"}</h2>
- <div class="actions"><a class="button" href="${gh + r.name}">GitHub ↗</a>${r.path ? `<a class="button" href="${gh + r.name}/blob/${r.head}/${r.path}">License evidence ↗</a>` : ""}<button id="share">Download share card</button></div>
- <h3>License status badge</h3><img src="${badge}" alt="MITNC status"><pre id="markdown">[![MITNC Pulse](${badge})](${url})</pre><button id="copy">Copy Markdown</button></section>
- ${achievementSection}
+ <div class="actions"><a class="button primary" href="${gh + r.name}">GitHub ↗</a>${r.path ? `<a class="button" href="${gh + r.name}/blob/${r.head}/${r.path}">License evidence ↗</a>` : ""}<button id="share">Download share card</button><a class="button" href="#badges?repo=${r.name}">Badge workbench →</a></div>
+ ${renderLicensePlateSection(r, licenseState.theme, licenseState.format, false)}</section>
+ ${achievementSection}</div>
  <h2 class="section">Recorded history</h2>${table([...r.events].reverse().map((e) => ({ r, e })))}`;
-  $("#copy").onclick = async () => {
-    try {
-      await navigator.clipboard.writeText($("#markdown").textContent);
-      $("#copy").textContent = "Copied";
-    } catch {
-      $("#copy").textContent = "Select the Markdown above";
-    }
-  };
+  bindBadgeWorkbench($("#repo-workbench"), r, licenseState);
   $("#share").onclick = () => {
     const c = document.createElement("canvas");
     c.width = 1200;
@@ -757,11 +864,38 @@ function badgesPage() {
     )
     .slice(0, 5);
   const sampleRepo = featured[0] || active[0];
-  const sampleAch = sampleRepo ? repoAchievements(sampleRepo)[0] : null;
+  // Pull real representative badges across all 4 tiers from top-starred repos first.
+  const byStars = active.slice().sort((a, b) => b.stars - a.stars || cmpName(a, b));
+  const tierSamples = [];
+  for (const [key, label, match] of [
+    ["gold", "#1 Gold", (a) => a.rank === 1 && !a.language],
+    ["silver", "#2 Silver", (a) => a.rank === 2],
+    ["bronze", "#3 Bronze", (a) => a.rank === 3],
+    ["cyan", "#4–25 Cyan", (a) => a.rank >= 4],
+  ]) {
+    let found = null;
+    for (const r of byStars) {
+      const a = repoAchievements(r).find(match);
+      if (a) {
+        found = { key, label, r, a };
+        break;
+      }
+    }
+    if (!found && key === "gold") {
+      for (const r of byStars) {
+        const a = repoAchievements(r).find((x) => x.rank === 1);
+        if (a) {
+          found = { key, label, r, a };
+          break;
+        }
+      }
+    }
+    if (found) tierSamples.push(found);
+  }
   main.innerHTML =
     intro(
       "Get a badge",
-      "Find any verified repository to copy its MITNC status badge or adaptive Top 25 achievement badges.",
+      "Find any verified repository to copy its MITNC status plate or adaptive Top 25 achievement medals.",
     ) +
     `<section class="panel box badge-finder">
   <label class="badge-finder-label" for="badge-lookup">Repository URL or owner/name</label>
@@ -785,32 +919,63 @@ function badgesPage() {
   const input = $("#badge-lookup");
   const clearBtn = $("#badge-clear");
   const result = $("#badge-result");
-  let licenseFormat = "markdown";
+  const licenseState = { theme: "system", format: "html" };
+  let activeTier = tierSamples[0]?.key || "gold";
   function renderOverviewCards() {
     const sampleLicense = sampleRepo
-      ? `<img src="badges/${sampleRepo.id}.svg" alt="MITNC verified" width="118" height="22">`
+      ? `<div class="badge-license-pair">
+          <div class="preview-stage dark compact"><span class="stage-tag">GitHub Dark</span><img src="badges/${sampleRepo.id}.svg" alt="MITNC verified (dark)" width="138" height="24"></div>
+          <div class="preview-stage light compact"><span class="stage-tag">GitHub Light</span><img src="badges/${sampleRepo.id}-light.svg" alt="MITNC verified (light)" width="138" height="24"></div>
+        </div>`
       : "";
-    const sampleAchievement =
-      sampleRepo && sampleAch
-        ? `<div class="badge-overview-dual">
-            <div class="preview-stage light"><img src="${sampleAch.lightSrc}" alt="${esc(sampleRepo.name)} light badge" width="250" height="55"></div>
-            <div class="preview-stage dark"><img src="${sampleAch.darkSrc}" alt="${esc(sampleRepo.name)} dark badge" width="250" height="55"></div>
-          </div>`
-        : "";
+    const metricStrip = `<div class="badge-metrics-showcase">
+      <span class="badge-mini-label">Live site metric plates</span>
+      <div class="badge-metrics-row">
+        <img src="badges/repositories.svg" alt="MITNC repos count" height="24">
+        <img src="badges/all-time.svg" alt="All-time adopters" height="24">
+        <img src="badges/adoptions-24h.svg" alt="Adoptions in 24h" height="24">
+        <img src="badges/migrated.svg" alt="Migrated repos" height="24">
+        <img src="badges/owners.svg" alt="Unique owners" height="24">
+      </div>
+    </div>`;
+    const tierBar = tierSamples.length
+      ? `<div class="badge-tier-bar" role="group" aria-label="Preview medal tier">${tierSamples
+          .map(
+            (t) =>
+              `<button type="button" class="tier-chip${t.key === activeTier ? " chosen" : ""}" data-tier-preview="${t.key}" aria-pressed="${t.key === activeTier}">${t.label}</button>`,
+          )
+          .join("")}</div>`
+      : "";
+    const currentSample =
+      tierSamples.find((t) => t.key === activeTier) || tierSamples[0];
+    const sampleAchievement = currentSample
+      ? `<div class="badge-overview-dual">
+          <div class="preview-stage dark"><span class="stage-tag">GitHub Dark · Midnight Rain</span><img src="${currentSample.a.darkSrc}" alt="${esc(currentSample.r.name)} dark badge" width="250" height="55"></div>
+          <div class="preview-stage light"><span class="stage-tag">GitHub Light · Silver Overcast</span><img src="${currentSample.a.lightSrc}" alt="${esc(currentSample.r.name)} light badge" width="250" height="55"></div>
+        </div>`
+      : "";
     result.innerHTML = `<div class="badge-overview-grid">
   <section class="panel box badge-workbench-card">
-    <div class="row"><h2>License status badge</h2><span class="badge-pill">All verified repos</span></div>
-    <p>Every indexed MITNC repository receives a lightweight status SVG that updates automatically if the root license changes.</p>
-    <div class="badge-license-stage">${sampleLicense}</div>
-    ${sampleRepo ? `<button type="button" class="badge-pick" data-pick-repo="${esc(sampleRepo.name)}">Try ${esc(sampleRepo.name)} →</button>` : ""}
+    <div class="row"><h2>License &amp; metric plates</h2><span class="badge-pill">All verified repos</span></div>
+    <p>Every indexed MITNC repository receives a chamfered dual-polarity status plate that updates automatically if the root license changes.</p>
+    ${sampleLicense}
+    ${metricStrip}
+    ${sampleRepo ? `<div class="badge-overview-links"><button type="button" class="badge-pick" data-pick-repo="${esc(sampleRepo.name)}">Inspect ${esc(sampleRepo.name)} →</button></div>` : ""}
   </section>
   <section class="panel box badge-workbench-card">
-    <div class="row"><h2>Trending &amp; ranking badges</h2><span class="badge-pill">Top ${BADGE_TOP} boards</span></div>
-    <p>Active non-fork repositories reaching Top ${BADGE_TOP} in Trending (24h/7d) or Rankings — overall or by primary language — unlock adaptive Light/Dark SVG medals.</p>
+    <div class="row"><h2>Trending &amp; ranking medals</h2><span class="badge-pill">Top ${BADGE_TOP} boards</span></div>
+    <p>Active non-fork projects reaching Top ${BADGE_TOP} in Trending (24h/7d) or Rankings — overall or by primary language — unlock horological Light/Dark medals.</p>
+    ${tierBar}
     ${sampleAchievement}
-    <div class="badge-overview-links"><a href="#trending">View Trending →</a><a href="#rankings">View Rankings →</a></div>
+    <div class="badge-overview-links">${currentSample ? `<button type="button" class="badge-pick" data-pick-repo="${esc(currentSample.r.name)}">Inspect ${esc(currentSample.r.name)} →</button>` : ""}<a href="#trending">View Trending →</a><a href="#rankings">View Rankings →</a></div>
   </section>
 </div>`;
+    result.onclick = (e) => {
+      const chip = e.target.closest("[data-tier-preview]");
+      if (!chip) return;
+      activeTier = chip.dataset.tierPreview;
+      renderOverviewCards();
+    };
   }
   function renderRepoWorkbench(r) {
     const achs = repoAchievements(r);
@@ -820,96 +985,28 @@ function badgesPage() {
       : "No longer verified as MITNC";
     const achievementsHtml = achs.length
       ? `<section class="panel box achievements">
-  <div class="row"><h2>Trending &amp; ranking badges <span class="badge-count">${achs.length}</span></h2><a href="#trending">View trending →</a></div>
+  <div class="row"><h2>Trending &amp; ranking medals <span class="badge-count">${achs.length}</span></h2><a href="#trending">View trending →</a></div>
   <p>Copy an adaptive Light/Dark <code>&lt;picture&gt;</code> embed in one click, or customize theme and format.</p>
-  <div class="badge-grid">${achs
-    .map((ach) => {
-      const [groupLabel, suffix] = BADGE_META[ach.kind];
-      const scope = ach.language || "All languages";
-      const note = ach.achieved ? ` · Observed ${ach.achieved}` : "";
-      return `<div class="badge-card"><div class="badge-card-meta"><strong>${esc(groupLabel)} · ${esc(scope)}</strong><small>#${ach.rank}${esc(note)}</small></div>
-  <div class="badge-card-art"><img src="${ach.darkSrc}" alt="${esc(r.name)} #${ach.rank} ${esc(suffix)}" width="250" height="55"></div>
-  <div class="badge-card-actions"><button type="button" class="embed-copy" data-copy-repo="${r.id}" data-copy-slot="${ach.slot}">Copy embed</button><button type="button" class="embed-trigger" data-badge-repo="${r.id}" data-badge-slot="${ach.slot}">&lt;/&gt; Customize</button></div></div>`;
-    })
-    .join("")}</div>
+  <div class="badge-grid">${renderMedalCards(r, achs)}</div>
 </section>`
       : `<section class="panel box badge-empty-ach">
-  <h2>Trending &amp; ranking badges</h2>
+  <h2>Trending &amp; ranking medals</h2>
   <p>${
     r.fork
-      ? "Forks receive the license status badge above; Top 25 Trending and Ranking badges are reserved for active non-fork repositories."
+      ? "Forks receive the license status plate above; Top 25 Trending and Ranking medals are reserved for active non-fork repositories."
       : !verified
-        ? "This repository is no longer verified as MITNC-1.0, so new achievement badges are paused."
-        : `No Top ${BADGE_TOP} Trending or Ranking badge yet. Reach the Top ${BADGE_TOP} in Trending (24h/7d) or Rankings — overall or within ${esc(r.language)} — and your dynamic achievement badge will unlock here automatically.`
+        ? "This repository is no longer verified as MITNC-1.0, so new achievement medals are paused."
+        : `No Top ${BADGE_TOP} Trending or Ranking medal yet. Reach the Top ${BADGE_TOP} in Trending (24h/7d) or Rankings — overall or within ${esc(r.language)} — and your dynamic achievement medal will unlock here automatically.`
   }</p>
   <div class="badge-overview-links"><a href="#trending">Explore Trending →</a><a href="#rankings">View Rankings →</a></div>
 </section>`;
     result.innerHTML = `<div class="panel box badge-repo-bar">
-  <div class="badge-repo-id">${avatar(r)}<div><a href="#repo/${r.name}"><strong>${esc(r.name)}</strong></a><small>${esc(r.language)} · ☆ ${fmt(r.stars)}${r.fork ? " · Fork" : ""} · ${statusText}</small></div></div>
+  <div class="badge-repo-id"><span class="badge-avatar">${avatar(r)}</span><div><a href="#repo/${r.name}"><strong>${esc(r.name)}</strong></a><small>${esc(r.language)} · ☆ ${fmt(r.stars)}${r.fork ? " · Fork" : ""} · ${statusText}</small></div></div>
   <a class="badge-repo-link" href="#repo/${r.name}">Full history &amp; stats →</a>
 </div>
-<section class="panel box badge-workbench-card">
-  <div class="row">
-    <h2>License status badge</h2>
-    <div class="segments" role="group" aria-label="License badge format">
-      <button type="button" data-license-format="markdown" aria-pressed="${licenseFormat === "markdown"}" class="${licenseFormat === "markdown" ? "chosen" : ""}">Markdown</button>
-      <button type="button" data-license-format="html" aria-pressed="${licenseFormat === "html"}" class="${licenseFormat === "html" ? "chosen" : ""}">HTML</button>
-    </div>
-  </div>
-  <div class="badge-license-stage"><img src="badges/${r.id}.svg" alt="MITNC ${verified ? "verified" : "inactive"}" width="118" height="22"></div>
-  <div class="row"><h3>Embed code</h3><button type="button" id="copy-license">Copy</button></div>
-  <pre id="license-code"></pre>
-</section>
+${renderLicensePlateSection(r, licenseState.theme, licenseState.format, true)}
 ${achievementsHtml}`;
-    const syncLicense = () => {
-      result.querySelectorAll("[data-license-format]").forEach((b) => {
-        const on = b.dataset.licenseFormat === licenseFormat;
-        b.classList.toggle("chosen", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
-      $("#license-code").textContent = licenseBadgeCode(r, licenseFormat);
-      $("#copy-license").textContent = "Copy";
-    };
-    syncLicense();
-    result.onclick = async (e) => {
-      const fmtBtn = e.target.closest("[data-license-format]");
-      if (fmtBtn) {
-        licenseFormat = fmtBtn.dataset.licenseFormat;
-        syncLicense();
-        return;
-      }
-      if (e.target.closest("#copy-license")) {
-        try {
-          await navigator.clipboard.writeText($("#license-code").textContent);
-          const btn = $("#copy-license");
-          if (btn) btn.textContent = "Copied";
-        } catch {
-          const btn = $("#copy-license");
-          if (btn) btn.textContent = "Select code below";
-        }
-        return;
-      }
-      const copyBtn = e.target.closest("[data-copy-slot]");
-      if (copyBtn) {
-        const ach = repoAchievements(r).find(
-          (a) => a.slot === copyBtn.dataset.copySlot,
-        );
-        if (!ach) return;
-        try {
-          await navigator.clipboard.writeText(
-            badgeEmbedCode(r, ach, "system", "html"),
-          );
-          if (copyBtn.isConnected) {
-            copyBtn.textContent = "Copied";
-            setTimeout(() => {
-              if (copyBtn.isConnected) copyBtn.textContent = "Copy embed";
-            }, 1800);
-          }
-        } catch {
-          openBadgeDialog(r, ach);
-        }
-      }
-    };
+    bindBadgeWorkbench(result, r, licenseState);
   }
   function update(raw, pushUrl = false) {
     result.onclick = null;

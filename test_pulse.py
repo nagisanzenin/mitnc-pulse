@@ -201,9 +201,11 @@ class Tests(unittest.TestCase):
         from metrics import LABELS, svg
 
         for key in LABELS:
-            for n in (0, 1234567):
-                image = ET.fromstring(svg(key, n))
-                self.assertIn(f"{n:,}", image.attrib["aria-label"])
+            for theme in ("dark", "light"):
+                for n in (0, 6162, 1234567):
+                    image = ET.fromstring(svg(key, n, theme=theme))
+                    self.assertIn(f"{n:,}", image.attrib["aria-label"])
+                    self.assertEqual(image.attrib["height"], "24")
 
     def test_analytics_beacon(self):
         html = (DATA.parent.parent / "index.html").read_text()
@@ -475,7 +477,7 @@ class Tests(unittest.TestCase):
     def test_trending_badge_rendering(self):
         import xml.etree.ElementTree as ET
 
-        from badges import PERIODS, THEMES, render_badge
+        from badges import PERIODS, THEMES, render_badge, render_license_badge
 
         for kind, (_, suffix, _) in PERIODS.items():
             for rank in (1, 2, 3, 20):
@@ -485,11 +487,18 @@ class Tests(unittest.TestCase):
                         node = ET.fromstring(raw)
                         self.assertEqual(node.attrib["width"], "250")
                         self.assertEqual(node.attrib["height"], "55")
-                        self.assertIn(f"#{rank} {suffix}", raw)
+                        self.assertEqual(node.attrib["viewBox"], "0 0 250 55")
+                        self.assertIn(f"#{rank} {suffix}", node.attrib["aria-label"])
                         if lang and lang != "Other":
                             self.assertIn(lang.replace("&", "&amp;"), raw)
                         else:
                             self.assertNotIn(" · Other", raw)
+
+        for status in ("verified", "stale", "inactive"):
+            for theme in THEMES:
+                lic = ET.fromstring(render_license_badge(status, theme=theme))
+                self.assertEqual(lic.attrib["height"], "24")
+                self.assertEqual(lic.attrib["aria-label"], f"MITNC {status}")
 
         inactive = ET.fromstring(
             render_badge("daily", 1, language="Python", theme="dark", active=False)
@@ -625,10 +634,10 @@ class Tests(unittest.TestCase):
             dark = out / "101" / "daily-lang-dark.svg"
             departed = out / "105" / "daily.svg"
             self.assertTrue(light.exists() and dark.exists() and departed.exists())
-            self.assertIn("#1 Repository Of The Day", light.read_text())
+            self.assertIn("#1 Repository of the Day", light.read_text())
             self.assertIn("Python", light.read_text())
             ET.fromstring(dark.read_text())
-            self.assertIn("No Longer On MITNC", departed.read_text())
+            self.assertIn("No Longer on MITNC", departed.read_text())
 
     def test_achievement_persistence_across_refresh(self):
         from pathlib import Path
@@ -743,9 +752,9 @@ class Tests(unittest.TestCase):
             left_svg = badges_dir / "202" / "daily.svg"
             left_dark_svg = badges_dir / "202" / "daily-dark.svg"
             self.assertTrue(stayed_svg.exists() and left_svg.exists() and left_dark_svg.exists())
-            self.assertIn("#1 Repository Of The Day", stayed_svg.read_text())
-            self.assertIn("No Longer On MITNC", left_svg.read_text())
-            self.assertIn("No Longer On MITNC", left_dark_svg.read_text())
+            self.assertIn("#1 Repository of the Day", stayed_svg.read_text())
+            self.assertIn("No Longer on MITNC", left_svg.read_text())
+            self.assertIn("No Longer on MITNC", left_dark_svg.read_text())
 
     def test_top_25_tie_breaker_and_snapshot_badges(self):
         import subprocess

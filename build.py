@@ -6,7 +6,7 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from badges import publish_trending_badges
+from badges import publish_trending_badges, render_license_badge
 from metrics import publish
 from update import DATA
 
@@ -33,21 +33,21 @@ def build():
     field(channel, "link", "https://mitncpulse.dev/")
     field(channel, "description", "Observed license changes on GitHub")
     events = []
+    license_cache = {
+        (status, theme): render_license_badge(status, theme=theme)
+        for status in ("verified", "stale", "inactive")
+        for theme in ("dark", "light")
+    }
+    badge_dir = Path("docs/badges")
+    badge_dir.mkdir(exist_ok=True)
     for r in rows:
         if not r["fork"]:
             events.extend((e, r["name"]) for e in r["events"])
-        label, color = (
-            ("verified", "#07835e")
-            if r["license"] == "MITNC"
-            else ("inactive", "#606977")
-        )
+        label = "verified" if r["license"] == "MITNC" else "inactive"
         if r.get("stale"):
-            label, color = "stale", "#9b6508"
-        badge = Path(f"docs/badges/{r['id']}.svg")
-        badge.parent.mkdir(exist_ok=True)
-        badge.write_text(
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="118" height="22" role="img" aria-label="MITNC {label}"><rect width="118" height="22" rx="4" fill="#202632"/><path fill="{color}" d="M55 0H114Q118 0 118 4V18Q118 22 114 22H55Z"/><g font-family="Verdana,sans-serif" font-size="11" fill="white" text-anchor="middle"><text x="28" y="15">MITNC</text><text x="86" y="15">{label}</text></g></svg>'
-        )
+            label = "stale"
+        (badge_dir / f"{r['id']}.svg").write_text(license_cache[(label, "dark")])
+        (badge_dir / f"{r['id']}-light.svg").write_text(license_cache[(label, "light")])
     for e, name in sorted(events, key=lambda pair: pair[0]["seen"], reverse=True)[:100]:
         item = ET.SubElement(channel, "item")
         link = f"https://github.com/{name}/commit/{e['sha']}"

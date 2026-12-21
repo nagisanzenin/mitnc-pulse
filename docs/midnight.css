@@ -572,10 +572,10 @@ h2 {
 .flow a:hover text {
   text-decoration: underline;
 }
-body:has(.intro, .about) main.wrap {
+body:has(.intro, .about, .repo-hero) main.wrap {
   position: relative;
 }
-body:has(.intro, .about) main:before {
+body:has(.intro, .about, .repo-hero) main:before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
