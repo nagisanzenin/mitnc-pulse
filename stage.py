@@ -8,7 +8,7 @@ def stage(source, target):
     shutil.copytree(source, target, dirs_exist_ok=True)
     index = target / "index.html"
     html = index.read_text()
-    for name in ("app.js", "style.css", "night.js", "night.css"):
+    for name in ("app.js", "style.css", "night.js", "night.css", "midnight.css"):
         original = target / name
         version = hashlib.sha256(original.read_bytes()).hexdigest()[:16]
         asset = original.with_stem(f"{original.stem}-{version}")

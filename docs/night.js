@@ -19,7 +19,21 @@
   panel.className = "player";
   panel.hidden = true;
   panel.setAttribute("aria-label", "Soundtrack");
-  panel.innerHTML = `<div class="video"></div><div class="radio-info"><small>Night radio // OST Station</small><strong>The Rebel Path · Cello</strong><div class="row"><button class="amb" aria-pressed="false">Rain audio +</button><button class="stop">Sound off ×</button></div><a href="https://youtu.be/AGsjA1pXajk" target="_blank" rel="noopener">Open YouTube ↗</a><span class="radio-note" role="status"></span></div>`;
+  panel.innerHTML = `
+    <div class="video"></div>
+    <div class="radio-info">
+      <div class="radio-topline">
+        <small>${icon("M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4")} Night radio</small>
+        <a href="https://youtu.be/AGsjA1pXajk" target="_blank" rel="noopener" aria-label="Open The Rebel Path on YouTube">YouTube ↗</a>
+      </div>
+      <strong>The Rebel Path <span>· Cello</span></strong>
+      <div class="radio-controls">
+        <button class="amb" aria-pressed="false">${icon("M5 3 2 9m11-6L9 12m12-9-3 6M6 15l-3 6m12-6-3 6m10-9-3 6")} Rain audio</button>
+        <button class="sync-light" aria-pressed="false">${icon("M2 12h5l3-8 4 16 3-8h5")} Light sync</button>
+        <button class="stop">${icon("M3 9h4l5-4v14l-5-4H3Z M16 10l5 5m0-5-5 5")} Sound off</button>
+      </div>
+      <span class="radio-note" role="status"></span>
+    </div>`;
   document.querySelector("#hero-slot").after(panel);
   const note = panel.querySelector(".radio-note");
   const stopButton = document.querySelector("#audio-stop");
@@ -40,7 +54,7 @@
       sky
         .querySelector(".art")
         .animate(
-          [{ transform: "scale(1.11)" }, { transform: "scale(1.035)" }],
+          [{ transform: "scale(1.05)" }, { transform: "scale(1.014)" }],
           { duration: 720, easing: "cubic-bezier(.2,.65,.25,1)" },
         );
       document.querySelector("#main").animate(
@@ -58,7 +72,6 @@
   function silence() {
     audio?.close();
     audio = null;
-    amb.textContent = "Rain audio +";
     amb.setAttribute("aria-pressed", "false");
   }
   amb.onclick = () => {
@@ -81,20 +94,51 @@
     g.gain.linearRampToValueAtTime(0.32, audio.currentTime + 1.2);
     noise.connect(g).connect(audio.destination);
     noise.start();
-    amb.textContent = "Rain audio −";
     amb.setAttribute("aria-pressed", "true");
   };
   const root = document.documentElement;
   let player;
-  const toggle = document.createElement("button");
-  toggle.className = "sync-light";
-  toggle.textContent = "Light sync";
+  const toggle = panel.querySelector(".sync-light");
   toggle.setAttribute("aria-pressed", String(!reduced.matches));
   toggle.title = "Pulse with the playback clock";
-  amb.after(toggle);
   // Keep music timing local. Animate cached layers instead of invalidating
   // inherited styles on every element with each audio frame.
   const period = 60000 / 90;
+  // One double beat in the numeral itself. A faint rim trails the first peak.
+  // Only transform and opacity vary. The text shadows stay on cached layers.
+  function numberPulse(cycle) {
+    const number = sky.querySelector("h1 b");
+    const pulse = (property, values) =>
+      [0, 0.095, 0.21, 0.32, 0.55, 1].map((offset, i) => ({
+        offset,
+        [property]: values[i],
+        easing: "ease-in-out",
+      }));
+    cycle(
+      number,
+      pulse(
+        "transform",
+        [1, 1.009, 1, 1.004, 1, 1].map((n) => "scale(" + n + ")"),
+      ),
+      1,
+    );
+    cycle(
+      number.querySelector(".incandescence"),
+      pulse("opacity", [0, 0.36, 0.065, 0.18, 0.025, 0]),
+      1,
+    );
+    cycle(
+      number.querySelector(".afterglow"),
+      [
+        { offset: 0, opacity: 0, transform: "scale(1)" },
+        { offset: 0.11, opacity: 0.23, transform: "scale(1.009)" },
+        { offset: 0.4, opacity: 0.065, transform: "scale(1.025)" },
+        { offset: 0.82, opacity: 0, transform: "scale(1.04)" },
+        { offset: 1, opacity: 0, transform: "scale(1.04)" },
+      ],
+      1,
+    );
+  }
   function stopEffects() {
     for (const effect of beatEffects) effect.cancel();
     beatEffects = [];
@@ -106,6 +150,8 @@
     }
     const time = player.getCurrentTime() * 1000;
     const speed = player.getPlaybackRate() || 1;
+    // Replace the finite entry response when music becomes available.
+    if (beatEffects[0]?.effect.getTiming().iterations === 1) stopEffects();
     if (!beatEffects.length) {
       const cycle = (node, keyframes, beats) => {
         const anim = node.animate(keyframes, {
@@ -116,15 +162,7 @@
         anim.playbackRate = speed;
         beatEffects.push(anim);
       };
-      cycle(
-        sky.querySelector("h1 b"),
-        [0, 0.095, 0.21, 0.32, 0.55, 1].map((offset, i) => ({
-          offset,
-          transform: "scale(" + [1, 1.009, 1, 1.004, 1, 1][i] + ")",
-          easing: "ease-in-out",
-        })),
-        1,
-      );
+      numberPulse(cycle);
       cycle(
         sky.querySelector(".signal"),
         [{ opacity: 1 }, { opacity: 0.75 }, { opacity: 1 }],
@@ -266,7 +304,7 @@
         },
         onError(e) {
           if (e.target === player)
-            blocked("Playback unavailable. Try the YouTube link.");
+            blocked("Playback unavailable. Open on YouTube.");
         },
       },
     });
@@ -275,6 +313,16 @@
   function music() {
     if (!panel.hidden) return;
     chooseEntry("sound");
+    // One visual response while the embedded player connects.
+    if (
+      !paused &&
+      !reduced.matches &&
+      toggle.getAttribute("aria-pressed") === "true"
+    ) {
+      numberPulse((node, keyframes, beats) => {
+        beatEffects.push(node.animate(keyframes, { duration: period * beats }));
+      });
+    }
     panel.hidden = false;
     stopButton.hidden = false;
     note.textContent = "Connecting…";
@@ -288,7 +336,7 @@
       script.src = "https://www.youtube.com/iframe_api";
       script.id = "yt-api";
       script.onerror = () => {
-        blocked("Playback unavailable. Try the YouTube link.");
+        blocked("Playback unavailable. Open on YouTube.");
         script.remove();
       };
       document.head.append(script);
@@ -415,7 +463,7 @@
           node.classList.remove("counting");
           node.classList.add("settled");
         };
-        if (paused || reduced.matches) return;
+        if (paused || reduced.matches || node.closest("[data-refresh]")) return;
         node.classList.add("counting");
         node.dataset.count = prefix + "0";
         prepare(node, () => {
@@ -471,37 +519,46 @@
     );
     sky.insertAdjacentHTML(
       "beforeend",
-      `<div class="deck" role="group" aria-label="Scene controls"><button class="music">${play} Enter with sound</button><button class="silent">Enter silently ↓</button><button class="toggle"></button></div>`,
+      `<div class="deck" role="group" aria-label="Scene controls"><button class="music">${play} Enter with sound</button><button class="silent">Explore data ↓</button><button class="toggle"></button></div>`,
     );
     sky.querySelector(".silent").onclick = () => {
       chooseEntry("silent");
-      sky.querySelector(".music").focus({ preventScroll: true });
+      document.querySelector(".stats a").focus({ preventScroll: true });
+      document.querySelector(".stats").scrollIntoView({
+        behavior: paused || reduced.matches ? "instant" : "smooth",
+      });
     };
     const btn = sky.querySelector(".toggle");
+    sky.querySelector(".scene-info").append(btn);
+    sky.querySelector(".music").innerHTML =
+      '<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Enter with sound';
     function change() {
       btn.innerHTML =
         (paused ? play : pause) + (paused ? "Resume rain" : "Pause rain");
-      btn.title = paused ? "Resume motion" : "Pause motion";
+      btn.title = paused ? "Resume rain" : "Pause rain";
       btn.setAttribute("aria-label", btn.title);
       sync();
     }
     btn.onclick = () => {
       paused = !paused;
-      if (paused) for (const el of waiting.keys()) reveal(el);
+      if (paused) {
+        for (const el of waiting.keys()) reveal(el);
+      }
       root.classList.toggle("still", paused);
       change();
     };
     sky.querySelector(".music").onclick = music;
     const art = sky.querySelector(".art");
     sky.onpointermove = (e) => {
-      if (!visible || paused || e.pointerType !== "mouse") return;
+      if (!visible || paused || reduced.matches || e.pointerType !== "mouse")
+        return;
       cancelAnimationFrame(pointerFrame);
       pointerFrame = requestAnimationFrame(() => {
         const r = sky.getBoundingClientRect();
-        const dx = ((e.clientX - r.left) / r.width - 0.5) * 14;
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
         const dy = ((e.clientY - r.top) / r.height - 0.5) * 8;
         art.style.transform =
-          "translate3d(" + dx + "px," + dy + "px,0) scale(1.035)";
+          "translate3d(" + dx + "px," + dy + "px,0) scale(1.014)";
       });
     };
     sky.onpointerleave = () => {
@@ -526,7 +583,7 @@
   };
   document.addEventListener("pointermove", (e) => {
     const card = e.target.closest(".stat");
-    if (!card || paused) return;
+    if (!card) return;
     const r = card.getBoundingClientRect();
     card.style.setProperty("--x", e.clientX - r.left + "px");
     card.style.setProperty("--y", e.clientY - r.top + "px");
@@ -538,32 +595,5 @@
       card.style.removeProperty("--y");
     }
   });
-  const tip = document.createElement("div");
-  tip.className = "bar-tip";
-  tip.hidden = true;
-  document.body.append(tip);
-  function point(e) {
-    const link = e.target.closest("#plot a");
-    if (!link) return;
-    const r = link.getBoundingClientRect();
-    tip.textContent = link
-      .getAttribute("aria-label")
-      .replace("T", " · ")
-      .replace(" UTC,", " UTC  / ");
-    tip.hidden = false;
-    tip.style.left =
-      Math.max(
-        8,
-        Math.min(
-          innerWidth - tip.offsetWidth - 8,
-          r.left + r.width / 2 - tip.offsetWidth / 2,
-        ),
-      ) + "px";
-    tip.style.top = Math.max(4, r.top - 39) + "px";
-  }
-  for (const ev of ["pointerover", "focusin"])
-    document.addEventListener(ev, point);
-  for (const ev of ["pointerout", "focusout", "scroll", "change"])
-    document.addEventListener(ev, () => (tip.hidden = true), true);
   mount();
 })();

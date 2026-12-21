@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,17 +9,20 @@
       content="Follow verified MITNC license changes on public GitHub repositories. Explore the commits, migrations and new projects."
     />
     <link rel="icon" href="pulse.svg" />
-    <script>
-      (() => {
-        let theme = "dark";
-        try {
-          theme = localStorage.getItem("pulse-theme") || theme;
-        } catch {}
-        document.documentElement.dataset.theme = theme;
-      })();
-    </script>
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07090d" />
+    <link
+      rel="preload"
+      href="barlow.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="skyline.webp" as="image" />
+    <link rel="preload" href="assets/hirasaka.svg" as="image" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="night.css" />
+    <link rel="stylesheet" href="midnight.css" />
     <script defer src="night.js"></script>
     <link rel="alternate" type="application/rss+xml" href="feed.xml" />
     <script defer src="app.js"></script>
@@ -31,12 +34,41 @@
           ><img src="pulse.svg" alt="" width="34" height="34" />MITNC
           <span>Pulse</span></a
         >
-        <nav>
+        <nav aria-label="Main">
           <a href="#overview">Overview</a><a href="#live">Activity</a
           ><a href="#trending">Trending</a><a href="#rankings">Rankings</a
-          ><a href="#data">Data &amp; API</a><a href="#about">About MITNC</a>
+          ><button
+            id="overflow"
+            aria-label="More pages"
+            aria-expanded="false"
+            aria-controls="optional"
+          >
+            •••
+          </button>
+          <div id="optional">
+            <a href="#data">Data &amp; API</a><a href="#about">About MITNC</a>
+          </div>
         </nav>
         <div class="top-actions">
+          <a
+            class="github"
+            title="MITNC on GitHub"
+            aria-label="MITNC on GitHub"
+            href="https://github.com/the-shop/mitnc"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.24.7-3.92-1.36-3.92-1.36-.52-1.35-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.21 1.79 1.21 1.04 1.78 2.73 1.27 3.39.98.1-.76.4-1.27.74-1.56-2.59-.29-5.31-1.29-5.31-5.75 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.8 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.23 2.78.11 3.08.75.81 1.2 1.85 1.2 3.12 0 4.47-2.73 5.45-5.33 5.74.42.36.8 1.08.8 2.17v3.14c0 .31.22.67.8.56A11.6 11.6 0 0 0 12 .7Z"
+              /></svg
+          ></a>
           <button
             id="audio-stop"
             hidden
@@ -56,27 +88,9 @@
             >
               <path d="M3 9h4l5-4v14l-5-4H3Z M16 10l5 5m0-5-5 5" />
             </svg></button
-          ><button id="theme" aria-label="Toggle theme">
-            <svg
-              width="19"
-              height="19"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
-              <g class="sun">
-                <circle cx="12" cy="12" r="4" />
-                <path
-                  d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
-                />
-              </g>
-            </svg></button
-          ><button id="submit">＋ Submit repo</button>
+          ><button id="submit">
+            <span aria-hidden="true">＋</span> Submit repo
+          </button>
         </div>
       </div>
     </header>

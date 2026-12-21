@@ -4,7 +4,7 @@ const $ = (s) => document.querySelector(s),
   dialog = $("dialog");
 const gh = "https://github.com/",
   project = gh + "nagisanzenin/mitnc-pulse",
-  base = location.href.split("#")[0];
+  base = "https://mitncpulse.dev/";
 const fmt = (n) => n.toLocaleString("en-US"),
   date = (d) =>
     new Date(d).toLocaleString("en-GB", {
@@ -59,6 +59,30 @@ const status = () => {
     return `<a class="status late" href="https://github.com/nagisanzenin/mitnc-pulse/actions/workflows/pulse.yml" title="View workflow runs"><i class="dot"></i>${late ? "Delayed" : "Partial scan"} · Last search ${age(d)} ↗</a>`;
   return `<a class="status" href="${project}/actions/workflows/pulse.yml" title="${date(d)}"><i class="dot"></i>Last search ${age(d)} ↗</a>`;
 };
+const overflowButton = $("#overflow");
+function closePages() {
+  overflowButton.setAttribute("aria-expanded", "false");
+}
+overflowButton.onclick = () =>
+  overflowButton.setAttribute(
+    "aria-expanded",
+    overflowButton.getAttribute("aria-expanded") !== "true",
+  );
+document.addEventListener("click", (e) => {
+  if (e.target !== overflowButton) closePages();
+});
+document.addEventListener("focusin", (e) => {
+  if (!e.target.closest("nav")) closePages();
+});
+document.addEventListener("keydown", (e) => {
+  if (
+    e.key === "Escape" &&
+    overflowButton.getAttribute("aria-expanded") === "true"
+  ) {
+    closePages();
+    overflowButton.focus();
+  }
+});
 function intro(title, desc) {
   return `<div class="row intro"><div><h1>${title}</h1><p>${desc}</p></div>${status()}</div>`;
 }
@@ -66,7 +90,7 @@ function chart() {
   const hours = Number($("#period").value),
     step = hours === 24 ? 3600000 : 86400000;
   const n = hours === 24 ? 24 : hours / 24,
-    end = Math.floor(Date.parse(data.updated) / step) * step;
+    end = Date.parse(data.updated) + 1 - step;
   const groups = Array.from({ length: n }, (_, i) => ({
     t: end - (n - 1 - i) * step,
     v: {},
@@ -78,34 +102,98 @@ function chart() {
     g.v[e.type] = (g.v[e.type] || 0) + 1;
     g.total++;
   }
-  const max = Math.ceil(Math.max(1, ...groups.map((g) => g.total)) / 4) * 4;
+  const peak = groups.reduce((a, b) => (a.total > b.total ? a : b));
+  const total = groups.reduce((sum, g) => sum + g.total, 0);
+  const max = Math.ceil(Math.max(1, peak.total) / 4) * 4;
+  const w = 568 / n;
+  const time = (g) => {
+    const d = new Date(g.t).toISOString();
+    return (hours === 24 ? d.slice(11, 16) : d.slice(5, 10)) + " UTC";
+  };
+  const keys = ["Migrated", "Born", "Added", "Unknown"];
+  const readout = (g) =>
+    `<span>${g === peak ? "Peak · " : ""}${time(g)}</span><strong>${fmt(g.total)} events</strong>`;
   let svg = "";
   for (let i = 0; i <= 4; i++) {
-    const y = 164 - i * 38;
-    svg += `<path stroke="#e2e9e6" d="M38 ${y}H608"/><text x="31" text-anchor="end" y="${y + 4}">${(max * i) / 4}</text>`;
+    const y = 164 - 38 * i;
+    svg += `<path class="gridline" d="M40 ${y}H608"/><text x="31" text-anchor="end" y="${y + 4}">${fmt((max * i) / 4)}</text>`;
   }
-  const w = 570 / n;
   groups.forEach((g, i) => {
-    let y = 164,
-      x = 38 + i * w;
-    const d = new Date(g.t).toISOString(),
-      tick = hours === 24 ? d.slice(11, 13) + "h" : d.slice(5, 10);
-    svg += `<g>${g.total ? `<a href="#live?from=${g.t}&amp;step=${step}" aria-label="${d.slice(0, 13)} UTC, ${g.total} adoptions">` : ""}<title>${d.slice(0, 13)} UTC · ${g.total} adoptions</title>`;
-    svg += `<g class="stack" style="--lag:${Math.round((360 * i) / n)}ms">`;
-    for (const k of ["Migrated", "Born", "Added", "Unknown"]) {
-      const h = ((g.v[k] || 0) * 152) / max;
-      y -= h;
-      if (h)
-        svg += `<rect class="${k.toLowerCase()}-bar" x="${x + w * 0.15}" y="${y}" width="${w * 0.7}" height="${h}" rx="2" fill="${colors[k]}"/>`;
-    }
-    svg += "</g>";
-    if (i % Math.ceil(n / 6) === 0)
-      svg += `<text x="${x + w * 0.5}" y="186" text-anchor="middle">${tick}</text>`;
-    svg += g.total ? "</a></g>" : "</g>";
+    const x = 40 + i * w;
+    const t = new Date(g.t).toISOString();
+    const tick = hours === 24 ? t.slice(11, 16) : t.slice(5, 10);
+    let y = 164;
+    const stack = keys
+      .map((k) => {
+        const h = ((g.v[k] || 0) * 152) / max;
+        y -= h;
+        return h
+          ? `<rect x="${x + w * 0.18}" width="${w * 0.64}" y="${y}" height="${h}" fill="${k === "Migrated" ? "url(#aqua)" : colors[k]}"/>`
+          : "";
+      })
+      .join("");
+    const mark = `<rect class="cursor" x="${x}" y="3" width="${w}" height="165"/><g class="stack" style="--lag:${Math.round((i * 280) / n)}ms">${stack}<rect x="${x + w * 0.18}" y="${y - 1}" width="${w * 0.64}" height="1.5" fill="${g === peak ? "var(--gold)" : "#c4fbff"}"/></g>`;
+    svg += g.total
+      ? `<a data-column="${i}" href="#live?from=${g.t}&amp;step=${step}" aria-label="${t.slice(0, 19)} UTC, ${g.total} events">${mark}</a>`
+      : `<g data-column="${i}">${mark}</g>`;
+    if (i % Math.ceil(n / 6) === 0 || n === 7)
+      svg += `<text x="${x + w * 0.5}" y="187" text-anchor="middle">${tick}</text>`;
   });
-  const total = groups.reduce((s, g) => s + g.total, 0);
+  $("#period")
+    .querySelectorAll("button")
+    .forEach((b) => b.setAttribute("aria-pressed", Number(b.value) === hours));
   $("#plot").innerHTML =
-    `<div class="plot-total"><b>${fmt(total)}</b> adoption events</div><svg role="group" aria-label="${total} adoption events over ${hours} hours UTC" viewBox="0 0 620 194"><defs><linearGradient id="aqua" x2="0%" y2="100%"><stop stop-color="#5effff"/><stop offset="1" stop-color="#13959f"/></linearGradient></defs>${svg}</svg>`;
+    `<div class="readout"><span>${fmt(total)} events</span><div>${readout(peak)}</div></div>
+  <svg role="group" aria-label="Adoption events by UTC ${hours === 24 ? "hour" : "day"}" viewBox="0 0 620 198"><defs><linearGradient id="aqua" x2="0%" y2="100%"><stop stop-color="#67f1ee"/><stop offset="1" stop-color="#19888f"/></linearGradient></defs>${svg}</svg>`;
+  const info = $(".readout div");
+  const legend = [...document.querySelectorAll(".legend a")];
+  function inspect(group) {
+    info.innerHTML = readout(group || peak);
+    legend.forEach((a, i) => {
+      const kind = keys[i];
+      a.querySelector("output").textContent = group
+        ? fmt(group.v[kind] || 0)
+        : "";
+      a.href = group
+        ? `#live?kind=${kind}&from=${group.t}&step=${step}`
+        : `#live?kind=${kind}&from=${groups[0].t}&step=${n * step}`;
+    });
+  }
+  inspect(null);
+  for (const col of $("#plot").querySelectorAll("[data-column]")) {
+    col.onpointerenter = col.onfocus = () => {
+      inspect(groups[+col.dataset.column]);
+    };
+    col.onpointerleave = col.onblur = () => {
+      inspect(null);
+    };
+  }
+}
+function flow(migrated) {
+  const pairs = sorted(count(migrated, (r) => r.last.previous));
+  if (!pairs.length) return "<p>No migrations yet.</p>";
+  const total = migrated.length;
+  const h = Math.max(246, pairs.length * 51);
+  const palette = ["#54e6e2", "#94aaff", "#fe826f", "#ffc38a", "#d5ddff"];
+  let dest = h * 0.21;
+  const bands = pairs
+    .map(([name, n], i) => {
+      const col = palette[i % palette.length];
+      const y = ((i + 0.5) * h) / pairs.length;
+      const dy = (n / total) * h * 0.58;
+      const sy = Math.min(18, Math.max(2, dy / 2));
+      const start = dest;
+      dest += dy;
+      const route = filterLink("prev", name, "migrations");
+      return `<defs><linearGradient id="band${i}"><stop stop-color="${col}" stop-opacity=".82"/><stop offset=".55" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="#fff34d" stop-opacity=".73"/></linearGradient></defs>
+    <a href="${route}" aria-label="${esc(name)}, ${n} migrations"><rect x="0" width="171" y="${y - 22}" height="44" fill="transparent"/>
+      <text x="0" y="${y + 6}">${esc(name)}</text><text x="153" text-anchor="end" y="${y + 6}" style="fill:${col}">${fmt(n)}</text>
+      <path fill="url(#band${i})" d="M172 ${y - sy} C250 ${y - sy} 257 ${start} 340 ${start} v${dy} C257 ${dest} 250 ${y + sy} 172 ${y + sy}Z"/>
+      <rect fill="${col}" x="168" width="4" y="${y - sy}" height="${2 * sy}"/></a>`;
+    })
+    .join("");
+  return `<p>Active repositories by previous license</p><svg class="flow" viewBox="0 0 430 ${h}" role="group" aria-label="Migrations by license">${bands}
+    <a href="#migrations"><rect x="340" y="${h * 0.21}" width="4" height="${h * 0.58}" fill="var(--gold)"/><text class="sink" x="361" y="${h * 0.5 - 5}">MITNC</text><text x="361" y="${h * 0.5 + 20}">${fmt(total)}</text></a></svg>`;
 }
 function bars(pairs, key = "prev") {
   const max = pairs[0]?.[1] || 1;
@@ -118,7 +206,7 @@ function bars(pairs, key = "prev") {
       .join("") || "<p>No results yet.</p>"
   );
 }
-function overview() {
+function overview(refresh = false, period = "24") {
   const migrated = active.filter((r) => r.last.type === "Migrated");
   const totalStars = active.reduce((sum, r) => sum + r.stars, 0);
   const stats = [
@@ -137,24 +225,51 @@ function overview() {
       "rankings?by=owners",
     ],
   ];
-  $("#hero-slot").innerHTML = `<section class="sky">
-    <div class="signal">GitHub // License tracker</div>
-    <h1><a href="#active"><b>${fmt(active.length)}</b>Repositories on <em>MITNC</em> →</a></h1>
-    <div class="telemetry">${status()}<a href="#about">About MITNC</a><a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">MITNC on GitHub ↗</a></div>
+  const lastDay = active.filter((r) => {
+    const elapsed = Date.parse(data.updated) - Date.parse(r.last.date);
+    return elapsed >= 0 && elapsed < 86400000;
+  }).length;
+  const icons = [
+    "M12 2 15 8.6 22.2 9.5 17 14.6 18.4 22 12 18.4 5.6 22 7 14.6 1.8 9.5 9 8.6Z",
+    "M3 7h17l-4.5-4.5M21 17H4l4.5 4.5",
+    "M12 1Q12 12 23 12Q12 12 12 23Q12 12 1 12Q12 12 12 1ZM19 1v6M16 4h6",
+    "M15 21v-2c0-6-13-6-13 0v2M12.5 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM16 3a4 4 0 0 1 0 8M17 15q5 .5 5 4v2",
+  ];
+  if (!refresh) {
+    $("#hero-slot").innerHTML = `<section class="sky">
+      <div class="signal">GitHub license tracker</div>
+      <h1><a href="#active"><b><span>${fmt(active.length)}</span><i aria-hidden="true" class="incandescence" data-value="${fmt(active.length)}"></i><i aria-hidden="true" class="afterglow" data-value="${fmt(active.length)}"></i></b>Repositories on <em>MITNC</em></a></h1>
+      <div class="telemetry"><a class="daily" href="#last-day"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12l5-5 3 3 6-7m-6 0h6v6"/></svg> <strong>+${fmt(lastDay)}</strong> in 24h</a>${status()}</div>
+      <div class="scene-info"></div>
     </section>`;
-  main.innerHTML = `<div class="stats">${stats.map(([title, v, note, to]) => `<a class="stat box" href="#${to}"><div class="row"><strong>${title}</strong><span class="icon">→</span></div><b>${fmt(v)}</b><small>${note}</small></a>`).join("")}</div>
- <div class="charts"><section class="box chart"><div class="row"><h2>Adoption activity</h2><select id="period" aria-label="Activity period"><option value="24">24 hours</option><option value="168">7 days</option><option value="720">30 days</option></select></div><div id="plot"></div>
+  } else {
+    const total = fmt(active.length);
+    $(".sky h1 b span").textContent = total;
+    for (const layer of document.querySelectorAll(".sky h1 b [data-value]"))
+      layer.dataset.value = total;
+    $(".daily strong").textContent = "+" + fmt(lastDay);
+  }
+  main.innerHTML = `<div class="stats" ${refresh ? "data-refresh" : ""}>${stats.map(([title, v, note, to], i) => `<a class="stat box" href="#${to}"><div class="row"><strong><svg viewBox="0 0 24 24" width="17" height="17" stroke-width="1.7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${icons[i]}"/></svg>${title}</strong><span class="icon" aria-hidden="true">↗</span></div><b>${fmt(v)}</b><small>${note}</small></a>`).join("")}</div>
+ <div class="charts"><section class="box chart"><div class="row"><h2>Adoption activity</h2><div id="period" role="group" aria-label="Activity period"><button value="24">24h</button><button value="168">7d</button><button value="720">30d</button></div></div><div id="plot"></div>
  <div class="legend">${Object.entries(colors)
    .slice(0, 4)
    .map(
      ([k, c]) =>
-       `<a href="#live?kind=${k}"><i class="dot" style="background:${c}"></i>${label(k)}</a>`,
+       `<a href="#live?kind=${k}"><i class="dot" style="background:${c}"></i>${label(k)}<output></output></a>`,
    )
-   .join("")} · UTC</div></section>
- <section class="box chart"><div class="row"><h2>Previous licenses</h2><a href="#migrations">View all →</a></div><small>Active migrations to MITNC</small>${bars(sorted(count(migrated, (r) => r.last.previous)).slice(0, 5))}</section></div>
- <div class="row section"><h2>Recently detected</h2><a href="#live">Full feed →</a></div>${table(events.slice(0, 10))}
+   .join("")}</div></section>
+ <section class="box chart movement"><div class="row"><h2>License migrations</h2><a href="#migrations">View all →</a></div>
+ ${flow(migrated)}</section></div>
+ <div class="row section recent"><h2>Recently detected</h2><svg class="trace" width="100" height="28" viewBox="0 0 100 28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M0 15H21L25 11L29 15H39L43 23L49 2L54 26L60 11L64 15H100"/></svg><a href="#live">Full feed →</a></div>${table(events.slice(0, 10))}
  <p class="section">Partial coverage · ${fmt(data.pending)} candidates queued · Forks excluded · <a href="#data">How we verify</a></p>`;
-  $("#period").onchange = chart;
+  document.querySelectorAll("#period button").forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        $("#period").value = btn.value;
+        chart();
+      }),
+  );
+  $("#period").value = period;
   chart();
 }
 function activity() {
@@ -166,11 +281,11 @@ function activity() {
     live &&
     from > 0 &&
     from < 8640000000000000 &&
-    [3600000, 86400000].includes(step);
+    [3600000, 86400000, 604800000, 2592000000].includes(step);
   const owner = args.get("owner");
   const activeOnly = ["active", "new", "migrations"].includes(page);
   const description = windowed
-    ? `Adoptions from ${new Date(from).toISOString().slice(0, 16).replace("T", " ")} UTC · ${step === 3600000 ? "1 hour" : "1 day"}`
+    ? `Adoptions from ${new Date(from).toISOString().slice(0, 19).replace("T", " ")} UTC · ${step === 3600000 ? "1 hour" : step === 86400000 ? "1 day" : step / 86400000 + " days"}`
     : owner
       ? "Active repositories owned by " + esc(owner)
       : live
@@ -462,6 +577,10 @@ function render() {
   )
     activity();
   else overview();
+  document.querySelectorAll("nav a").forEach((a) => {
+    if (a.classList.contains("active")) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
   window.scrollTo(0, 0);
 }
 function migrationMap() {
@@ -483,10 +602,10 @@ function migrationMap() {
       offset += height;
       const color = [
         "var(--migrated)",
-        "#8364c4",
-        "#4282c8",
-        "#cb8521",
-        "#528477",
+        "#94aaff",
+        "#fe826f",
+        "#ffc38a",
+        "#d5ddff",
       ][i % 5];
       return `<a href="${filterLink("prev", source, "migrations")}"><text x="6" y="${y + 5}" font-size="15">${esc(source)}</text>
   <text x="163" y="${y + 5}" text-anchor="end" font-weight="bold" font-size="15">${n}</text>
@@ -657,9 +776,7 @@ async function load(force = false) {
     if (first) render();
     else if (page === "overview") {
       const period = $("#period").value;
-      overview();
-      $("#period").value = period;
-      chart();
+      overview(true, period);
     } else if (refreshView) refreshView();
     else if (page === "rankings") rankings();
     else if (page === "trending") trending();
@@ -693,20 +810,6 @@ async function load(force = false) {
         "Snapshot " + new Date(data.updated).toLocaleTimeString();
   }
 }
-function setTheme(dark, save = false) {
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-  const el = $("#theme");
-  const title = dark ? "Switch to light mode" : "Switch to dark mode";
-  el.title = title;
-  el.setAttribute("aria-label", title);
-  if (save)
-    try {
-      localStorage.setItem("pulse-theme", dark ? "dark" : "light");
-    } catch {}
-}
-setTheme(document.documentElement.dataset.theme === "dark");
-$("#theme").onclick = () =>
-  setTheme(document.documentElement.dataset.theme !== "dark", true);
 function movers(hours) {
   const end = Date.parse(data.updated),
     start = end - hours * 3600000;
@@ -728,6 +831,31 @@ function movers(hours) {
         b.r.stars - a.r.stars ||
         a.r.name.localeCompare(b.r.name),
     );
+}
+function historyPlot(r, base, start) {
+  const end = Date.parse(r.starsChecked);
+  if (end <= start) return "";
+  const series = [
+    [start, base[1]],
+    ...r.starHistory
+      .map(([t, v]) => [Date.parse(t), v])
+      .filter(([t]) => t > start && t < end),
+    [end, r.stars],
+  ];
+  const values = series.map((p) => p[1]),
+    lo = Math.min(...values),
+    hi = Math.max(...values);
+  const points = series
+    .map(([t, v]) =>
+      [
+        2 + (98 * (t - start)) / (end - start),
+        25 - (21 * (v - lo)) / Math.max(1, hi - lo),
+      ]
+        .map((x) => x.toFixed(2))
+        .join(","),
+    )
+    .join(" ");
+  return `<svg class="spark" viewBox="0 0 104 30" aria-hidden="true"><polyline points="${points}" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="100" cy="${25 - (21 * (r.stars - lo)) / Math.max(1, hi - lo)}" r="2.7" fill="currentColor"/></svg>`;
 }
 function trending() {
   const week = params().get("window") === "7d";
@@ -770,7 +898,7 @@ function trending() {
  <td class="hide"><a href="${filterLink("lang", r.language, "active")}">${esc(r.language)}</a></td>
  <td class="wide"><small title="Baseline ${fmt(base[1])} stars · Sampled ${date(base[0])}">${date(start)}</small></td>
  <td><a class="stars" href="${gh + r.name}/stargazers">☆ ${fmt(r.stars)}</a></td>
- <td><a class="gain" href="#repo/${r.name}" title="${fmt(base[1])} → ${fmt(r.stars)} stars · Checked ${date(r.starsChecked)}">↗ +${fmt(gain)}</a></td></tr>`;
+ <td><a class="gain" href="#repo/${r.name}" title="${fmt(base[1])} → ${fmt(r.stars)} stars · Checked ${date(r.starsChecked)}">${historyPlot(r, base, start)}↗ +${fmt(gain)}</a></td></tr>`;
           })
           .join("")}</tbody></table></div>` +
         (filtered.length > limit ? '<button id="more">Load more</button>' : "")

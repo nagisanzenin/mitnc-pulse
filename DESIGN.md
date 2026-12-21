@@ -15,8 +15,8 @@ A reader should be able to move from a count to the projects behind it, then ope
 
 - Put the verified active count over the shadowed side of the skyline. Use acid yellow for the primary number and action, cyan for links and scan status. Keep illustration out of the tables.
 - Use locally hosted Barlow Condensed ExtraBold Italic for titles and headline numbers, monospace for short labels and system sans-serif for rows and controls.
-- Use a 4 px spacing scale. Keep content within 1,180 px and leave 16 px between panels. Use thin borders and a visible keyboard focus ring. Give each control enough space to be targeted independently.
-- Pair each state with text. Cyan means migrated, pink means born with MITNC, violet means added, gray means unknown and red means left. Reserve amber for delayed or incomplete scans.
+- Use a 4 px spacing scale. Keep content within 1,240 px and leave 20 px between panels. Use thin borders and a visible keyboard focus ring. Give each control enough space to be targeted independently.
+- Pair each state with text. Cyan means migrated, coral means born with MITNC, periwinkle means added, gray means unknown and red means left. Reserve amber for delayed or incomplete scans.
 
 ## Navigation and time
 
@@ -32,9 +32,11 @@ At 900 px and below, collapse ranking summaries so the ranking switch remains ea
 
 Before shipping, compare the counts on tiles, bars and filtered lists. Test a new snapshot arriving on an open filtered feed and test a future-dated commit. Check desktop and mobile layouts, keyboard focus, empty filters, delayed scans and recovery.
 
-## Color modes and incoming activity
+## Light, sound and incoming activity
 
-Default to dark mode and remember the reader’s choice. Use #08090D for the canvas, #111319 for panels and #ECEEF2 for text. Keep event labels readable without color.
+Use a dark theme throughout. Use #07090D for the canvas, #10151B for panels and #F3F6FA for text. Keep event labels readable without color.
+
+Keep the skyline and tower aligned in the same 3:1 frame. The hero number follows the playback clock with a double pulse and a fading gold rim. Keep playback opt-in and avoid extra sound effects. Stop the pulse when the hero is off screen, playback stops or the viewer disables Light sync. Honor reduced motion.
 
 On Activity and Overview, compare repository ID plus commit SHA with the previous snapshot. Animate only incoming events, then fade the highlight. Preserve the reader's current filters and loaded history. With reduced motion, announce the count without animating rows. Opening a page or sorting existing records never simulates activity.
 

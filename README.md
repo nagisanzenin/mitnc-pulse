@@ -91,4 +91,4 @@ The [active repository badge](https://mitncpulse.dev/badges/repositories.svg) re
 
 The collector refreshes up to 150 star counts per scan in three batches, prioritizing the 25 most starred projects and rotating the remaining slots by oldest measurement. In the API, `starsChecked` records the latest sample and `starHistory` stores timestamp/count pairs for the baseline and subsequent changes. No stargazer identities are stored.
 
-The theme follows the operating system until the reader saves a preference using the header button. The Activity feed highlights newly discovered events and honors reduced motion.
+Pulse uses a dark theme. Choose Enter with sound to load the inline player. Light sync follows the playback clock at an estimated 90 BPM. The Activity feed highlights newly discovered events and honors reduced motion.

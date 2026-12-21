@@ -19,15 +19,7 @@
   z-index: -1;
 }
 .sky .art {
-  background: url(skyline.webp) center 20% / cover;
-  transition: transform 0.38s ease-out;
   transform: scale(1.035);
-}
-.sky .veil {
-  background:
-    linear-gradient(90deg, #04070bc9, transparent 64%),
-    linear-gradient(0deg, #07090efc, transparent 33%),
-    repeating-linear-gradient(0deg, #0001 0 1px, transparent 1px 4px);
 }
 .sky canvas {
   position: absolute;
@@ -51,27 +43,15 @@
   );
   opacity: 0.5;
 }
-.sky h1 b {
-  line-height: 1.03;
-}
-.sky .deck {
-  position: absolute;
-  left: max(32px, 50% - 558px);
-  right: max(32px, 50% - 558px);
-  bottom: 18px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 .deck button,
 .player button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #090d14c9 !important;
-  border: 1px solid #ffffff40 !important;
-  color: #dae2e8 !important;
+  background: #090d14c9;
+  border: 1px solid #ffffff40;
+  color: #dae2e8;
   min-height: 38px;
   padding: 0 13px;
   letter-spacing: 1px;
@@ -80,106 +60,13 @@
 }
 .deck button:hover,
 .player button:hover {
-  border-color: #59f6ff !important;
-  color: #59f6ff !important;
+  border-color: #59f6ff;
+  color: #59f6ff;
 }
 .deck svg,
 .player svg {
   width: 16px;
   height: 16px;
-}
-[data-theme="dark"] body {
-  background:
-    radial-gradient(ellipse at 10% 45%, #00485729, transparent 36%),
-    radial-gradient(ellipse at 100% 50%, #320e4738, transparent 37%),
-    linear-gradient(#96e7ff06 1px, transparent 1px),
-    linear-gradient(90deg, #96e7ff06 1px, transparent 1px);
-  background-size:
-    auto,
-    auto,
-    44px 44px,
-    44px 44px;
-}
-[data-theme="dark"] .stat.box {
-  background:
-    radial-gradient(
-      220px circle at var(--x, -250px) var(--y, -250px),
-      #2ef6ff1a,
-      transparent
-    ),
-    #111319;
-}
-@media (max-width: 900px) {
-  .sky .art {
-    background-position: 70% top;
-  }
-  .sky .deck {
-    left: 18px;
-    right: 18px;
-  }
-  .deck button {
-    padding-inline: 8px;
-  }
-}
-@media (max-width: 700px) {
-  .sky {
-    padding: 33px 14px 96px;
-  }
-  .sky .art {
-    background-position: calc(100% + 216px - 22vw) top;
-  }
-  .sky .veil {
-    background:
-      linear-gradient(90deg, #04070bf0, #04070b9c 43%, transparent 76%),
-      linear-gradient(0deg, #07090efc, transparent 50%);
-  }
-  .sky .deck {
-    left: 14px;
-    right: 14px;
-    gap: 5px;
-    bottom: 13px;
-  }
-  .deck button {
-    font-size: 10px;
-    letter-spacing: 0;
-    gap: 4px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sky .art {
-    animation: none !important;
-    transition: none;
-  }
-}
-.sky h1 b {
-  transform-origin: 15% 55%;
-  text-shadow:
-    -3px 2px #d43553,
-    0 0 24px #fcee0a15;
-}
-[data-theme="dark"] .stats .stat:after {
-  box-shadow: 0 0 10px #4becff38;
-}
-[data-theme="dark"] .stats .stat:first-child:after {
-  box-shadow: 0 0 10px #fcee0a38;
-}
-.player .sync-light,
-.player .amb {
-  padding: 0 7px;
-  font-size: 10px;
-  letter-spacing: 0.4px;
-}
-.player .sync-light[aria-pressed="true"] {
-  color: #65faff !important;
-  border-color: #39ced7 !important;
-}
-.player .row:last-child {
-  flex-wrap: wrap;
-}
-.sky h1 a:hover b {
-  text-shadow:
-    -3px 2px #d43553,
-    0 0 24px #fcee0a40;
 }
 .stat.box,
 .deck button,
@@ -198,54 +85,6 @@ nav a,
     color 0.24s,
     box-shadow 0.24s;
 }
-.stat.box {
-  isolation: isolate;
-}
-.stat.box:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    180px circle at var(--x, -300px) var(--y, -300px),
-    #49e9f122,
-    transparent
-  );
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-.stat.box:is(:hover, :focus-visible):before {
-  opacity: 1;
-}
-#plot a {
-  transition:
-    opacity 0.2s,
-    filter 0.22s;
-}
-#plot:has(a:hover) a:not(:hover) {
-  opacity: 0.42;
-}
-#plot a:is(:hover, :focus-visible) {
-  filter: brightness(1.25);
-}
-.bar-tip {
-  position: fixed;
-  z-index: 10;
-  pointer-events: none;
-  background: #fcee0a;
-  color: #0a0a0a;
-  font: bold 11px var(--mono);
-  padding: 8px 10px;
-  box-shadow: 0 4px 16px #0004;
-}
-@keyframes extend {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
 @keyframes rise {
   from {
     transform: scaleY(0.01);
@@ -254,66 +93,14 @@ nav a,
     transform: scaleY(1);
   }
 }
-@keyframes ripple {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  44% {
-    transform: translateY(-0.075em);
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.still) .bar[data-enter="in"] div {
-    transform-origin: left;
-    animation: extend 0.8s cubic-bezier(0.2, 0.65, 0.22, 1)
-      calc(70ms * var(--i)) backwards;
-  }
   html:not(.still) #plot svg[data-enter="in"] .stack {
     transform-origin: 0 164px;
     animation: rise 0.55s cubic-bezier(0.23, 0.76, 0.25, 1) var(--lag) backwards;
   }
-  html:not(.still) .sky h1 a:is(:hover, :focus-visible) b.settled {
-    animation: ripple 0.42s ease-in-out;
-  }
-  html:not(.still) .deck button:is(:hover, :focus-visible) {
-    transform: translateY(-3px);
-  }
-  html:not(.still) .stat:is(:hover, :focus-visible) .icon {
-    transform: translateX(4px);
-    color: #fcee0a;
-  }
-  html:not(.still) .source:is(:hover, :focus-visible) {
-    transform: translateX(4px);
-  }
-  html:not(.still) .source:is(:hover, :focus-visible) .bar div {
-    filter: brightness(1.25);
-  }
-  html:not(.still) tr:hover .name img {
-    transform: scale(1.15);
-  }
   html:not(.still) tbody tr:hover {
     box-shadow: inset 2px 0 var(--green);
   }
-}
-.plot-total {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  color: var(--muted);
-  font: 11px var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-top: 12px;
-}
-.plot-total b {
-  font: var(--display);
-  font-size: 36px;
-  letter-spacing: 0;
-  color: var(--green);
-}
-[data-theme="dark"] .plot-total b {
-  color: #56f4fa;
 }
 :root .counting {
   position: relative;
@@ -330,319 +117,9 @@ nav a,
 .source b.counting::after {
   text-align: right;
 }
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.still) [data-enter="waiting"] :is(.stack, div) {
-    opacity: 0;
-  }
-  html:not(.still) b.settled {
-    animation: lock 0.32s ease-out;
-  }
-  @keyframes lock {
-    0% {
-      filter: brightness(1.42);
-      text-shadow: 0 0 14px currentColor;
-    }
-    100% {
-      filter: brightness(1);
-    }
-  }
-}
-/* Continue the skyline's reflected light into the instrument panels. */
-[data-theme="dark"] {
-  --ink: #f1f6f5;
-  --surface: #0c1419;
-  --line: #26373e;
-  --muted: #9bacb2;
-  --migrated: #42e3ea;
-  --added: #377ebc;
-  --born: #fcee0a;
-  --unknown: #9bafbd;
-  background: #050b10;
-}
-[data-theme="dark"] body {
-  isolation: isolate;
-}
-[data-theme="dark"] body:before {
-  content: "";
-  position: fixed;
-  inset: -12px;
-  pointer-events: none;
-  z-index: -2;
-  background:
-    linear-gradient(90deg, #020b12b0, #03090de8 32%, #050a10ea 70%, #05101ab8),
-    url(skyline.webp) 58% bottom/auto 142%;
-  filter: grayscale(1) blur(3px);
-  opacity: 0.7;
-}
-[data-theme="dark"] body:after {
-  content: "";
-  position: fixed;
-  inset: 0 -5%;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 4% 78%, #0caec529, transparent 47%),
-    radial-gradient(ellipse at 98% 28%, #eecc0d1c, transparent 44%);
-  opacity: 0.85;
-}
-[data-theme="dark"] header {
-  background: #080e12ed;
-}
-[data-theme="dark"] .Born {
-  background: #403c12;
-  color: #fff282;
-}
-[data-theme="dark"] .Added {
-  background: #112e47;
-  color: #95caff;
-}
-[data-theme="dark"] .sky {
-  border-bottom: none;
-}
-.sky .veil {
-  background-image:
-    linear-gradient(90deg, #04070bc9, transparent 64%),
-    linear-gradient(0deg, #050b10 0%, #050b10a6 12%, transparent 40%),
-    repeating-linear-gradient(0deg, #0001 0 1px, transparent 1px 4px);
-}
-.sky:after {
-  display: block;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #49e9f177 22%,
-    #49e9f144 72%,
-    transparent
-  );
-}
-.sky .deck {
-  bottom: 24px;
-}
-.deck .toggle {
-  border-color: transparent !important;
-  background: transparent !important;
-  backdrop-filter: none;
-  color: #b0bfc3 !important;
-  padding-left: 0;
-}
-[data-theme="dark"] .stats {
-  gap: 1px;
-  background: #23343a;
-  border-block: 1px solid #34464b;
-  margin-top: 0;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - 13px),
-    calc(100% - 13px) 100%,
-    0 100%
-  );
-}
-[data-theme="dark"] .stats .stat.box {
-  border: 0;
-  background: linear-gradient(110deg, #102029, #0c141b 80%);
-  padding: 20px 23px;
-  gap: 6px;
-  border-radius: 0;
-}
-[data-theme="dark"] .stats .stat:first-child {
-  background: linear-gradient(110deg, #252617, #11191a 85%);
-}
-[data-theme="dark"] .stats .stat:after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 30px;
-  background: var(--green);
-  transition: width 0.38s;
-}
-[data-theme="dark"] .stats .stat:first-child:after {
-  background: #fcee0a;
-}
-[data-theme="dark"] .stats .stat:is(:hover, :focus-visible):after {
-  width: 100%;
-}
-[data-theme="dark"] .stats .stat strong {
-  color: #bdcdd2;
-}
-[data-theme="dark"] .stats .stat .icon {
-  width: auto;
-  text-align: right;
-}
-[data-theme="dark"] .stats .stat small {
-  font-size: 12px;
-}
-[data-theme="dark"] .stats .stat.box:hover {
-  transform: none;
-}
-[data-theme="dark"]
-  :is(.chart.box, .panel.box, .table.box, .trend-summary.box) {
-  background: linear-gradient(140deg, #101e25f7, #091116f5 76%);
-  border-color: #33474f;
-}
-[data-theme="dark"] .chart h2:before,
-[data-theme="dark"] .section h2:before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 0.73em;
-  transform: skew(-18deg);
-  background: linear-gradient(
-    90deg,
-    #49e9f1 45%,
-    transparent 45% 70%,
-    #49e9f170 70%
-  );
-  margin-right: 10px;
-}
-[data-theme="dark"] .chart .source {
-  margin-top: 14px;
-}
-[data-theme="dark"] .chart .bar {
-  height: 6px;
-  background: #20333d;
-}
-[data-theme="dark"] .chart .bar div {
-  background: linear-gradient(90deg, #128591, #56f3f7);
-  border-right: 2px solid #bfffff;
-  box-shadow: 0 0 9px #45fff53b;
-}
-[data-theme="dark"] .chart .source:hover .bar div {
-  background: #fcee0a;
-}
-[data-theme="dark"] .source b {
-  font: 600 14px var(--mono);
-}
-[data-theme="dark"] .chart svg path {
-  stroke: #293c44;
-  stroke-dasharray: 3 5;
-}
-[data-theme="dark"] .chart .legend .dot {
-  border-radius: 0;
-  transform: skew(-15deg);
-  height: 9px;
-  width: 7px;
-}
-[data-theme="dark"] #plot .stack rect {
-  rx: 0.7;
-}
-[data-theme="dark"] #plot .stack rect.migrated-bar {
-  fill: url(#aqua);
-}
-[data-theme="dark"] .chart .legend {
-  font: 11px var(--mono);
-  gap: 13px;
-}
-[data-theme="dark"] .chart .legend a {
-  color: #d2dce2;
-}
-[data-theme="dark"] .chart select {
-  font: 12px var(--mono);
-}
-[data-theme="dark"] th {
-  background: #14242c;
-  font: 600 11px var(--mono);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-@media (max-width: 700px) {
-  [data-theme="dark"] .stats .stat.box {
-    padding: 14px 12px;
-    gap: 4px;
-  }
-  [data-theme="dark"] .chart .legend {
-    font-size: 10px;
-    gap: 9px;
-  }
-  .sky .veil {
-    background-image:
-      linear-gradient(90deg, #04070bf0, #04070b9c 43%, transparent 76%),
-      linear-gradient(0deg, #050b10, transparent 50%);
-  }
-  .sky .deck {
-    bottom: 12px;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.still) .status:not(.late) .dot {
-    animation: beacon 3s ease-out infinite;
-  }
-  @keyframes beacon {
-    0%,
-    22% {
-      box-shadow: 0 0 0 0 #6affff66;
-    }
-    80%,
-    100% {
-      box-shadow: 0 0 0 8px #6affff00;
-    }
-  }
-}
-/* The first visit stays scrollable. The player lives outside the refreshed dashboard. */
 #hero-slot:empty {
   display: none;
 }
-.sky.welcome {
-  min-height: clamp(440px, 72svh, 760px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.sky.welcome h1 b {
-  font-size: clamp(116px, 12.4vw, 210px);
-}
-.sky .telemetry {
-  flex-wrap: wrap;
-  gap: 10px 18px;
-}
-.sky .telemetry a[href="#about"] {
-  color: #66faff;
-}
-.sky .deck {
-  gap: 16px;
-}
-.sky .deck .music {
-  min-height: 46px;
-  padding: 0 20px;
-  background: #fcee0a !important;
-  color: #080a0a !important;
-  border: 0 !important;
-  font:
-    italic 800 19px Barlow,
-    sans-serif;
-  letter-spacing: 0.3px;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - 10px),
-    calc(100% - 10px) 100%,
-    0 100%
-  );
-}
-.sky .deck .music svg {
-  fill: currentColor;
-}
-.sky .deck .music:hover {
-  background: #76f8ff !important;
-}
-.sky .deck .silent {
-  background: transparent !important;
-  border-color: transparent !important;
-  color: #dae5e9 !important;
-}
-.sky .deck .silent:hover {
-  color: #65faff !important;
-}
-.sky .deck .toggle {
-  margin-left: auto;
-}
-.sky:not(.welcome) .silent,
 main:has(.player:not([hidden])) .music,
 #audio-stop[hidden],
 .player[hidden] {
@@ -656,57 +133,6 @@ main:has(.player:not([hidden])) .music,
   width: 32px;
   height: 34px;
   padding: 0;
-}
-.player {
-  display: grid;
-  grid-template-columns: minmax(300px, 356px) 1fr;
-  align-items: center;
-  gap: clamp(14px, 3vw, 46px);
-  padding: 16px 24px;
-  background: linear-gradient(105deg, #060d11, #0c1c23 80%, #10272c);
-  border-block: 1px solid #31505a;
-  color: #fff;
-}
-.player iframe {
-  display: block;
-  border: 0;
-  width: 100%;
-  height: 200px;
-  background: #070e11;
-}
-.radio-info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-}
-.radio-info strong {
-  font:
-    italic 800 clamp(24px, 3vw, 38px)/1 Barlow,
-    sans-serif;
-  text-transform: uppercase;
-}
-.radio-info small,
-.radio-info a,
-.radio-note {
-  font: 11px var(--mono);
-  color: #65faff;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.radio-note:empty {
-  display: none;
-}
-.radio-info .row {
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.radio-info button {
-  min-height: 32px;
-  padding: 0 10px;
-}
-.radio-info .stop {
-  color: #fcee0a !important;
 }
 main.wrap:not(:has(.sky)):has(.player:not([hidden])) {
   display: flex;
@@ -771,100 +197,6 @@ main:not(:has(.sky)) .player {
   }
   nav a {
     padding: 10px 0;
-  }
-}
-@media (max-width: 800px) {
-  .player {
-    grid-template-columns: 1fr;
-    padding: 12px;
-  }
-  .radio-info {
-    gap: 9px;
-  }
-  .radio-info strong {
-    font-size: 24px;
-  }
-  .radio-info button {
-    font-size: 10px;
-    padding: 0 7px;
-  }
-  .sky.welcome .art {
-    background-position: 70% top;
-  }
-  .sky .deck {
-    gap: 5px;
-  }
-  .sky .telemetry {
-    gap: 10px;
-  }
-}
-@media (max-width: 620px) {
-  .sky.welcome {
-    min-height: clamp(380px, 67svh, 560px);
-    justify-content: flex-end;
-    padding-bottom: 106px;
-  }
-  .sky.welcome .art {
-    background-position: 75% top;
-  }
-  .sky.welcome .veil {
-    background:
-      linear-gradient(90deg, #04070bcd, transparent 82%),
-      linear-gradient(0deg, #050b10 0%, #050b1077 48%, transparent 80%);
-  }
-  .sky.welcome h1 b {
-    font-size: clamp(90px, 24vw, 125px);
-  }
-  .sky .telemetry {
-    gap: 8px 12px;
-    font-size: 10px;
-  }
-  .sky .telemetry .status {
-    margin-right: 50%;
-  }
-  .sky .deck .music {
-    font-size: 16px;
-    min-height: 42px;
-    padding: 0 10px;
-  }
-  .sky .deck .silent {
-    padding: 0 4px;
-    font-size: 10px;
-  }
-  .sky .deck .toggle {
-    font-size: 0;
-    padding: 0 4px;
-    gap: 0;
-    min-width: 26px;
-  }
-  .sky .deck {
-    bottom: 20px;
-  }
-  nav {
-    gap: 6px;
-    overflow-x: auto;
-  }
-  nav a {
-    font-size: clamp(11px, 2.7vw, 13px);
-    white-space: nowrap;
-  }
-  .top:has(#audio-stop:not([hidden])) .brand {
-    font-size: 18px;
-  }
-}
-@media (max-width: 420px) {
-  nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0 8px;
-  }
-  nav a {
-    text-align: center;
-    padding: 6px 0;
-    font-size: 12px;
-  }
-  .top:has(#audio-stop:not([hidden])) .brand img {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

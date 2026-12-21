@@ -1,0 +1,1599 @@
+/* Midnight Rain */
+:root[data-theme="dark"] {
+  --void: #07090d;
+  --surface: #10151b;
+  --gold: #fff14f;
+  --green: #62e7e4;
+  --ink: #f3f6fa;
+  --muted: #adbbc7;
+  --line: #ffffff21;
+  --migrated: #57e3e5;
+  --added: #99a9ff;
+  --born: #ff816e;
+  --unknown: #a7b0c0;
+  --gutter: max(5.8vw, calc((100vw - 1240px) / 2));
+  --edge: polygon(
+    0 10px,
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%
+  );
+  background: var(--void);
+  color: var(--ink);
+  scrollbar-color: #394650 var(--void);
+}
+body {
+  isolation: isolate;
+  overflow-x: clip;
+}
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #07090df2, #07090dbf),
+    url(assets/horizon-veil.webp) center/cover;
+  z-index: -2;
+  pointer-events: none;
+}
+::selection {
+  background: #ffe643;
+  color: var(--void);
+}
+.wrap {
+  max-width: none;
+  padding-inline: var(--gutter);
+}
+:root[data-theme] header {
+  background: #080b0f;
+  border-color: #ffffff16;
+  position: relative;
+  z-index: 1;
+}
+.top {
+  min-height: 68px;
+}
+.brand {
+  font-size: 26px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+.brand img {
+  width: 30px;
+  height: 30px;
+}
+.brand:hover,
+nav a:hover,
+.stat:hover,
+.github:hover,
+.daily:hover {
+  text-decoration: none;
+}
+nav {
+  gap: clamp(12px, 2.25vw, 36px);
+}
+nav a {
+  font: 600 11px/1.2 var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 68px;
+  padding: 2px 0 0;
+  border-bottom-width: 2px;
+  white-space: nowrap;
+}
+[data-theme] nav a.active {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+nav a:hover {
+  color: var(--gold);
+}
+.github {
+  display: grid;
+  place-items: center;
+  color: #d5dce3;
+  width: 44px;
+  height: 44px;
+}
+.github:hover {
+  color: white;
+}
+[data-theme] #submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 39px;
+  background: var(--gold);
+  border: none;
+  color: #080a0e;
+  font: 700 12px var(--mono);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 0 16px;
+  clip-path: var(--edge);
+}
+#submit span {
+  font: 20px/1 system-ui;
+}
+[data-theme] #submit:hover {
+  background: #fff89f;
+}
+:root[data-theme] :focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+:root[data-theme] :is(#submit, .music):focus-visible {
+  outline-offset: -5px;
+  outline: 2px solid black;
+}
+.sky {
+  margin-inline: calc(-1 * var(--gutter));
+  position: relative;
+  padding: clamp(60px, 6vw, 110px) var(--gutter) clamp(110px, 10vw, 180px);
+  min-height: clamp(535px, 44vw, 765px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--void);
+}
+.sky .art {
+  background: url(skyline.webp) 50% 28% / cover no-repeat;
+}
+.sky .veil {
+  background:
+    linear-gradient(90deg, #05080ede 0%, #05080e90 29%, transparent 62%),
+    linear-gradient(
+      0deg,
+      var(--void) 0%,
+      #07090def 5%,
+      #07090d9c 14%,
+      transparent 46%
+    ),
+    linear-gradient(180deg, #07090d30, transparent 35%);
+}
+.sky .rain {
+  opacity: 0.78;
+}
+.sky .reflection {
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 39px;
+  height: 1px;
+  opacity: 0.8;
+}
+.signal {
+  display: flex;
+  align-items: center;
+  color: #b5efee;
+  font: 600 11px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+}
+.signal:before {
+  width: 28px;
+  height: 11px;
+  transform: skewX(-26deg);
+  margin: 0 13px 0 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--green) 0 4px,
+    transparent 4px 8px
+  );
+}
+.sky h1 {
+  margin: 12px 0 16px;
+  font-size: clamp(33px, 3.25vw, 55px);
+  letter-spacing: -0.01em;
+}
+.sky h1 b {
+  display: block;
+  font: var(--display);
+  font-size: clamp(125px, 12.5vw, 225px);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  margin: 0 0 7px -0.015em;
+  color: var(--gold);
+  text-shadow: 0 0 38px #ffe71422;
+  transform-origin: 17% 57%;
+  width: fit-content;
+}
+.sky h1 a:is(:hover, :focus-visible) b {
+  color: #fff994;
+  text-shadow: 0 0 34px #ffe7144d;
+}
+.sky em,
+[data-theme] .brand span {
+  color: var(--gold);
+}
+.sky .telemetry {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  font:
+    13px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    sans-serif;
+}
+.sky .daily,
+.sky .status {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+.sky .daily {
+  color: #ccf3f5;
+  font-size: 14px;
+}
+.daily strong,
+.daily svg {
+  color: var(--green);
+  font-weight: 700;
+}
+.daily:hover strong {
+  text-decoration: underline;
+}
+[data-theme] .sky .status {
+  border: none;
+  box-shadow: none;
+  padding: 0 0 0 15px;
+  border-left: 1px solid #ffffff4a;
+  background: none;
+  min-height: 16px;
+  color: #c1c9d2;
+}
+[data-theme] .sky .status.late {
+  color: #ffd7a7;
+}
+.sky .status .dot {
+  display: none;
+}
+.sky .deck {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 34px;
+  min-height: 48px;
+}
+:root .sky .deck button,
+:root .scene-info button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  min-height: 46px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font: 600 11px var(--mono);
+  color: #d6dee4;
+  background: transparent;
+  padding: 0;
+}
+:root .sky .deck .music {
+  background: var(--gold);
+  color: #0a0b0f;
+  clip-path: var(--edge);
+  padding: 0 21px;
+  letter-spacing: 0.3px;
+  font:
+    italic 800 18px/1 Barlow,
+    sans-serif;
+}
+:root .sky .deck .music:hover {
+  background: #fff99e;
+}
+.wave {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  height: 18px;
+}
+.wave i {
+  width: 2px;
+  background: currentColor;
+  height: 7px;
+}
+.wave i:nth-child(2) {
+  height: 15px;
+}
+.wave i:nth-child(3) {
+  height: 10px;
+}
+.wave i:nth-child(4) {
+  height: 17px;
+}
+.sky .deck .silent:hover,
+:root .scene-info button:hover {
+  color: var(--green);
+}
+.scene-info {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 59px;
+  display: flex;
+  align-items: center;
+}
+:root .scene-info button {
+  font-size: 10px;
+  letter-spacing: 1.15px;
+}
+.scene-info svg {
+  height: 15px;
+  width: 15px;
+}
+main:has(.player:not([hidden])) .sky .deck .music {
+  display: none;
+}
+/* Only the skyline has a bottom fade for the stats to sit over. */
+.player[hidden] + #main .stats {
+  margin-top: -40px;
+}
+.stats {
+  margin-top: 20px;
+  position: relative;
+  gap: 0;
+  scroll-margin-top: 22px;
+  border-block: 1px solid var(--line);
+  background: linear-gradient(90deg, #0a0e13ad, #12171f77, #0a0e1370);
+}
+[data-theme] .stats .stat {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: none;
+  padding: 24px clamp(20px, 2.25vw, 40px);
+  gap: 6px;
+  --accent: var(--green);
+  box-shadow: none;
+}
+.stats .stat + .stat {
+  border-left: 1px solid var(--line);
+}
+.stats .stat:nth-child(1) {
+  --accent: var(--gold);
+}
+.stats .stat:nth-child(3) {
+  --accent: var(--born);
+}
+.stats .stat:nth-child(4) {
+  --accent: #b4c2ff;
+}
+.stat:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 35px;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 12px color-mix(in oklch, var(--accent) 45%, transparent);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.stat:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      210px circle at var(--x, 25%) var(--y, 0),
+      color-mix(in oklch, var(--accent) 10%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      150deg,
+      color-mix(in oklch, var(--accent) 5%, transparent),
+      transparent 48%
+    );
+  opacity: 0.6;
+}
+.stat:is(:hover, :focus-visible):before {
+  opacity: 1;
+}
+.stat:is(:hover, :focus-visible):after {
+  transform: scaleX(2);
+}
+[data-theme] .stat strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 11px var(--mono);
+  letter-spacing: 1.3px;
+  color: #c4cfda;
+}
+.stat svg {
+  color: var(--accent);
+}
+[data-theme] .stat .icon {
+  display: block;
+  background: none;
+  color: #87929e;
+  font: 17px/1 system-ui;
+  width: auto;
+}
+[data-theme] .stat:hover .icon {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+[data-theme] .stats .stat b {
+  font: var(--display);
+  font-size: clamp(44px, 3.6vw, 64px);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+[data-theme] .stats .stat:first-child b {
+  color: var(--gold);
+}
+.stat small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.charts {
+  margin: 26px 0 40px;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
+}
+:root[data-theme] .chart,
+:root[data-theme] .table,
+:root[data-theme] .panel,
+:root[data-theme] dialog,
+:root[data-theme] .trend-summary {
+  background: linear-gradient(158deg, #161d25c9, #0d1117f7 60%), #0e1318d9;
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 45px #0002;
+}
+.chart {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 18px;
+}
+.chart > .row,
+.section.row {
+  min-height: 36px;
+  gap: 8px;
+}
+h2 {
+  font-size: 28px;
+}
+.chart .row a,
+.section.row > a {
+  font: 600 11px var(--mono);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+#period {
+  display: flex;
+  gap: 2px;
+}
+[data-theme] #period button {
+  font: 600 12px var(--mono);
+  border: none;
+  background: transparent;
+  padding: 0;
+  width: 44px;
+  min-height: 34px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+[data-theme] #period button[aria-pressed="true"] {
+  background: #62e7e418;
+  color: var(--green);
+  box-shadow: inset 0 0 0 1px #62e7e437;
+}
+[data-theme] #period button:hover {
+  color: #fff;
+  background: #62e7e42b;
+}
+.readout,
+.readout div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.readout,
+.movement p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 10px 0 22px;
+}
+.readout div {
+  font: 11px var(--mono);
+  gap: 10px;
+}
+.readout strong {
+  color: var(--green);
+}
+.chart svg {
+  width: 100%;
+  margin: 0;
+}
+[data-theme] .chart svg text {
+  font: 13px var(--mono);
+  fill: #adbdcb;
+}
+[data-theme] .chart .gridline {
+  stroke: #ffffff22;
+  stroke-dasharray: 3 5;
+}
+.cursor {
+  fill: transparent;
+}
+#plot [data-column]:is(:hover, :focus-visible) .cursor {
+  fill: #ffffff1e;
+}
+#plot [data-column]:is(:hover, :focus-visible) .stack {
+  filter: brightness(1.28);
+}
+.legend {
+  margin: auto 0 0;
+  padding-top: 14px;
+  gap: 8px 19px;
+}
+.legend .dot {
+  border-radius: 1px;
+}
+.legend a {
+  color: #c6d1dc;
+  font-size: 12px;
+}
+.chart .flow {
+  margin: auto 0;
+}
+[data-theme] .chart .flow text {
+  font: 16px var(--mono);
+  fill: var(--ink);
+}
+[data-theme] .chart .flow text.sink {
+  font: var(--display);
+  font-size: 25px;
+  fill: var(--gold);
+}
+[data-theme] .chart .flow path {
+  stroke: none;
+}
+.flow a {
+  transition: opacity 0.2s;
+}
+.flow:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) {
+  opacity: 0.5;
+}
+.flow a:hover text {
+  text-decoration: underline;
+}
+body:has(.intro, .about) main.wrap {
+  position: relative;
+}
+body:has(.intro, .about) main:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 325px;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, var(--void), transparent 85%),
+    linear-gradient(90deg, var(--void) 4%, #07090da6 55%, #07090d22),
+    url(assets/banner-spires-night.webp) 60% 52% / cover;
+  z-index: -1;
+}
+.intro {
+  min-height: 146px;
+}
+.intro h1 {
+  font-size: clamp(54px, 5.2vw, 92px);
+  color: var(--gold);
+}
+.intro p {
+  color: #e0e6ec;
+  font-size: 16px;
+}
+[data-theme] .intro .status {
+  background: #0b171ef2;
+}
+[data-theme] th {
+  background: #131922;
+  color: var(--muted);
+  font: 600 11px var(--mono);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+[data-theme] td {
+  border-color: #ffffff11;
+}
+[data-theme] tbody tr:hover {
+  background: #142026;
+}
+.name img {
+  border-radius: 4px;
+}
+:root[data-theme] .Born {
+  background: #381e22;
+  color: #ff9986;
+}
+:root[data-theme] .Added {
+  background: #202948;
+  color: #bbc3ff;
+}
+select,
+button,
+input:not([type="checkbox"]),
+.button {
+  min-height: 44px;
+}
+[data-theme] select {
+  appearance: none;
+  background: #11181f
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M2 2L7 7L12 2' fill='none' stroke='%2362e7e4' stroke-width='1.6'/%3E%3C/svg%3E")
+    right 12px center no-repeat;
+  padding-right: 34px;
+}
+[data-theme] select:hover {
+  background-color: #19222b;
+}
+@keyframes soundwave {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .music:hover i {
+    animation: soundwave 0.44s ease-in-out infinite alternate;
+  }
+  .music:hover i:nth-child(even) {
+    animation-delay: -0.3s;
+  }
+  .music:hover i:nth-child(3) {
+    animation-delay: -0.58s;
+  }
+}
+@media (max-width: 1140px) {
+  :root[data-theme] {
+    --gutter: 4vw;
+  }
+  nav {
+    gap: 16px;
+  }
+  nav a {
+    letter-spacing: 0.5px;
+  }
+  .chart {
+    padding: 18px;
+  }
+  .stat small {
+    font-size: 12px;
+  }
+  .stat .row {
+    gap: 4px;
+  }
+  .chart h2 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 980px) {
+  .top {
+    padding-top: 9px;
+    gap: 3px;
+  }
+  nav a {
+    min-height: 46px;
+  }
+  .sky .art {
+    background-position: 60% center;
+  }
+  .stat .row {
+    gap: 0;
+  }
+  .charts {
+    grid-template-columns: 1fr;
+  }
+  .chart .flow {
+    max-width: 540px;
+    align-self: center;
+  }
+  .stat strong {
+    letter-spacing: 0.6px;
+  }
+}
+@media (max-width: 760px) {
+  .sky {
+    min-height: 510px;
+  }
+  .sky .art {
+    background-position: 64% top;
+  }
+  .sky h1 {
+    font-size: 29px;
+  }
+  .sky h1 b {
+    font-size: 102px;
+  }
+  .telemetry {
+    flex-wrap: wrap;
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats .stat:nth-child(3) {
+    border-left: none;
+  }
+  .stats .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .scene-info {
+    bottom: 38px;
+  }
+  .readout {
+    gap: 6px;
+  }
+  .sky .deck {
+    gap: 12px;
+  }
+}
+@media (max-width: 650px) {
+  :root[data-theme] {
+    --gutter: 5vw;
+  }
+  .brand {
+    font-size: 22px;
+    gap: 3px;
+  }
+  .brand img {
+    width: 26px;
+    height: 26px;
+  }
+  [data-theme] #submit {
+    padding: 0 11px;
+    font-size: 11px;
+    gap: 2px;
+    min-height: 40px;
+  }
+  .top-actions {
+    gap: 3px;
+  }
+  nav {
+    overflow-x: auto;
+    gap: 20px;
+    justify-content: flex-start;
+    scrollbar-width: none;
+  }
+  nav a {
+    font-size: 11px;
+  }
+  .sky {
+    min-height: clamp(503px, 128vw, 580px);
+    padding: 172px var(--gutter) 87px;
+    justify-content: flex-end;
+  }
+  .sky .art {
+    background-position: 76% top;
+    background-size: auto 94%;
+  }
+  .sky .veil {
+    background:
+      linear-gradient(
+        0deg,
+        var(--void) 5%,
+        #07090dd9 28%,
+        #07090d70 50%,
+        transparent 74%
+      ),
+      linear-gradient(90deg, #05070ab5, transparent 75%);
+  }
+  .sky h1 {
+    font-size: clamp(25px, 7.2vw, 33px);
+    margin: 10px 0;
+  }
+  .sky h1 b {
+    font-size: clamp(91px, 25vw, 120px);
+  }
+  .signal {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+  }
+  .sky .telemetry {
+    gap: 10px;
+  }
+  .sky .telemetry a {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .sky .deck {
+    margin-top: 20px;
+    gap: 17px;
+  }
+  .sky .deck .music {
+    font-size: 16px;
+    padding-inline: 14px;
+  }
+  .sky .deck .silent {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .scene-info {
+    bottom: 35px;
+  }
+  .scene-info button {
+    font-size: 9px;
+    letter-spacing: 1px;
+    gap: 6px;
+  }
+  .stats {
+    margin-top: 16px;
+  }
+  .player[hidden] + #main .stats {
+    margin-top: -32px;
+  }
+  [data-theme] .stats .stat {
+    padding: 17px 13px;
+    gap: 5px;
+  }
+  [data-theme] .stats .stat b {
+    font-size: 38px;
+  }
+  [data-theme] .stats .stat strong {
+    font-size: 10px;
+    gap: 7px;
+    letter-spacing: 0.7px;
+  }
+  [data-theme] .stat .icon {
+    font-size: 13px;
+  }
+  .stat small {
+    font-size: 11px;
+  }
+  .stat svg {
+    height: 14px;
+    width: 14px;
+  }
+  .charts {
+    gap: 16px;
+    margin: 16px 0 28px;
+  }
+  .chart {
+    padding: 12px 14px;
+  }
+  .chart h2,
+  .section h2 {
+    font-size: 22px;
+  }
+  .readout,
+  .movement p {
+    font-size: 12px;
+    margin: 8px 0 17px;
+  }
+  .readout div {
+    font-size: 10px;
+    gap: 7px;
+  }
+  [data-theme] #period button {
+    min-height: 44px;
+    font-size: 11px;
+  }
+  [data-theme] #plot text {
+    font-size: 17px;
+  }
+  .legend {
+    gap: 0 12px;
+    padding: 3px 0 0;
+  }
+  .legend a {
+    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .legend .dot {
+    width: 6px;
+    height: 6px;
+    margin-right: 4px;
+  }
+  .intro {
+    justify-content: center;
+  }
+  .intro h1 {
+    font-size: 48px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  .intro .status {
+    align-self: flex-start;
+  }
+}
+@media (max-width: 380px) {
+  .github {
+    width: 32px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .sky .deck {
+    gap: 10px;
+  }
+  .sky .deck .music {
+    font-size: 15px;
+  }
+  .sky .deck .silent {
+    font-size: 9px;
+  }
+  .sky .telemetry a {
+    font-size: 11px;
+  }
+  .chart .row {
+    flex-wrap: wrap;
+  }
+  .chart h2 {
+    font-size: 19px;
+  }
+  .readout {
+    flex-wrap: wrap;
+  }
+  [data-theme] .stats .stat {
+    padding: 14px 10px;
+  }
+  [data-theme] .stats .stat strong {
+    font-size: 9px;
+  }
+  .stat small {
+    font-size: 10px;
+  }
+  .legend {
+    gap: 0 8px;
+  }
+  .legend a {
+    font-size: 10px;
+  }
+}
+/* Reading rhythm and detail */
+:root[data-theme] {
+  --mono: ui-monospace, Menlo, "SFMono-Regular", Consolas, monospace;
+}
+:root[data-theme] header {
+  background: #080b0f;
+}
+:root[data-theme] nav a.active {
+  color: var(--ink);
+}
+nav a {
+  font-weight: 550;
+  font-size: 12px;
+}
+.sky h1 b {
+  letter-spacing: 0.012em;
+}
+.sky h1,
+.brand {
+  letter-spacing: 0.015em;
+}
+[data-theme] .stats .stat b {
+  letter-spacing: 0.012em;
+}
+:root[data-theme] .sky .scene-info .toggle {
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: #d8e3ed;
+}
+:root[data-theme] .sky .scene-info .toggle:hover {
+  color: var(--green);
+}
+.sky .deck .silent {
+  font-weight: 500;
+}
+:root[data-theme] .chart,
+:root[data-theme] .table,
+:root[data-theme] .trend-summary {
+  --glow: #3ad9e3;
+  background:
+    radial-gradient(
+      ellipse 70% 170px at 12% -18px,
+      color-mix(in oklch, var(--glow) 9%, transparent),
+      transparent
+    ),
+    linear-gradient(155deg, #151c23ed, #0c1016e8 70%);
+  box-shadow:
+    inset 0 1px #ffffff0b,
+    0 16px 48px #0003;
+  border-color: #d6eeff20;
+}
+:root[data-theme] .movement {
+  --glow: #fff14f;
+}
+:root[data-theme] .table th {
+  background: #131e25b8;
+  color: #bacbd1;
+}
+:root[data-theme] .table tbody tr:hover {
+  background: #59dfdf0d;
+  box-shadow: inset 2px 0 var(--green);
+}
+:root[data-theme] .table td {
+  border-color: #b7ccdd19;
+}
+:root[data-theme] .tag {
+  border-radius: 2px;
+  font-weight: 550;
+}
+.trace {
+  color: var(--green);
+  opacity: 0.8;
+  margin: 0 16px;
+}
+.recent {
+  justify-content: flex-start;
+}
+.recent:before {
+  content: "";
+  order: 1;
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, #62e7e480, #62e7e415);
+  margin-left: -24px;
+}
+.recent > a {
+  order: 2;
+  padding-left: 12px;
+}
+:root .trend-summary b {
+  font: var(--display);
+  font-size: 42px;
+  letter-spacing: 0.01em;
+}
+.trend-summary small,
+.filters select,
+.tools {
+  font-size: 13px;
+}
+:root[data-theme] .trend-table .gain {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--green);
+  padding-inline: 0;
+}
+.spark {
+  width: 100px;
+  height: 30px;
+  margin-right: 12px;
+  vertical-align: middle;
+  opacity: 0.8;
+}
+tr:hover .spark {
+  opacity: 1;
+}
+.legend {
+  justify-content: space-between;
+  gap: 6px;
+}
+.legend a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+.legend output {
+  margin-left: 5px;
+  color: var(--ink);
+  font-weight: 600;
+}
+:root[data-theme] .chart .flow a:hover text {
+  fill: white;
+}
+#overflow {
+  display: none;
+}
+#optional {
+  display: contents;
+}
+@media (max-width: 1060px) {
+  nav {
+    gap: 13px;
+  }
+  nav a {
+    font-size: 11px;
+  }
+  .spark {
+    width: 66px;
+  }
+}
+@media (max-width: 900px) {
+  .spark {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  nav {
+    justify-content: space-between;
+    position: relative;
+    overflow: visible;
+    gap: 0;
+  }
+  nav a {
+    font-size: clamp(9px, 2.7vw, 12px);
+    letter-spacing: 0.2px;
+  }
+  #overflow {
+    display: block;
+    width: 44px;
+    margin-right: -10px;
+    padding: 0;
+    background: none;
+    border: 0;
+    font: 700 15px var(--mono);
+  }
+  #optional {
+    display: none;
+  }
+  #overflow[aria-expanded="true"] + #optional {
+    display: block;
+    background: #0f151b;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    padding: 8px 20px;
+    border: 1px solid #ffffff30;
+    box-shadow: 0 16px 28px #0007;
+    min-width: 160px;
+  }
+  #overflow[aria-expanded="true"],
+  nav:has(#optional .active) #overflow {
+    color: var(--gold);
+  }
+  #optional a {
+    justify-content: flex-start;
+    font-size: 12px;
+  }
+  .sky .veil {
+    background:
+      linear-gradient(
+        0deg,
+        var(--void) 6%,
+        #07090ded 26%,
+        #07090da3 47%,
+        transparent 74%
+      ),
+      linear-gradient(90deg, #05070aba, transparent 72%);
+  }
+  .sky .signal {
+    text-shadow:
+      0 1px 4px black,
+      0 0 12px black;
+  }
+  .sky .art {
+    background-position: 74% top;
+  }
+  .sky h1 b {
+    font-size: clamp(86px, 24vw, 120px);
+  }
+  .legend {
+    margin-top: 8px;
+  }
+  .legend a {
+    position: relative;
+    min-height: 44px;
+    align-items: center;
+  }
+  .legend output {
+    position: absolute;
+    top: 33px;
+    left: 5px;
+  }
+  .trace {
+    margin: 0;
+    width: 47px;
+  }
+  .recent:before {
+    margin-left: -8px;
+  }
+  .recent > a {
+    padding-left: 0;
+  }
+  .readout div {
+    font-size: 10px;
+  }
+  [data-theme] .chart svg.flow text {
+    font-size: 17px;
+  }
+  .intro p {
+    text-shadow: 0 1px 6px black;
+  }
+  .trend-summary b {
+    font-size: 32px;
+  }
+  .sky .deck .music {
+    padding-inline: 14px;
+  }
+  :root .sky .deck .music {
+    padding-inline: 14px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 370px) {
+  .trace {
+    display: none;
+  }
+  .recent:before {
+    margin: 0;
+  }
+  .readout {
+    font-size: 11px;
+  }
+  #period {
+    gap: 0;
+  }
+  .legend {
+    gap: 2px;
+  }
+  .chart {
+    padding-inline: 11px;
+  }
+}
+/* Wide skyline from Pulse. Preserve the rightward gaze even on portrait screens. */
+:root[data-theme] {
+  --gold: #ffef30;
+}
+.sky {
+  min-height: clamp(515px, 40vw, 790px);
+  padding-block: clamp(46px, 5vw, 96px) clamp(95px, 8vw, 160px);
+}
+.sky .art {
+  background-position: 76% top;
+  transform: scale(1.014);
+  transform-origin: 76% 20%;
+}
+.sky .veil {
+  background:
+    linear-gradient(
+      0deg,
+      #07090d 0%,
+      #07090df0 6%,
+      #07090d7d 20%,
+      transparent 49%
+    ),
+    linear-gradient(90deg, #06090dde 0%, #06090d91 29%, transparent 63%),
+    linear-gradient(180deg, #05080c25, transparent 21%);
+}
+.sky .reflection {
+  bottom: 40px;
+}
+@media (max-width: 980px) {
+  .sky .art {
+    background-position: 74% top;
+  }
+  .sky .veil {
+    background:
+      linear-gradient(0deg, #07090d 1%, #07090dcb 9%, transparent 43%),
+      linear-gradient(90deg, #06090df5, #06090d8c 43%, transparent 72%);
+  }
+}
+@media (max-width: 650px) {
+  .sky {
+    min-height: clamp(490px, 128vw, 580px);
+    padding: 155px var(--gutter) 83px;
+  }
+  .sky .art {
+    background-position: 78% top;
+    background-size: auto 79%;
+  }
+  .sky .veil {
+    background:
+      linear-gradient(
+        0deg,
+        #07090d 22%,
+        #07090dcc 36%,
+        #07090d43 54%,
+        transparent 76%
+      ),
+      linear-gradient(90deg, #06090d90, transparent 83%);
+  }
+  .sky .reflection {
+    bottom: 32px;
+  }
+  .sky .signal {
+    color: #c7fffe;
+    text-shadow:
+      0 1px 5px #000,
+      0 0 7px #000;
+  }
+  .sky h1 b {
+    text-shadow: 0 0 22px #0005;
+  }
+  #overflow {
+    margin: 0;
+    padding-left: 6px;
+    text-align: right;
+  }
+}
+
+/* The tower and skyline share the same 3:1 projection. */
+.sky .art {
+  background-image: url(assets/hirasaka.svg), url(skyline.webp);
+  background-position: 92% top;
+  background-repeat: no-repeat;
+}
+@media (max-width: 650px) {
+  .sky .art {
+    background-position: 91% top;
+    background-size: auto 79%;
+  }
+  .sky .veil {
+    background:
+      linear-gradient(
+        0deg,
+        #07090d 22%,
+        #07090df0 34%,
+        #07090d87 51%,
+        transparent 74%
+      ),
+      linear-gradient(90deg, #06090d4a, transparent 76%);
+  }
+}
+
+/* Keep the final value's footprint during the counter reveal. */
+:root .sky h1 b.counting {
+  display: block;
+}
+:root .sky h1 {
+  max-width: 100%;
+}
+.sky .deck .silent {
+  white-space: nowrap;
+}
+:root[data-theme] .sky .scene-info button {
+  text-shadow: 0 1px 5px #000;
+}
+.sky .rain {
+  mask-image: linear-gradient(to bottom, black 77%, transparent 98%);
+}
+@media (max-width: 980px) and (min-width: 651px) {
+  .sky .veil {
+    background:
+      linear-gradient(0deg, #07090d 1%, #07090dce 9%, transparent 40%),
+      linear-gradient(90deg, #06090df7, #06090da6 45%, transparent 68%);
+  }
+}
+@media (max-width: 650px) {
+  .sky .telemetry {
+    position: relative;
+  }
+  .sky .telemetry:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #07090d70;
+    filter: blur(10px);
+    z-index: -1;
+  }
+  .sky h1 {
+    font-size: clamp(25px, 7.2vw, 33px);
+  }
+}
+:root[data-theme] .filters input[type="search"] {
+  background: #10161c;
+  border-color: #3d505c;
+  color: var(--ink);
+}
+:root[data-theme] input::placeholder {
+  color: var(--muted);
+}
+:root[data-theme] .filters input[type="search"]:focus {
+  border-color: var(--green);
+}
+
+/* Keep the live numeral readable while its light expands into the rain. */
+.sky h1 b {
+  position: relative;
+  isolation: isolate;
+}
+.sky h1 b [data-value] {
+  position: absolute;
+  inset: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+}
+.sky h1 b [data-value]::before {
+  content: attr(data-value);
+}
+.sky h1 b .incandescence {
+  color: #fffde3;
+  text-shadow:
+    0 0 0.085em #fff085bb,
+    0 0 0.24em #ffcf3277;
+}
+.sky h1 b .afterglow {
+  z-index: -1;
+  color: transparent;
+  -webkit-text-stroke: 0.006em #ffeb67;
+  text-shadow: 0 0 0.1em #ffdd36aa;
+}
+.sky h1 b.counting [data-value] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky h1 b [data-value] {
+    display: none;
+  }
+}
+
+/* Radio stays in the document flow, including during connection errors. */
+.player {
+  position: relative;
+  display: grid;
+  grid-template-columns: 356px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 2.6vw, 42px);
+  padding: 16px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 58% 160% at 28% 0%, #53e7e310, transparent),
+    linear-gradient(120deg, #11191e, #0d1015);
+  color: var(--ink);
+}
+.player[hidden] {
+  display: none;
+}
+.player .video {
+  min-width: 0;
+  background: #07090d;
+}
+.player iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  min-height: 200px;
+}
+.radio-info {
+  min-width: 0;
+  padding-right: clamp(4px, 1.7vw, 22px);
+}
+.radio-topline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+.radio-topline small,
+.radio-topline a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--green);
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.radio-topline:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, #62e7e43b, #ffffff12);
+}
+.radio-topline a {
+  order: 1;
+  color: var(--muted);
+  letter-spacing: 0.7px;
+  padding: 10px 0;
+  margin: -10px 0;
+}
+.radio-topline a:hover {
+  color: var(--green);
+}
+.radio-info strong {
+  display: block;
+  font: var(--display);
+  font-size: clamp(30px, 3vw, 44px);
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+}
+.radio-info strong span {
+  color: var(--muted);
+}
+.radio-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 21px;
+}
+:root[data-theme] .radio-controls button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 15px;
+  gap: 9px;
+  color: #ced8df;
+  font: 600 11px var(--mono);
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  background: #ffffff04;
+  border: 1px solid #ffffff2e;
+}
+:root[data-theme] .radio-controls [aria-pressed="true"] {
+  background: #62e7e414;
+  color: var(--green);
+  border-color: #62e7e461;
+}
+:root[data-theme] .radio-controls .stop {
+  color: var(--gold);
+  margin-left: auto;
+}
+:root[data-theme] .radio-controls button:hover {
+  border-color: currentColor;
+  background: #ffffff0e;
+}
+.radio-note {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.radio-note:empty {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .player {
+    grid-template-columns: minmax(260px, 44%) minmax(0, 1fr);
+    gap: 18px;
+    padding: 12px;
+  }
+  .radio-info {
+    padding: 0;
+  }
+  .radio-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  :root[data-theme] .radio-controls button {
+    padding: 0 4px;
+    font-size: 10px;
+    gap: 6px;
+    letter-spacing: 0;
+  }
+  :root[data-theme] .radio-controls .stop {
+    margin: 0;
+  }
+}
+@media (min-width: 701px) and (max-width: 795px), (max-width: 389px) {
+  :root[data-theme] .radio-controls button {
+    flex-direction: column;
+    gap: 5px;
+    min-height: 56px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .player {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .radio-controls {
+    margin-top: 16px;
+  }
+  .radio-info strong {
+    font-size: clamp(25px, 7.2vw, 32px);
+  }
+  .radio-topline {
+    margin-bottom: 9px;
+    gap: 10px;
+  }
+  .radio-topline small,
+  .radio-topline a {
+    font-size: 10px;
+  }
+}
