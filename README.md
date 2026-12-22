@@ -33,6 +33,17 @@ Overview sums the last sampled GitHub star counts of all active non-fork reposit
 
 The [activity feed](https://mitncpulse.dev/#live) and RSS use discovery time so a backfilled or future-dated commit cannot stay pinned at the top. Choose Latest commit to inspect repository history. The [rankings](https://mitncpulse.dev/#rankings) compare active repositories by stars and [owners by project count](https://mitncpulse.dev/#rankings?by=owners). See the [design guidelines](DESIGN.md).
 
+### Adoption origins
+
+The chart counts each active, non-fork repository once using its latest transition. The four categories sum to the headline number.
+
+- **Migrated** groups projects by the recognized license in the first parent of the adoption commit. Select the extra licenses row for the smaller groups.
+- **Added** means the parent had no supported root license file. Other licensing evidence may exist elsewhere.
+- **Born MITNC** means MITNC appeared in a root commit of the visible history.
+- **Unknown** appears as **Unidentified** when prior terms are unclear, including unrecognized text, variants and multiple files.
+
+Previous names are estimates from text patterns. Improving recognition can reclassify historical events without changing their commit or discovery dates. The all-time migration badge also includes projects that subsequently left MITNC.
+
 ## Data API
 
 Fetch [api/v1.json](https://mitncpulse.dev/api/v1.json) without authentication. Cache responses and poll at most every 5 minutes. Timestamps are UTC.

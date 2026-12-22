@@ -40,6 +40,44 @@ class Tests(unittest.TestCase):
             identify("MIT + NO CLAUDE License (MITNC-1.0)\nModified terms"), "MITNC"
         )
 
+    def test_prior_license_headings(self):
+        cases = {
+            "GNU AFFERO GENERAL PUBLIC LICENSE\n Version 3, 19 November 2007": "AGPL-3.0",
+            "GNU LESSER GENERAL PUBLIC LICENSE Version 3, 29 June 2007": "LGPL-3.0",
+            "GNU Lesser General Public License Version 2.1, February 1999": "LGPL-2.1",
+            "GNU Library General Public License Version 2, June 1991": "LGPL-2.0",
+            "Mozilla Public License Version 2.0\n====": "MPL-2.0",
+            "Mozilla Public License Version 1.1": "MPL-1.1",
+            "DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE Version 2, December 2004": "WTFPL",
+            "Creative Commons Legal Code\nCC0 1.0 Universal": "CC0-1.0",
+            "# CC0 1.0 Universal": "CC0-1.0",
+            "# PolyForm Noncommercial License 1.0.0": "PolyForm-Noncommercial-1.0.0",
+            "Attribution 4.0 International": "CC-BY-4.0",
+            "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International": "CC-BY-NC-SA-4.0",
+            "This is free and unencumbered software released into the public domain.": "Unlicense",
+        }
+        for text, name in cases.items():
+            with self.subTest(name=name):
+                self.assertEqual(identify(text), name)
+                self.assertEqual(classify(name), "Migrated")
+                self.assertEqual(identify(text + "\nMITNC clause"), "Variant")
+        self.assertEqual(identify("See Mozilla Public License Version 2.0"), "Other")
+        self.assertEqual(identify("GNU Lesser General Public License Version 2.10"), "Other")
+        self.assertEqual(identify("MIT Non-Commercial License (MIT-NC)"), "Other")
+
+    def test_prior_isc_and_zero_clause(self):
+        grant = (
+            "Copyright (c) 2026 Example\nPermission to use, copy, modify, "
+            "and/or distribute this software for any purpose with or without fee "
+            "is hereby granted"
+        )
+        isc = grant + " provided that the above copyright notice and this permission notice appear in all copies."
+        zero = grant + '. THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES'
+        self.assertEqual(identify("ISC License\n" + isc), "ISC")
+        self.assertEqual(identify(isc.replace("and/or", "and")), "ISC")
+        self.assertEqual(identify("BSD Zero Clause License\n" + zero), "0BSD")
+        self.assertEqual(identify(grant), "Other")
+
     def test_types(self):
         self.assertEqual(classify("None", True), "Born")
         self.assertEqual(classify("None"), "Added")

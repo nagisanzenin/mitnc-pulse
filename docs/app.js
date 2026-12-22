@@ -198,7 +198,12 @@ function renderMedalCards(r, achs) {
     })
     .join("");
 }
-function renderLicensePlateSection(r, licenseTheme, licenseFormat, compact = false) {
+function renderLicensePlateSection(
+  r,
+  licenseTheme,
+  licenseFormat,
+  compact = false,
+) {
   const verified = r.license === "MITNC";
   const cls = compact
     ? "panel box badge-workbench-card badge-license-compact"
@@ -246,8 +251,7 @@ function bindBadgeWorkbench(root, r, state) {
       b.setAttribute("aria-pressed", String(on));
     });
     const code = root.querySelector("#license-code");
-    if (code)
-      code.textContent = licenseBadgeCode(r, state.theme, state.format);
+    if (code) code.textContent = licenseBadgeCode(r, state.theme, state.format);
     const copyBtn = root.querySelector("#copy-license");
     if (copyBtn) copyBtn.textContent = "Copy";
   };
@@ -545,31 +549,76 @@ function chart() {
     };
   }
 }
-function flow(migrated) {
-  const pairs = sorted(count(migrated, (r) => r.last.previous));
-  if (!pairs.length) return "<p>No migrations yet.</p>";
-  const total = migrated.length;
-  const h = Math.max(246, pairs.length * 51);
-  const palette = ["#54e6e2", "#94aaff", "#fe826f", "#ffc38a", "#d5ddff"];
-  let dest = h * 0.21;
-  const bands = pairs
-    .map(([name, n], i) => {
-      const col = palette[i % palette.length];
-      const y = ((i + 0.5) * h) / pairs.length;
-      const dy = (n / total) * h * 0.58;
-      const sy = Math.min(18, Math.max(2, dy / 2));
-      const start = dest;
+function migrationRows(licenses) {
+  return licenses.map(([name, n]) => ({
+    name: name === "PolyForm-Noncommercial-1.0.0" ? "PolyForm NC" : name,
+    n,
+    color: colors.Migrated,
+    href: filterLink("prev", name, "migrations"),
+    hint: "Migrated from " + name,
+  }));
+}
+
+// Both Born and Added store "None". Link by event type to keep them distinct.
+function originFlow(licenses, rest, kinds) {
+  if (!active.length) return "<p>No active repositories yet.</p>";
+  const rows = migrationRows(licenses);
+  for (const [kind, name, hint] of [
+    ["Added", "Added", "No supported root license file in the parent commit"],
+    ["Born", "Born MITNC", "MITNC in the first visible commit"],
+    [
+      "Unknown",
+      "Unidentified",
+      "Other or unclear prior terms, including variants and multiple files",
+    ],
+  ]) {
+    const n = kinds.get(kind);
+    if (n)
+      rows.push({
+        name,
+        n,
+        color: colors[kind],
+        href: filterLink("kind", kind, "active"),
+        hint,
+      });
+  }
+  if (rest.length)
+    rows.push({
+      name: "+" + rest.length + " licenses",
+      n: rest.reduce((sum, [, n]) => sum + n, 0),
+      color: colors.Migrated,
+      hint: "See all remaining recognized licenses",
+    });
+  rows.sort((a, b) => b.n - a.n);
+  return ribbons(rows, "active");
+}
+
+function ribbons(rows, target) {
+  const total = rows.reduce((sum, row) => sum + row.n, 0);
+  // Each ribbon starts in its own 44-unit row, then meets the common
+  // destination. Only the horizontal axis stretches with the card width.
+  const height = rows.length * 44;
+  let dest = height * 0.18;
+  const links = rows
+    .map(({ name, n, color, href, hint }, i) => {
+      const share = (100 * n) / total;
+      const pct = share < 0.1 ? "<0.1%" : share.toFixed(1) + "%";
+      const dy = (n / total) * height * 0.64;
+      const y = dest - 44 * i;
       dest += dy;
-      const route = filterLink("prev", name, "migrations");
-      return `<defs><linearGradient id="band${i}"><stop stop-color="${col}" stop-opacity=".82"/><stop offset=".55" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="#fff34d" stop-opacity=".73"/></linearGradient></defs>
-    <a href="${route}" aria-label="${esc(name)}, ${n} migrations"><rect x="0" width="171" y="${y - 22}" height="44" fill="transparent"/>
-      <text x="0" y="${y + 6}">${esc(name)}</text><text x="153" text-anchor="end" y="${y + 6}" style="fill:${col}">${fmt(n)}</text>
-      <path fill="url(#band${i})" d="M172 ${y - sy} C250 ${y - sy} 257 ${start} 340 ${start} v${dy} C257 ${dest} 250 ${y + sy} 172 ${y + sy}Z"/>
-      <rect fill="${col}" x="168" width="4" y="${y - sy}" height="${2 * sy}"/></a>`;
+      const sy = Math.min(14, Math.max(2, dy / 2));
+      const description = esc(hint + " · " + fmt(n) + " repos · " + pct);
+      return `<${href ? 'a href="' + href + '"' : 'button id="more-licenses" aria-haspopup="dialog"'} class="origin" style="--source:${color}" title="${description}" aria-label="${esc(name)} · ${description}">
+      <span>${esc(name)}</span><b>${fmt(n)}</b><small>${esc(pct)}</small>
+      <svg viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="band${i}"><stop stop-color="${color}" stop-opacity=".85"/><stop offset=".56" stop-color="${color}" stop-opacity=".3"/><stop offset="1" stop-color="#fff34d" stop-opacity=".72"/></linearGradient></defs>
+      <path fill="url(#band${i})" d="M0 ${22 - sy} C45 ${22 - sy} 55 ${y} 100 ${y} v${dy} C55 ${y + dy} 45 ${22 + sy} 0 ${22 + sy}Z"/>
+      <rect fill="${color}" x="0" width="2.6" y="${22 - sy}" height="${2 * sy}"/></svg>
+      </${href ? "a" : "button"}>`;
     })
     .join("");
-  return `<p>Active repositories by previous license</p><svg class="flow" viewBox="0 0 430 ${h}" role="group" aria-label="Migrations by license">${bands}
-    <a href="#migrations"><rect x="340" y="${h * 0.21}" width="4" height="${h * 0.58}" fill="var(--gold)"/><text class="sink" x="361" y="${h * 0.5 - 5}">MITNC</text><text x="361" y="${h * 0.5 + 20}">${fmt(total)}</text></a></svg>`;
+  return `<div class="flow">${links}
+    <a class="sink" href="#${target}"><strong>MITNC</strong>${fmt(total)}</a></div>`;
 }
 function bars(pairs, key = "prev") {
   const max = pairs[0]?.[1] || 1;
@@ -584,15 +633,25 @@ function bars(pairs, key = "prev") {
 }
 function overview(refresh = false, period = "24") {
   const migrated = active.filter((r) => r.last.type === "Migrated");
+  const kinds = count(active, (r) => r.last.type);
+  const licenses = sorted(count(migrated, (r) => r.last.previous));
+  const rest = licenses.length > 4 ? licenses.splice(3) : [];
   const totalStars = active.reduce((sum, r) => sum + r.stars, 0);
   const stats = [
     ["Total stars", totalStars, "Across active repos", "rankings"],
     ["Migrated", migrated.length, "From another license", "migrations"],
     [
-      "Born MITNC",
-      active.filter((r) => r.last.type === "Born").length,
-      "From the first commit",
-      "new",
+      "Added",
+      kinds.get("Added") || 0,
+      "No prior root license",
+      "active?kind=Added",
+    ],
+    ["Born MITNC", kinds.get("Born") || 0, "From the first commit", "new"],
+    [
+      "Unknown",
+      kinds.get("Unknown") || 0,
+      "Prior terms unclear",
+      "active?kind=Unknown",
     ],
     [
       "Unique owners",
@@ -608,7 +667,9 @@ function overview(refresh = false, period = "24") {
   const icons = [
     "M12 2 15 8.6 22.2 9.5 17 14.6 18.4 22 12 18.4 5.6 22 7 14.6 1.8 9.5 9 8.6Z",
     "M3 7h17l-4.5-4.5M21 17H4l4.5 4.5",
+    "M5 3h10l4 4v14H5ZM12 9v8M8 13h8",
     "M12 1Q12 12 23 12Q12 12 12 23Q12 12 1 12Q12 12 12 1ZM19 1v6M16 4h6",
+    "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 5 2.2q-2 1.2-2 3M12 17h.01",
     "M15 21v-2c0-6-13-6-13 0v2M12.5 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM16 3a4 4 0 0 1 0 8M17 15q5 .5 5 4v2",
   ];
   if (!refresh) {
@@ -635,10 +696,17 @@ function overview(refresh = false, period = "24") {
        `<a href="#live?kind=${k}"><i class="dot" style="background:${c}"></i>${label(k)}<output></output></a>`,
    )
    .join("")}</div></section>
- <section class="box chart movement"><div class="row"><h2>License migrations</h2><a href="#migrations">View all →</a></div>
- ${flow(migrated)}</section></div>
+ <section class="box chart movement"><div class="row"><h2>Adoption origins</h2><a href="#active">View all →</a></div>
+ <p>How active repositories adopted MITNC</p>${originFlow(licenses, rest, kinds)}</section></div>
  <div class="row section recent"><h2>Recently detected</h2><svg class="trace" width="100" height="28" viewBox="0 0 100 28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M0 15H21L25 11L29 15H39L43 23L49 2L54 26L60 11L64 15H100"/></svg><a href="#live">Full feed →</a></div>${table(events.slice(0, 10))}
  <p class="section">Partial coverage · ${fmt(data.pending)} candidates queued · Forks excluded · <a href="#data">How we verify</a></p>`;
+  if ($("#more-licenses")) {
+    $("#more-licenses").onclick = () => {
+      $("#panel").innerHTML =
+        `<h2>More licenses</h2><p>Active migrations by previous license</p>${bars(rest)}`;
+      dialog.showModal();
+    };
+  }
   document.querySelectorAll("#period button").forEach(
     (btn) =>
       (btn.onclick = () => {
@@ -865,7 +933,9 @@ function badgesPage() {
     .slice(0, 5);
   const sampleRepo = featured[0] || active[0];
   // Pull real representative badges across all 4 tiers from top-starred repos first.
-  const byStars = active.slice().sort((a, b) => b.stars - a.stars || cmpName(a, b));
+  const byStars = active
+    .slice()
+    .sort((a, b) => b.stars - a.stars || cmpName(a, b));
   const tierSamples = [];
   for (const [key, label, match] of [
     ["gold", "#1 Gold", (a) => a.rank === 1 && !a.language],
@@ -1033,7 +1103,8 @@ ${achievementsHtml}`;
           cmpName(a, b),
       )
       .slice(0, 8);
-    const validName = /^[\w-]{1,39}\/[\w.-]{1,100}$/.test(q) && !q.includes("/.");
+    const validName =
+      /^[\w-]{1,39}\/[\w.-]{1,100}$/.test(q) && !q.includes("/.");
     const submitHref = `${project}/issues/new?title=${encodeURIComponent("Submit: " + q)}&body=${encodeURIComponent("Please verify " + gh + q)}`;
     if (matches.length) {
       result.innerHTML = `<section class="panel box badge-match-panel">
@@ -1085,9 +1156,9 @@ function methodology() {
  <section class="panel box"><h2>How verification works</h2>
  <p>We search public GitHub commits and code, then compare a single root LICENSE, LICENCE or COPYING file to the <a href="${gh}the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE">pinned MITNC-1.0 text</a>, ignoring whitespace and the copyright line. Mentions alone never count.</p>
  <p>${tag("Born")} The file appears in a root commit of the visible history. Imports and history rewrites may obscure earlier terms.</p>
- <p>${tag("Migrated")} The first parent has a recognizable prior license. Prior names are estimates from text patterns.</p>
+ <p>${tag("Migrated")} The first parent has a recognizable prior license. Pulse estimates license names from text patterns, including AGPL, LGPL, MPL, ISC, Unlicense, WTFPL and CC0.</p>
  <p>${tag("Added")} No supported root file in the parent. This makes no claim about earlier licensing.</p>
- <p>${tag("Unknown")} MITNC is verified but the previous terms are unclear.</p>
+ <p>${tag("Unknown")} MITNC is verified. The earlier file was unrecognized, a variant or one of multiple files. These origins appear as Unidentified in the chart.</p>
  <p>${tag("Left")} A later check found a replacement or removal. An inaccessible repository retains its last known status and is flagged for recheck.</p>
   <h2>Trending</h2><p>We take periodic snapshots of GitHub star counts and rank active projects by positive net change. Forks and projects marked stale are excluded. For each window we compare the most recent sample with the last known count at the start of the window, or the first available sample if history is shorter. Click a repository for its measurement times. Star counts are refreshed in batches, so not every project is sampled on every run.</p>
   <h2>Coverage limits</h2><p>Counts reflect last verified states, excluding forks. Pulse matches the standard MITNC text after normalizing whitespace and removing a copyright line. Extra scope clauses can cause a repository to be classified as a variant and excluded. We include verified commits from before Pulse launched. Owner IDs count accounts, not individuals. The activity feed and RSS use detection time. The chart uses commit time in UTC. If a commit is dated after the snapshot, the list uses detection time for sorting and flags clock skew. Search indexing, result caps, alternate filenames, and changes between checks can leave gaps. Historical discovery starts with the most recent adoption. MITNC is source-available. This tracker provides evidence, not legal advice.</p>
@@ -1199,28 +1270,11 @@ function migrationMap() {
     ),
   );
   if (!sources.length) return "";
-  const total = sources.reduce((sum, [, n]) => sum + n, 0);
-  const h = sources.length * 42 + 18;
-  let offset = h * 0.2;
-  const flows = sources
-    .map(([source, n], i) => {
-      const y = 30 + i * 42;
-      const height = (n / total) * (h * 0.6);
-      const dest = offset + height / 2;
-      offset += height;
-      const color = [
-        "var(--migrated)",
-        "#94aaff",
-        "#fe826f",
-        "#ffc38a",
-        "#d5ddff",
-      ][i % 5];
-      return `<a href="${filterLink("prev", source, "migrations")}"><text x="6" y="${y + 5}" font-size="15">${esc(source)}</text>
-  <text x="163" y="${y + 5}" text-anchor="end" font-weight="bold" font-size="15">${n}</text>
-  <path fill="${color}" opacity=".65" d="M184 ${y - 12} C340 ${y - 12} 350 ${dest - height / 2} 500 ${dest - height / 2} v${height} C350 ${dest + height / 2} 340 ${y + 12} 184 ${y + 12}Z"><title>${esc(source)} → MITNC · ${n}</title></path></a>`;
-    })
-    .join("");
-  return `<section class="panel box"><h2>Active license migrations</h2><svg style="display:block;width:100%;max-width:740px;margin:12px auto" viewBox="0 0 645 ${h}" role="group" aria-label="${total} active migrations to MITNC">${flows}<rect x="500" y="${h * 0.2}" width="7" height="${h * 0.6}" fill="#123e36"/><text x="524" y="${h / 2 + 5}" font-size="17" font-weight="bold">MITNC · ${total}</text></svg></section>`;
+  // A selected source should open directly at the matching list.
+  if (sources.some(([name]) => name === params().get("prev"))) return "";
+  return `<section class="box chart movement migration-map"><h2>Active license migrations</h2>
+    <p>Share of migrations by previous license</p>
+    ${ribbons(migrationRows(sources), "migrations")}</section>`;
 }
 
 const filterLink = (key, value, route = "live") =>

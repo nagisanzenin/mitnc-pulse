@@ -30,6 +30,20 @@ def now():
     return datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+PRIOR_HEADINGS = (
+    ("gnu affero general public license version 3", "AGPL-3.0"),
+    ("gnu lesser general public license version 3", "LGPL-3.0"),
+    ("gnu lesser general public license version 2.1", "LGPL-2.1"),
+    ("gnu library general public license version 2", "LGPL-2.0"),
+    ("mozilla public license version 2.0", "MPL-2.0"),
+    ("mozilla public license version 1.1", "MPL-1.1"),
+    ("do what the fuck you want to public license version 2", "WTFPL"),
+    ("creative commons legal code cc0 1.0 universal", "CC0-1.0"),
+    ("cc0 1.0 universal", "CC0-1.0"),
+    ("polyform noncommercial license 1.0.0", "PolyForm-Noncommercial-1.0.0"),
+)
+
+
 def identify(text):
     cleaned = text.lstrip("\ufeff")
     normal = " ".join(COPYRIGHT_BLOCK.sub("", cleaned, count=1).split())
@@ -37,6 +51,44 @@ def identify(text):
         return "MITNC"
     if re.search(r"MITNC|NO CLAUDE", text, re.IGNORECASE):
         return "Variant"
+    # Match distinctive headings at the start. An embedded license name in
+    # a notice or exception is weak evidence for a project's previous terms.
+    title = normal.lstrip("# ").casefold()
+    for heading, label in PRIOR_HEADINGS:
+        if title.startswith(heading) and (
+            len(title) == len(heading) or title[len(heading)] in " ,:("
+        ):
+            return label
+    cc = re.match(
+        r"(?:creative commons )?attribution(-noncommercial)?(-sharealike|-noderivatives)? 4\.0 international\b",
+        title,
+    )
+    if cc:
+        nc = "-NC" if cc[1] else ""
+        suffix = {None: "", "-sharealike": "-SA", "-noderivatives": "-ND"}[cc[2]]
+        return f"CC-BY{nc}{suffix}-4.0"
+    if title.startswith(
+        "this is free and unencumbered software released into the public domain."
+    ):
+        return "Unlicense"
+    # ISC and 0BSD share the grant. Only ISC requires keeping the notice.
+    grant = re.match(
+        r"(?:isc license(?: \(isc\))? |bsd zero clause license )?"
+        r"permission to use, copy, modify, and(?:/or)? distribute "
+        r"this software for any purpose with or without fee is hereby granted",
+        title,
+    )
+    if grant:
+        terms = title[grant.end():].lstrip(", ")
+        if (
+            terms.startswith("provided that ")
+            and "permission notice appear in all copies" in terms
+        ):
+            return "ISC"
+        if terms.startswith(
+            '. the software is provided "as is" and the author disclaims'
+        ):
+            return "0BSD"
     if (
         "Permission is hereby granted, free of charge" in normal
         and "THE SOFTWARE IS PROVIDED" in normal
