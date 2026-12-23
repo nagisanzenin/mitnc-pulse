@@ -31,7 +31,7 @@ See the [delivery plan and operating budget](PLAN.md). To suggest a test case, o
 
 Overview sums the last sampled GitHub star counts of all active non-fork repositories. A person who starred several projects contributes a star to each. Select **Total stars** for the ranked breakdown. In Activity, enable **Latest per repo** to see a single current record for each project. Existing Explore links open that view.
 
-The [activity feed](https://mitncpulse.dev/#live) and RSS use discovery time so a backfilled or future-dated commit cannot stay pinned at the top. Choose Latest commit to inspect repository history. The [rankings](https://mitncpulse.dev/#rankings) compare active repositories by stars and [owners by project count](https://mitncpulse.dev/#rankings?by=owners). See the [design guidelines](DESIGN.md).
+The [activity feed](https://mitncpulse.dev/#live) and RSS use discovery time so a backfilled or future-dated commit cannot stay pinned at the top. Choose Latest commit to inspect repository history. The [rankings](https://mitncpulse.dev/#rankings) compare active repositories by stars and owners by [project count](https://mitncpulse.dev/#rankings?by=owners) or [total stars](https://mitncpulse.dev/#rankings?by=owners&sort=stars). Owner totals sum the latest star counts across active non-fork MITNC repositories grouped by GitHub account ID. Select Repos or Stars to sort the owner list, then select the same column again to reverse it. See the [design guidelines](DESIGN.md).
 
 ### Adoption origins
 

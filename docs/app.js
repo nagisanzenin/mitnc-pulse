@@ -1193,6 +1193,9 @@ function render() {
   refreshView = null;
   limit = 25;
   const [route, ...path] = location.hash.slice(1).split("?")[0].split("/");
+  const switchingBoard = page === "rankings" && route === "rankings";
+  const sortFocus = document.activeElement?.dataset.sort;
+  const tabFocus = document.activeElement?.closest(".ranking-tabs");
   if (route === "explore") {
     const args = params();
     args.set("latest", "1");
@@ -1260,7 +1263,10 @@ function render() {
     if (a.classList.contains("active")) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
-  window.scrollTo(0, 0);
+  if (!switchingBoard) window.scrollTo(0, 0);
+  else if (sortFocus)
+    $(`[data-sort="${sortFocus}"]`)?.focus({ preventScroll: true });
+  else if (tabFocus) $(".ranking-tabs .chosen")?.focus({ preventScroll: true });
 }
 function migrationMap() {
   const sources = sorted(
@@ -1314,7 +1320,15 @@ function table(items) {
     })
     .join("")}</tbody></table></div>`;
 }
+const ownerBoard = "#rankings?by=owners";
+const ownerStarBoard = ownerBoard + "&sort=stars";
+
 function rankings() {
+  const args = params();
+  const byOwner = args.get("by") === "owners";
+  const byStars = byOwner && args.get("sort") === "stars";
+  const ascending = byOwner && args.get("dir") === "asc";
+  const expanded = $(".rank-grid")?.classList.contains("expanded") || false;
   const rows = active
     .slice()
     .sort((a, b) => b.stars - a.stars || cmpName(a, b));
@@ -1325,43 +1339,75 @@ function rankings() {
     o.n++;
     o.stars += r.stars;
   }
-  const rankedOwners = [...owners.values()].sort(
-    (a, b) => b.n - a.n || b.stars - a.stars,
-  );
-  const byOwner = params().get("by") === "owners";
+  // Keep the top five and rank numbers stable when reversing the list.
+  const rankedOwners = [...owners.values()].sort((a, b) => {
+    const stars = b.stars - a.stars;
+    const repos = b.n - a.n;
+    return (byStars ? stars || repos : repos || stars) || cmpName(a.r, b.r);
+  });
+  const board = !byOwner ? "#rankings" : byStars ? ownerStarBoard : ownerBoard;
+  const tabs = [
+    ["#rankings", "Repos by stars"],
+    [ownerBoard, "Owners by repos"],
+    [ownerStarBoard, "Owners by stars"],
+  ]
+    .map(
+      ([href, label]) =>
+        `<a href="${href}" ${href === board ? 'class="chosen" aria-current="page"' : ""}>${label}</a>`,
+    )
+    .join("");
+  const ownerMetric = byStars ? "stars" : "repos";
   main.innerHTML =
     intro(
       "Rankings",
-      "Explore active MITNC projects and the people and organizations behind them.",
+      byOwner
+        ? "Stars are summed across each owner’s active MITNC repositories, excluding forks."
+        : "Explore active MITNC projects and the people and organizations behind them.",
     ) +
-    `<div class="rank-grid">
- <section class="panel box"><div class="row"><h2>Top owners</h2><a href="#rankings?by=owners">All ${fmt(owners.size)} →</a></div>${bars(
-   rankedOwners.slice(0, 5).map((o) => [ownerOf(o.r), o.n]),
+    `<div class="rank-grid${expanded ? " expanded" : ""}">
+ <section class="panel box"><div class="row"><h2>Top owners by ${ownerMetric}</h2><a href="${byStars ? ownerStarBoard : ownerBoard}">All ${fmt(owners.size)} →</a></div>${bars(
+   rankedOwners.slice(0, 5).map((o) => [ownerOf(o.r), byStars ? o.stars : o.n]),
    "owner",
  )}</section>
  <section class="panel box"><div class="row"><h2>Languages</h2><a href="#active">View repos →</a></div>${bars(sorted(count(rows, (r) => r.language)).slice(0, 5), "lang")}</section></div>
- <div class="row section"><div class="segments"><a href="#rankings" class="${byOwner ? "" : "chosen"}">Repos by stars</a><a href="#rankings?by=owners" class="${byOwner ? "chosen" : ""}">Owners by repos</a></div><span class="muted wide">${fmt(byOwner ? rankedOwners.length : rows.length)} ranked</span></div>
+ <div class="row section"><div class="segments ranking-tabs" role="group" aria-label="Rankings">${tabs}</div><span class="muted wide">${fmt(byOwner ? rankedOwners.length : rows.length)} ranked</span></div>
  <div id="ranking-list"></div>`;
   const summaries = $(".rank-grid");
+  const allOwners = summaries.querySelector(".row a");
+  allOwners.onclick = (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    $(".ranking-tabs").scrollIntoView({ block: "start" });
+  };
   const toggle = document.createElement("button");
   toggle.className = "summary-toggle";
   toggle.textContent = "Top owners & languages";
-  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-expanded", String(expanded));
   toggle.onclick = () =>
     toggle.setAttribute(
       "aria-expanded",
       String(summaries.classList.toggle("expanded")),
     );
   summaries.before(toggle);
+  function sortLink(label, href) {
+    const selected = board === href;
+    const action = selected && !ascending ? "ascending" : "descending";
+    const url = href + (selected && !ascending ? "&dir=asc" : "");
+    const arrow = selected ? (ascending ? "↑" : "↓") : "↕";
+    return `<a href="${url}" data-sort="${label}" class="${selected ? "sorted" : ""}" aria-label="${label}${selected ? (ascending ? ", ascending" : ", descending") : ""}. Sort ${action}">${label} <span aria-hidden="true">${arrow}</span></a>`;
+  }
+  const list = !byOwner
+    ? rows
+    : ascending
+      ? rankedOwners.reverse()
+      : rankedOwners;
   function draw() {
-    const list = byOwner ? rankedOwners : rows;
     $("#ranking-list").innerHTML =
       (byOwner
-        ? `<div class="owner-list box"><div class="owner-row"><strong>Owner</strong><strong>Repos</strong><strong>Stars</strong></div>${rankedOwners
+        ? `<div class="owner-list box" data-metric="${ownerMetric}"><div class="owner-row"><strong>Owner</strong>${sortLink("Repos", ownerBoard)}${sortLink("Stars", ownerStarBoard)}</div>${list
             .slice(0, limit)
             .map(
               ({ r, n, stars }, i) =>
-                `<div class="owner-row"><div class="identity"><b class="rank">${i + 1}</b>${avatar(r)}<a href="${filterLink("owner", ownerOf(r), "active")}">${ownerOf(r)}</a><a class="external" aria-label="Open GitHub profile" href="${gh + ownerOf(r)}">↗</a></div><a href="${filterLink("owner", ownerOf(r), "active")}">${fmt(n)}</a><span>${fmt(stars)}</span></div>`,
+                `<div class="owner-row"><div class="identity"><b class="rank">${ascending ? list.length - i : i + 1}</b>${avatar(r)}<a href="${filterLink("owner", ownerOf(r), "active")}">${ownerOf(r)}</a><a class="external" aria-label="Open GitHub profile" href="${gh + ownerOf(r)}">↗</a></div><a href="${filterLink("owner", ownerOf(r), "active")}">${fmt(n)}</a><span>${fmt(stars)}</span></div>`,
             )
             .join("")}</div>`
         : table(rows.slice(0, limit).map((r) => ({ r, e: r.last })))) +
