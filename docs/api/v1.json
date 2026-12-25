@@ -1,7 +1,7 @@
 {
-  "errors": 11,
+  "errors": 1,
   "pending": 1,
-  "processed": 97,
+  "processed": 44,
   "repositories": [
     {
       "achievements": {
@@ -4731,7 +4731,7 @@
         ]
       ],
       "stars": 2105,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.1"
     },
     {
@@ -10130,7 +10130,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T02:31:14Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -10233,7 +10233,7 @@
         ]
       ],
       "stars": 15,
-      "starsChecked": "2026-12-25T02:31:08Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -12264,7 +12264,7 @@
         ]
       ],
       "stars": 3125,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -15898,7 +15898,7 @@
         ]
       ],
       "stars": 6200,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -22344,7 +22344,7 @@
         ]
       ],
       "stars": 2689,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -27406,7 +27406,7 @@
         ]
       ],
       "stars": 22248,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -29336,7 +29336,7 @@
         ]
       ],
       "stars": 2390,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -33696,6 +33696,38 @@
       "version": "1.0"
     },
     {
+      "checked": "2026-12-25T14:41:11Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:11Z",
+          "sha": "5fe0be51d87ed998a4189f0854b6279872e0fd8c",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "5fe0be51d87ed998a4189f0854b6279872e0fd8c",
+      "id": 186076701,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "PointCloudYC/PointCloudAlgorithms",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:11Z",
+          1
+        ]
+      ],
+      "stars": 1,
+      "starsChecked": "2026-12-25T14:41:11Z",
+      "version": "1.1"
+    },
+    {
       "checked": "2026-12-24T23:46:03Z",
       "events": [
         {
@@ -34279,6 +34311,45 @@
       "version": "1.0"
     },
     {
+      "achievements": {
+        "rankings-lang": {
+          "achieved": "2026-12-25",
+          "language": "MATLAB",
+          "rank": 20
+        }
+      },
+      "checked": "2026-12-25T14:41:07Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:07Z",
+          "sha": "24d51750bc372861161135371dd6e4b43e779692",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "24d51750bc372861161135371dd6e4b43e779692",
+      "id": 193692310,
+      "language": "MATLAB",
+      "license": "MITNC",
+      "name": "PointCloudYC/PointCloudProcessingWithMatlab",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:07Z",
+          2
+        ]
+      ],
+      "stars": 2,
+      "starsChecked": "2026-12-25T14:41:07Z",
+      "version": "1.1"
+    },
+    {
       "checked": "2026-12-25T00:41:07Z",
       "events": [
         {
@@ -34309,6 +34380,38 @@
       "stars": 0,
       "starsChecked": "2026-12-25T12:31:29Z",
       "version": "1.0"
+    },
+    {
+      "checked": "2026-12-25T14:41:07Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:07Z",
+          "sha": "02ebf51ffed29d1edf6014dd9c4b3be675fff2c9",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "02ebf51ffed29d1edf6014dd9c4b3be675fff2c9",
+      "id": 194605578,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "PointCloudYC/MasteryOfAI",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:07Z",
+          1
+        ]
+      ],
+      "stars": 1,
+      "starsChecked": "2026-12-25T14:41:07Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T09:01:32Z",
@@ -35881,6 +35984,38 @@
       "version": "1.0"
     },
     {
+      "checked": "2026-12-25T14:41:07Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:07Z",
+          "sha": "bec4f0f36674a8eb0d19d3297b58096f45397e7d",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "bec4f0f36674a8eb0d19d3297b58096f45397e7d",
+      "id": 208556871,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "PointCloudYC/Deep-Learning-On-Point-Clouds",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:07Z",
+          63
+        ]
+      ],
+      "stars": 63,
+      "starsChecked": "2026-12-25T14:41:07Z",
+      "version": "1.1"
+    },
+    {
       "achievements": {
         "rankings-lang": {
           "achieved": "2026-12-24",
@@ -35918,6 +36053,38 @@
       "stars": 547,
       "starsChecked": "2026-12-25T10:31:33Z",
       "version": "1.0"
+    },
+    {
+      "checked": "2026-12-25T14:41:09Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-25T14:41:09Z",
+          "sha": "ae177b600666d17c1d097147ebb405d1f87fa001",
+          "target": "MITNC",
+          "type": "Added",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "ae177b600666d17c1d097147ebb405d1f87fa001",
+      "id": 208816761,
+      "language": "HTML",
+      "license": "MITNC",
+      "name": "PointCloudYC/PointCloudYC-obsolete.github.io",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:09Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-25T14:41:09Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T07:21:23Z",
@@ -36110,6 +36277,38 @@
       "stars": 0,
       "starsChecked": "2026-12-25T11:46:34Z",
       "version": "1.0"
+    },
+    {
+      "checked": "2026-12-25T14:41:05Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:05Z",
+          "sha": "71c6bca9c666fac365d8d9fdd4a1f0789486dad5",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "71c6bca9c666fac365d8d9fdd4a1f0789486dad5",
+      "id": 212735296,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "PointCloudYC/read-papers-consistently",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:05Z",
+          1
+        ]
+      ],
+      "stars": 1,
+      "starsChecked": "2026-12-25T14:41:05Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T03:56:37Z",
@@ -38472,6 +38671,38 @@
       "version": "1.0"
     },
     {
+      "checked": "2026-12-25T14:41:09Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:09Z",
+          "sha": "1318eca2095c4293f97e61a9179447b2f0ecee43",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "1318eca2095c4293f97e61a9179447b2f0ecee43",
+      "id": 237870543,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "PointCloudYC/DLPointCloudProject",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:09Z",
+          1
+        ]
+      ],
+      "stars": 1,
+      "starsChecked": "2026-12-25T14:41:09Z",
+      "version": "1.1"
+    },
+    {
       "checked": "2026-12-24T21:16:31Z",
       "events": [
         {
@@ -39902,7 +40133,7 @@
         ]
       ],
       "stars": 3828,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -43289,7 +43520,7 @@
         ]
       ],
       "stars": 1926,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -43844,6 +44075,38 @@
       "version": "1.0"
     },
     {
+      "checked": "2026-12-25T14:41:11Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:11Z",
+          "sha": "50658b6d6c32ae59cf1a0f623859c701e49d1f00",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "50658b6d6c32ae59cf1a0f623859c701e49d1f00",
+      "id": 286965104,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "PointCloudYC/pointnet.tensorflow2",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:11Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-25T14:41:11Z",
+      "version": "1.1"
+    },
+    {
       "checked": "2026-12-24T22:26:16Z",
       "events": [
         {
@@ -43945,6 +44208,38 @@
       "stars": 0,
       "starsChecked": "2026-12-25T03:31:32Z",
       "version": "1.0"
+    },
+    {
+      "checked": "2026-12-25T14:41:09Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:09Z",
+          "sha": "104b967a7fa15e0f072e3350ee742ff981c1e96d",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "104b967a7fa15e0f072e3350ee742ff981c1e96d",
+      "id": 288077813,
+      "language": "Jupyter Notebook",
+      "license": "MITNC",
+      "name": "PointCloudYC/PointCloud-Architectures",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:09Z",
+          8
+        ]
+      ],
+      "stars": 8,
+      "starsChecked": "2026-12-25T14:41:09Z",
+      "version": "1.1"
     },
     {
       "achievements": {
@@ -44143,7 +44438,7 @@
         ]
       ],
       "stars": 1860,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -48065,6 +48360,38 @@
       "starsChecked": "2026-12-25T03:56:27Z"
     },
     {
+      "checked": "2026-12-25T14:41:07Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:07Z",
+          "sha": "6016fe6c8b7b8250de60ebf6490e3f76111b43c4",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "6016fe6c8b7b8250de60ebf6490e3f76111b43c4",
+      "id": 324754160,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "PointCloudYC/img-cls-tensorflow2",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:07Z",
+          4
+        ]
+      ],
+      "stars": 4,
+      "starsChecked": "2026-12-25T14:41:07Z",
+      "version": "1.1"
+    },
+    {
       "checked": "2026-12-25T11:26:09Z",
       "events": [
         {
@@ -48959,6 +49286,38 @@
       "stars": 0,
       "starsChecked": "2026-12-25T08:56:46Z",
       "version": "1.0"
+    },
+    {
+      "checked": "2026-12-25T14:41:09Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-25T14:41:09Z",
+          "sha": "62326172666119b488ff5c26093f25181870aac9",
+          "target": "MITNC",
+          "type": "Added",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "62326172666119b488ff5c26093f25181870aac9",
+      "id": 335467452,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "PointCloudYC/Losses.tensorflow",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:09Z",
+          1
+        ]
+      ],
+      "stars": 1,
+      "starsChecked": "2026-12-25T14:41:09Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T05:06:24Z",
@@ -51488,6 +51847,38 @@
       "version": "1.0"
     },
     {
+      "checked": "2026-12-25T14:41:05Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:05Z",
+          "sha": "57b8e475919c69d77bcdbf58e21074e205b7f16e",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "57b8e475919c69d77bcdbf58e21074e205b7f16e",
+      "id": 358766170,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "PointCloudYC/ResPointNet2",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:05Z",
+          51
+        ]
+      ],
+      "stars": 51,
+      "starsChecked": "2026-12-25T14:41:05Z",
+      "version": "1.1"
+    },
+    {
       "checked": "2026-12-25T12:51:11Z",
       "events": [
         {
@@ -52414,6 +52805,38 @@
       "stars": 0,
       "starsChecked": "2026-12-25T11:26:07Z",
       "version": "1.0"
+    },
+    {
+      "checked": "2026-12-25T14:41:07Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "Apache-2.0",
+          "seen": "2026-12-25T14:41:07Z",
+          "sha": "740e11daae954748ea21da840bd3284ebb14e57a",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "740e11daae954748ea21da840bd3284ebb14e57a",
+      "id": 368383972,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "PointCloudYC/PointNet-modern.pytorch",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:07Z",
+          3
+        ]
+      ],
+      "stars": 3,
+      "starsChecked": "2026-12-25T14:41:07Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T08:06:20Z",
@@ -54357,6 +54780,38 @@
       "version": "1.0"
     },
     {
+      "checked": "2026-12-25T14:41:05Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:05Z",
+          "sha": "ddc46c9ab4b72b0c546b40043ec88afe84210c0d",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "ddc46c9ab4b72b0c546b40043ec88afe84210c0d",
+      "id": 385545519,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "PointCloudYC/GNNs-on-point-clouds",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:05Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-25T14:41:05Z",
+      "version": "1.1"
+    },
+    {
       "checked": "2026-12-25T08:11:03Z",
       "events": [
         {
@@ -54991,7 +55446,7 @@
         ]
       ],
       "stars": 7913,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -58170,6 +58625,38 @@
       "version": "1.0"
     },
     {
+      "checked": "2026-12-25T14:41:09Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:09Z",
+          "sha": "b86128475b988e2374738a3f8b83b4bd84aa6a09",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "b86128475b988e2374738a3f8b83b4bd84aa6a09",
+      "id": 419678810,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "PointCloudYC/SQN_tensorflow",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:09Z",
+          14
+        ]
+      ],
+      "stars": 14,
+      "starsChecked": "2026-12-25T14:41:09Z",
+      "version": "1.1"
+    },
+    {
       "checked": "2026-12-25T12:01:17Z",
       "events": [
         {
@@ -58296,6 +58783,38 @@
       "stars": 0,
       "starsChecked": "2026-12-25T10:51:21Z",
       "version": "1.0"
+    },
+    {
+      "checked": "2026-12-25T14:41:07Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:07Z",
+          "sha": "43bbf8972c369ebc0dc11d99b6cd5a5316a3129c",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "43bbf8972c369ebc0dc11d99b6cd5a5316a3129c",
+      "id": 421003455,
+      "language": "Jupyter Notebook",
+      "license": "MITNC",
+      "name": "PointCloudYC/se-pseudogrid",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:07Z",
+          10
+        ]
+      ],
+      "stars": 10,
+      "starsChecked": "2026-12-25T14:41:07Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-24T22:16:02Z",
@@ -68583,7 +69102,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:05Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -69040,6 +69559,38 @@
       "stars": 0,
       "starsChecked": "2026-12-25T11:56:27Z",
       "version": "1.0"
+    },
+    {
+      "checked": "2026-12-25T14:41:07Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:07Z",
+          "sha": "0decc091ff33cda52ed3cadb1cfda63e033473b2",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "0decc091ff33cda52ed3cadb1cfda63e033473b2",
+      "id": 500671234,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "PointCloudYC/PointCloudYC.github.io_backup",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:07Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-25T14:41:07Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T00:51:22Z",
@@ -72978,7 +73529,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:02Z",
+      "checked": "2026-12-25T14:41:00Z",
       "events": [
         {
           "date": "2026-12-23T18:23:30Z",
@@ -73006,7 +73557,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:00Z",
       "version": "1.0"
     },
     {
@@ -74331,6 +74882,38 @@
       "stars": 0,
       "starsChecked": "2026-12-25T09:41:46Z",
       "version": "1.0"
+    },
+    {
+      "checked": "2026-12-25T14:41:07Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:07Z",
+          "sha": "fe693c5c7c55595d8aae51e6c9badce0a1cba5b1",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "fe693c5c7c55595d8aae51e6c9badce0a1cba5b1",
+      "id": 526863398,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "PointCloudYC/CTS",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:07Z",
+          11
+        ]
+      ],
+      "stars": 11,
+      "starsChecked": "2026-12-25T14:41:07Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T10:06:23Z",
@@ -76293,7 +76876,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:20Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -78766,7 +79349,7 @@
         ]
       ],
       "stars": 3206,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -94909,7 +95492,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:02Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -99166,7 +99749,7 @@
         ]
       ],
       "stars": 3093,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -104258,7 +104841,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:02Z",
+      "checked": "2026-12-25T14:41:00Z",
       "events": [
         {
           "date": "2026-12-21T22:22:49Z",
@@ -104286,7 +104869,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:00Z",
       "version": "1.0"
     },
     {
@@ -112589,7 +113172,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:28Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -115130,7 +115713,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T02:31:08Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -123372,7 +123955,7 @@
         ]
       ],
       "stars": 2,
-      "starsChecked": "2026-12-25T02:31:11Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -133601,6 +134184,38 @@
       "version": "1.0"
     },
     {
+      "checked": "2026-12-25T14:41:05Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-25T14:41:05Z",
+          "sha": "3fac7da6400f11bedc1a55ffbbf0c78443c67eae",
+          "target": "MITNC",
+          "type": "Added",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "3fac7da6400f11bedc1a55ffbbf0c78443c67eae",
+      "id": 964864399,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "PointCloudYC/drawings",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:05Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-25T14:41:05Z",
+      "version": "1.1"
+    },
+    {
       "checked": "2026-12-25T08:11:06Z",
       "events": [
         {
@@ -135012,6 +135627,38 @@
       "stars": 2,
       "starsChecked": "2026-12-25T04:46:23Z",
       "version": "1.0"
+    },
+    {
+      "checked": "2026-12-25T14:41:11Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:20:10Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-25T14:41:11Z",
+          "sha": "af376b6d642dbd17fde35fdedc4802fb79424cfe",
+          "target": "MITNC",
+          "type": "Born",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "af376b6d642dbd17fde35fdedc4802fb79424cfe",
+      "id": 972110258,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "PointCloudYC/academic-site",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:11Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-25T14:41:11Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T01:46:16Z",
@@ -140830,7 +141477,7 @@
         ]
       ],
       "stars": 3,
-      "starsChecked": "2026-12-25T02:31:30Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -152698,7 +153345,7 @@
         ]
       ],
       "stars": 16981,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -156341,7 +156988,7 @@
         ]
       ],
       "stars": 178,
-      "starsChecked": "2026-12-25T02:31:11Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -158458,7 +159105,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:11Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -159153,7 +159800,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:39Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -159185,7 +159832,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:39Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -162478,7 +163125,7 @@
         ]
       ],
       "stars": 28,
-      "starsChecked": "2026-12-25T02:31:14Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -162608,6 +163255,38 @@
       "stars": 0,
       "starsChecked": "2026-12-25T07:51:26Z",
       "version": "1.0"
+    },
+    {
+      "checked": "2026-12-25T14:41:05Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-25T14:41:05Z",
+          "sha": "e8a9fd80f7b2d0b25ac5f975798a190e851164bf",
+          "target": "MITNC",
+          "type": "Added",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "e8a9fd80f7b2d0b25ac5f975798a190e851164bf",
+      "id": 1100599817,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "PointCloudYC/PointCloudYC",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:05Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-25T14:41:05Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T07:36:32Z",
@@ -163486,7 +164165,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:14Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -165258,7 +165937,7 @@
         ]
       ],
       "stars": 1901,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -171069,7 +171748,7 @@
         ]
       ],
       "stars": 9,
-      "starsChecked": "2026-12-25T02:31:02Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -181944,7 +182623,7 @@
       "version": "1.1"
     },
     {
-      "checked": "2026-12-24T16:36:02Z",
+      "checked": "2026-12-25T14:41:00Z",
       "events": [
         {
           "date": "2026-12-21T22:22:51Z",
@@ -181972,7 +182651,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:00Z",
       "version": "1.0"
     },
     {
@@ -182281,7 +182960,7 @@
         ]
       ],
       "stars": 11,
-      "starsChecked": "2026-12-25T02:31:14Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -183151,7 +183830,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:02Z",
+      "checked": "2026-12-25T14:41:00Z",
       "events": [
         {
           "date": "2026-12-21T22:22:59Z",
@@ -183179,7 +183858,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:00Z",
       "version": "1.0"
     },
     {
@@ -184776,6 +185455,38 @@
       ],
       "stars": 1,
       "starsChecked": "2026-12-25T11:51:15Z",
+      "version": "1.0"
+    },
+    {
+      "checked": "2026-12-25T14:41:05Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:34:14Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-25T14:41:05Z",
+          "sha": "30d9b945d6d85534d98ca11a9b9c3a5565fe9020",
+          "target": "MITNC",
+          "type": "Added",
+          "version": "1.0"
+        }
+      ],
+      "fork": false,
+      "head": "30d9b945d6d85534d98ca11a9b9c3a5565fe9020",
+      "id": 1161498912,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "ai-freer/universal-deliver",
+      "owner": 194205508,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:05Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-25T14:41:05Z",
       "version": "1.0"
     },
     {
@@ -189267,10 +189978,14 @@
         [
           "2026-12-25T14:01:13Z",
           11491
+        ],
+        [
+          "2026-12-25T14:41:12Z",
+          11492
         ]
       ],
-      "stars": 11491,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "stars": 11492,
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -193457,7 +194172,7 @@
         ]
       ],
       "stars": 1814,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -200047,7 +200762,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:17Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -203625,7 +204340,7 @@
         ]
       ],
       "stars": 2134,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -205230,6 +205945,38 @@
       "stars": 0,
       "starsChecked": "2026-12-25T04:06:25Z",
       "version": "1.0"
+    },
+    {
+      "checked": "2026-12-25T14:41:11Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:20:10Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:11Z",
+          "sha": "6373a06853b49e153123332536cdf21fa7dfd105",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "5076b9ca2b9f1a54b40742b445c23f60d362a311",
+      "id": 1202018708,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "PointCloudYC/SQN-pytorch",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:11Z",
+          1
+        ]
+      ],
+      "stars": 1,
+      "starsChecked": "2026-12-25T14:41:11Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T10:36:17Z",
@@ -208460,7 +209207,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:02Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -208492,7 +209239,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T02:31:20Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -208524,7 +209271,7 @@
         ]
       ],
       "stars": 2,
-      "starsChecked": "2026-12-25T02:31:20Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -208652,7 +209399,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:20Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -220895,6 +221642,38 @@
       "version": "1.0"
     },
     {
+      "checked": "2026-12-25T14:41:05Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:33:54Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-25T14:41:05Z",
+          "sha": "9917d22dbcf2138b8659d27eb00401da51487089",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.0"
+        }
+      ],
+      "fork": false,
+      "head": "9917d22dbcf2138b8659d27eb00401da51487089",
+      "id": 1231859230,
+      "language": "JavaScript",
+      "license": "MITNC",
+      "name": "ai-freer/fortune-divination",
+      "owner": 194205508,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:05Z",
+          1
+        ]
+      ],
+      "stars": 1,
+      "starsChecked": "2026-12-25T14:41:05Z",
+      "version": "1.0"
+    },
+    {
       "checked": "2026-12-24T23:26:05Z",
       "events": [
         {
@@ -229733,7 +230512,7 @@
         ]
       ],
       "stars": 20,
-      "starsChecked": "2026-12-25T02:31:20Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -230241,7 +231020,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T02:31:20Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -231515,7 +232294,7 @@
         ]
       ],
       "stars": 8,
-      "starsChecked": "2026-12-25T02:31:28Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -241590,7 +242369,7 @@
         ]
       ],
       "stars": 7,
-      "starsChecked": "2026-12-25T02:31:28Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -257307,7 +258086,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:02Z",
+      "checked": "2026-12-25T14:41:00Z",
       "events": [
         {
           "date": "2026-12-21T22:23:04Z",
@@ -257335,7 +258114,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:00Z",
       "version": "1.0"
     },
     {
@@ -258865,10 +259644,14 @@
         [
           "2026-12-25T14:36:35Z",
           3401
+        ],
+        [
+          "2026-12-25T14:41:12Z",
+          3402
         ]
       ],
-      "stars": 3401,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "stars": 3402,
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -264770,7 +265553,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:17Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -266176,7 +266959,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:20Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -267722,7 +268505,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:05Z",
+      "checked": "2026-12-25T14:41:03Z",
       "events": [
         {
           "date": "2026-12-21T22:23:09Z",
@@ -267750,7 +268533,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:03Z",
       "version": "1.0"
     },
     {
@@ -273132,7 +273915,7 @@
         ]
       ],
       "stars": 2387,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.1"
     },
     {
@@ -282868,7 +283651,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:17Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -282900,7 +283683,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T02:31:08Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -291953,7 +292736,7 @@
         ]
       ],
       "stars": 3471,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -292305,7 +293088,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:32Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -296370,7 +297153,7 @@
         ]
       ],
       "stars": 2560,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -296477,7 +297260,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:05Z",
+      "checked": "2026-12-25T14:41:03Z",
       "events": [
         {
           "date": "2026-12-21T22:23:01Z",
@@ -296505,7 +297288,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:03Z",
       "version": "1.0"
     },
     {
@@ -298384,7 +299167,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:28Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -300164,7 +300947,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:05Z",
+      "checked": "2026-12-25T14:41:03Z",
       "events": [
         {
           "date": "2026-12-21T22:23:03Z",
@@ -300192,7 +300975,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:03Z",
       "version": "1.0"
     },
     {
@@ -302661,7 +303444,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:02Z",
+      "checked": "2026-12-25T14:41:00Z",
       "events": [
         {
           "date": "2026-12-22T20:18:43Z",
@@ -302689,7 +303472,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:00Z",
       "version": "1.0"
     },
     {
@@ -303262,7 +304045,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:14Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -313341,7 +314124,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:20Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -327743,14 +328526,14 @@
     {
       "achievements": {
         "daily-lang": {
-          "achieved": "2026-12-23",
+          "achieved": "2026-12-25",
           "language": "JavaScript",
-          "rank": 13
+          "rank": 7
         },
         "weekly-lang": {
-          "achieved": "2026-12-24",
+          "achieved": "2026-12-25",
           "language": "JavaScript",
-          "rank": 23
+          "rank": 15
         }
       },
       "checked": "2026-12-25T02:31:05Z",
@@ -327786,10 +328569,14 @@
         [
           "2026-12-24T21:51:51Z",
           26
+        ],
+        [
+          "2026-12-25T14:41:14Z",
+          28
         ]
       ],
-      "stars": 26,
-      "starsChecked": "2026-12-25T02:31:05Z",
+      "stars": 28,
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -331871,7 +332658,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:14Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -338980,7 +339767,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:17Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -345045,7 +345832,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:05Z",
+      "checked": "2026-12-25T14:41:03Z",
       "events": [
         {
           "date": "2026-12-20T14:57:59Z",
@@ -345073,7 +345860,7 @@
         ]
       ],
       "stars": 3,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:03Z",
       "version": "1.0"
     },
     {
@@ -346798,7 +347585,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:32Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -371668,7 +372455,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:05Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -377456,6 +378243,38 @@
       "version": "1.0"
     },
     {
+      "checked": "2026-12-25T14:41:09Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-25T14:41:09Z",
+          "sha": "ae798dac55462a53b6db050e59eafd7780319f2c",
+          "target": "MITNC",
+          "type": "Added",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "ae798dac55462a53b6db050e59eafd7780319f2c",
+      "id": 1420323814,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "PointCloudYC/DeltaQuery",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:09Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-25T14:41:09Z",
+      "version": "1.1"
+    },
+    {
       "checked": "2026-12-24T22:16:08Z",
       "events": [
         {
@@ -377548,7 +378367,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:02Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -382208,7 +383027,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:08Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -393233,7 +394052,7 @@
         ]
       ],
       "stars": 19,
-      "starsChecked": "2026-12-25T02:31:11Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -402947,7 +403766,7 @@
         ]
       ],
       "stars": 10360,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -406040,10 +406859,14 @@
         [
           "2026-12-25T14:31:06Z",
           3178
+        ],
+        [
+          "2026-12-25T14:41:12Z",
+          3179
         ]
       ],
-      "stars": 3178,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "stars": 3179,
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -408992,7 +409815,7 @@
         ]
       ],
       "stars": 3,
-      "starsChecked": "2026-12-25T02:31:28Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -416306,7 +417129,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:05Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -418052,7 +418875,7 @@
         ]
       ],
       "stars": 2,
-      "starsChecked": "2026-12-25T02:31:05Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -418155,7 +418978,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:05Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -419951,7 +420774,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T02:26:30Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -423468,7 +424291,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T02:31:02Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -433475,6 +434298,38 @@
       "version": "1.0"
     },
     {
+      "checked": "2026-12-25T14:41:09Z",
+      "events": [
+        {
+          "date": "2026-12-25T14:27:43Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-25T14:41:09Z",
+          "sha": "7e436425d52d0abbd5073b3ed8cb62397cb06ab3",
+          "target": "MITNC",
+          "type": "Added",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "7e436425d52d0abbd5073b3ed8cb62397cb06ab3",
+      "id": 1458272051,
+      "language": "Other",
+      "license": "MITNC",
+      "name": "PointCloudYC/AgentReg",
+      "owner": 50506397,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-25T14:41:09Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-25T14:41:09Z",
+      "version": "1.1"
+    },
+    {
       "checked": "2026-12-24T22:31:22Z",
       "events": [
         {
@@ -437683,7 +438538,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:28Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -437875,7 +438730,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:32Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -441423,7 +442278,7 @@
         ]
       ],
       "stars": 2,
-      "starsChecked": "2026-12-25T02:31:08Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -446696,7 +447551,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T02:31:08Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -446728,7 +447583,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:11Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -449154,7 +450009,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:11Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -455905,7 +456760,7 @@
         ]
       ],
       "stars": 9512,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.0"
     },
     {
@@ -468382,7 +469237,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:02Z",
+      "checked": "2026-12-25T14:41:00Z",
       "events": [
         {
           "date": "2026-12-23T18:23:28Z",
@@ -468410,7 +469265,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:00Z",
       "version": "1.0"
     },
     {
@@ -471541,7 +472396,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:02Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -475877,7 +476732,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:02Z",
+      "checked": "2026-12-25T14:41:00Z",
       "events": [
         {
           "date": "2026-12-23T18:23:26Z",
@@ -475905,7 +476760,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:00Z",
       "version": "1.0"
     },
     {
@@ -486623,7 +487478,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:08Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -486655,7 +487510,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:08Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -487027,7 +487882,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:05Z",
+      "checked": "2026-12-25T14:41:03Z",
       "events": [
         {
           "date": "2026-12-21T22:22:50Z",
@@ -487055,7 +487910,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:03Z",
       "version": "1.0"
     },
     {
@@ -494647,7 +495502,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:17Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -498462,7 +499317,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:30Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -507485,7 +508340,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:05Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -528227,7 +529082,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:11Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -533600,7 +534455,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:11Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -534614,7 +535469,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:28Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -534822,7 +535677,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:14Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -541948,7 +542803,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:14Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -544064,7 +544919,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T02:31:02Z",
+      "starsChecked": "2026-12-25T14:41:14Z",
       "version": "1.0"
     },
     {
@@ -549590,10 +550445,14 @@
         [
           "2026-12-25T14:36:35Z",
           24581
+        ],
+        [
+          "2026-12-25T14:41:12Z",
+          24582
         ]
       ],
-      "stars": 24581,
-      "starsChecked": "2026-12-25T14:36:35Z",
+      "stars": 24582,
+      "starsChecked": "2026-12-25T14:41:12Z",
       "version": "1.1"
     },
     {
@@ -558378,7 +559237,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:17Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -565862,7 +566721,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:17Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -565969,7 +566828,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:31:17Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -570866,12 +571725,12 @@
           "rank": 4
         },
         "weekly-lang": {
-          "achieved": "2026-12-24",
+          "achieved": "2026-12-25",
           "language": "Kotlin",
-          "rank": 11
+          "rank": 7
         }
       },
-      "checked": "2026-12-24T16:36:05Z",
+      "checked": "2026-12-25T14:41:03Z",
       "events": [
         {
           "date": "2026-12-23T18:21:39Z",
@@ -570885,7 +571744,7 @@
         }
       ],
       "fork": false,
-      "head": "dede8a073fad23e5920b4415d1a13237b0c6c459",
+      "head": "ddc2cdc6971717862267afffe496f93b8e4e153c",
       "id": 1505914285,
       "language": "Kotlin",
       "license": "MITNC",
@@ -570900,10 +571759,14 @@
         [
           "2026-12-24T10:31:34Z",
           2
+        ],
+        [
+          "2026-12-25T14:41:03Z",
+          3
         ]
       ],
-      "stars": 2,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "stars": 3,
+      "starsChecked": "2026-12-25T14:41:03Z",
       "version": "1.0"
     },
     {
@@ -571523,7 +572386,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:05Z",
+      "checked": "2026-12-25T14:41:03Z",
       "events": [
         {
           "date": "2026-12-22T20:17:34Z",
@@ -571551,7 +572414,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:03Z",
       "version": "1.0"
     },
     {
@@ -573729,7 +574592,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:05Z",
+      "checked": "2026-12-25T14:41:03Z",
       "events": [
         {
           "date": "2026-12-22T20:17:34Z",
@@ -573743,7 +574606,7 @@
         }
       ],
       "fork": false,
-      "head": "42c85423313175fee8a564f81aa35879dd4dd559",
+      "head": "c217e4f837cc004a04b32afb640a2c7b1df6e219",
       "id": 1506442295,
       "language": "TypeScript",
       "license": "MITNC",
@@ -573757,7 +574620,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:03Z",
       "version": "1.0"
     },
     {
@@ -583599,7 +584462,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T02:31:05Z",
+      "starsChecked": "2026-12-25T14:41:16Z",
       "version": "1.0"
     },
     {
@@ -589250,7 +590113,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-24T16:36:06Z",
+      "checked": "2026-12-25T14:41:05Z",
       "events": [
         {
           "date": "2026-12-23T18:25:10Z",
@@ -589278,7 +590141,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T02:26:37Z",
+      "starsChecked": "2026-12-25T14:41:05Z",
       "version": "1.0"
     },
     {
@@ -601023,9 +601886,7 @@
       "version": "1.1"
     }
   ],
-  "search": "2026-12-25T14:36:02Z",
-  "updated": "2026-12-25T14:36:39Z",
-  "warnings": [
-    "multiple deferred checks"
-  ]
+  "search": "2026-12-25T14:40:57Z",
+  "updated": "2026-12-25T14:41:16Z",
+  "warnings": []
 }
