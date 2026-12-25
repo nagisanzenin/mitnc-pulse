@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from badges import render_micro_plate
+from verify import VERSION_EVENTS, VERSIONS, current_version
 
 # Semantic Midnight Rain channels (zero rogue purple / legacy emerald).
 # Each entry: (label, dark=(bg, fg, accent), light=(bg, fg, accent))
@@ -37,6 +38,10 @@ LABELS = {
 }
 
 
+def last_adoption(row):
+    return next(e for e in reversed(row["events"]) if e["type"] not in VERSION_EVENTS)
+
+
 def metrics(snapshot):
     end = datetime.datetime.fromisoformat(snapshot["updated"])
     start = end - datetime.timedelta(hours=24)
@@ -52,7 +57,7 @@ def metrics(snapshot):
         "repositories": len(active),
         "owners": len({row["owner"] for row in active}),
         "adoptions-24h": sum(
-            start < datetime.datetime.fromisoformat(row["events"][-1]["date"]) <= end
+            start < datetime.datetime.fromisoformat(last_adoption(row)["date"]) <= end
             for row in active
         ),
     }
@@ -79,6 +84,16 @@ def publish(snapshot, directory=Path("docs/badges")):
     for key, value in counts.items():
         (directory / f"{key}.svg").write_text(svg(key, value, theme="dark"))
         (directory / f"{key}-light.svg").write_text(svg(key, value, theme="light"))
+    versions = {
+        version: sum(
+            not r["fork"] and current_version(r) == version
+            for r in snapshot["repositories"]
+        )
+        for version in VERSIONS
+    }
     (directory / "metrics.json").write_text(
-        json.dumps({"updated": snapshot["updated"], **counts}, indent=2) + "\n"
+        json.dumps(
+            {"updated": snapshot["updated"], **counts, "versions": versions}, indent=2
+        )
+        + "\n"
     )

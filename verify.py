@@ -18,8 +18,14 @@ def api(path):
 
 
 REFERENCE = "bc8d0643b011cede4a1d27c413a438071597829b7492bf761d0a4c99ba44c8e9"
+# the-shop/mitnc v1.1, commit 8dea197056e82416279401cd7223d6ff8ad0f198
+REFERENCE_11 = "5161ef4cde7a013c601238faf822eada12c1dc8276441cb0122e58f1fac119bb"
+VERSIONS = ("1.0", "1.1")
+VERSION_EVENTS = ("Upgraded", "Downgraded")
 ROOT = re.compile(r"(?:licen[cs]e|copying)(?:\.(?:md|txt|rst))?", re.IGNORECASE)
-_COPYRIGHT_LINE = r"[ \t]*(?:Copyright|COPYRIGHT)[ \t]+(?:(?:\([cC]\)|©)[ \t]*[^\n]+|\d[^\n]+)"
+_COPYRIGHT_LINE = (
+    r"[ \t]*(?:Copyright|COPYRIGHT)[ \t]+(?:(?:\([cC]\)|©)[ \t]*[^\n]+|\d[^\n]+)"
+)
 COPYRIGHT_BLOCK = re.compile(
     rf"^{_COPYRIGHT_LINE}(?:\r?\n(?:[ \t]*\r?\n)*{_COPYRIGHT_LINE})*$",
     re.MULTILINE,
@@ -45,10 +51,18 @@ PRIOR_HEADINGS = (
 
 
 def identify(text):
+    label = identify_versioned(text)
+    return "MITNC" if label in VERSIONS else label
+
+
+def identify_versioned(text):
     cleaned = text.lstrip("\ufeff")
     normal = " ".join(COPYRIGHT_BLOCK.sub("", cleaned, count=1).split())
-    if hashlib.sha256(normal.encode()).hexdigest() == REFERENCE:
-        return "MITNC"
+    digest = hashlib.sha256(normal.encode()).hexdigest()
+    if digest == REFERENCE:
+        return "1.0"
+    if digest == REFERENCE_11:
+        return "1.1"
     if re.search(r"MITNC|NO CLAUDE", text, re.IGNORECASE):
         return "Variant"
     # Match distinctive headings at the start. An embedded license name in
@@ -79,7 +93,7 @@ def identify(text):
         title,
     )
     if grant:
-        terms = title[grant.end():].lstrip(", ")
+        terms = title[grant.end() :].lstrip(", ")
         if (
             terms.startswith("provided that ")
             and "permission notice appear in all copies" in terms
@@ -134,7 +148,7 @@ def primary_file(files):
     )["path"]
 
 
-def read(repo, files):
+def read(repo, files, *, versioned=False):
     if not files:
         return "None"
     if len(files) > 4:
@@ -145,18 +159,30 @@ def read(repo, files):
             return "Multiple" if len(files) > 1 else "Other"
         b = api(f"repos/{repo}/git/blobs/{f['sha']}")
         labels.append(
-            identify(base64.b64decode(b["content"]).decode("utf8", "replace"))
+            identify_versioned(base64.b64decode(b["content"]).decode("utf8", "replace"))
         )
-    if len(files) == 1:
-        return labels[0]
-    return "MITNC" if all(label == "MITNC" for label in labels) else "Multiple"
+    if len(files) > 1 and (labels[0] not in VERSIONS or len(set(labels)) != 1):
+        return "Multiple"
+    return labels[0] if versioned or labels[0] not in VERSIONS else "MITNC"
+
+
+def current_version(row):
+    # The legacy snapshot contains only verified 1.0 matches.
+    return row.get("version", "1.0") if row["license"] == "MITNC" else None
+
+
+def inspect_files(repo, files):
+    label = read(repo, files, versioned=True)
+    if label in VERSIONS:
+        return "MITNC", label
+    return label, "1.0" if label == "MITNC" else None
 
 
 def verify(repo, old=None):
     if not valid(repo):
         raise ValueError("invalid repo")
     head, files = tree(repo, "HEAD")
-    current = read(repo, files)
+    current, version = inspect_files(repo, files)
     if current != "MITNC" and not old:
         return None
     meta = api("repos/" + repo)
@@ -177,42 +203,77 @@ def verify(repo, old=None):
         "path": primary_file(files),
         "events": list(old["events"]) if old else [],
     }
-    if old and old["license"] == current:
+    if version:
+        row["version"] = version
+    old_version = current_version(old) if old else None
+    if old and old["license"] == current and old_version == version:
         return row
-    path = row["path"] if current == "MITNC" else old["path"]
-    if current != "MITNC" and old["license"] != "MITNC":
+    if not version and not old_version:
         return row
-    paths = (
-        [path] + [f["path"] for f in files if f["path"] != path]
-        if current == "MITNC"
-        else [path]
+
+    path = row["path"] if version else old["path"]
+    paths = [path] + (
+        [f["path"] for f in files if f["path"] != path] if version else []
     )
     for candidate in paths:
-        history = api(f"repos/{repo}/commits?sha={head}&path={candidate}&per_page=12")
-        # The fast path has only the last change. Fetch older revisions when
-        # that commit merely edited an already adopted license.
+        key = f"repos/{repo}/commits?sha={head}&path={candidate}&per_page=12"
+        history = api(key)
+        changes = []
+        target, target_version = current, version
         for c in history:
             parents = c["parents"]
-            before = "None" if not parents else read(repo, tree(repo, parents[0]["sha"])[1])
-            if current == "MITNC" and before == "MITNC":
-                key = f"repos/{repo}/commits?sha={head}&path={candidate}&per_page=12"
-                if key in CACHE:
-                    CACHE.pop(key)
-                    history.extend(api(key)[1:])
-                continue
-            if current != "MITNC" and before != "MITNC":
+            before, prior = (
+                inspect_files(repo, tree(repo, parents[0]["sha"])[1])
+                if parents
+                else ("None", None)
+            )
+            if not target_version and not prior:
                 break
-            kind = classify(before, not parents) if current == "MITNC" else "Left"
-            event = {
-                "type": kind,
-                "sha": c["sha"],
-                "date": c["commit"]["committer"]["date"],
-                "previous": before,
-                "target": current,
-                "seen": now(),
-                "path": candidate,
-            }
-            if not any(e["sha"] == event["sha"] for e in row["events"]):
-                row["events"].append(event)
-            return row
+            if target_version != prior:
+                if prior and target_version:
+                    kind = "Upgraded" if target_version > prior else "Downgraded"
+                else:
+                    kind = classify(before, not parents) if target_version else "Left"
+                event = {
+                    "type": kind,
+                    "sha": c["sha"],
+                    "date": c["commit"]["committer"]["date"],
+                    "previous": before,
+                    "target": target,
+                    "seen": now(),
+                    "path": candidate,
+                }
+                if target_version:
+                    event["version"] = target_version
+                if prior:
+                    event["previousVersion"] = prior
+                changes.append(event)
+
+                # The 1.0-only verifier mistook some upgrades for exits.
+                # Replace only the same commit after verifying both versions.
+                last = row["events"][-1] if row["events"] else None
+                if (
+                    last
+                    and last["sha"] == event["sha"]
+                    and last["type"] == "Left"
+                    and last["target"] == "Variant"
+                    and prior
+                    and target_version
+                ):
+                    event["seen"] = last["seen"]
+                    row["events"].pop()
+                    old_version = prior
+
+                # First discovery may be several versions after adoption.
+                # Continue back to the original transition, not the upgrade.
+                if not prior or not target_version or prior == old_version:
+                    known = {e["sha"] for e in row["events"]}
+                    row["events"].extend(
+                        e for e in reversed(changes) if e["sha"] not in known
+                    )
+                    return row
+                target, target_version = before, prior
+            if key in CACHE:
+                CACHE.pop(key)
+                history.extend(api(key)[1:])
     raise ValueError("history inconclusive")

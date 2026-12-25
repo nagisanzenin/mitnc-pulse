@@ -9,6 +9,8 @@ import urllib.parse
 
 CODE_SEARCH_COOLDOWN = 480
 RATE_LIMIT_MARGIN = 5
+# Independent cursors keep a deep 1.0 backlog from delaying discovery of 1.1.
+CODE_11 = '"LicenseRef-MITNC-1.1" path:/'
 CODE_SLICES = (
     '"LicenseRef-MITNC-1.0" path:/ size:5165..5168',
     '"LicenseRef-MITNC-1.0" path:/ size:5169..5171',
@@ -111,18 +113,22 @@ def discover(full=False, state=None):
         return names
 
     code_limit = 10 if full else 1
+    new_version = state.get("next_code_version", "1.1") == "1.1"
     slice_idx = int(state.get("code_slice") or 0) % len(CODE_SLICES)
     code_page = max(1, min(10, int(state.get("code_page") or 1)))
+    page11 = max(1, min(10, int(state.get("code_page_11") or 1)))
     seen_cursors = set()
     completed = True
     for step in range(code_limit):
-        if (slice_idx, code_page) in seen_cursors:
+        query, cursor = (
+            (CODE_11, page11) if new_version else (CODE_SLICES[slice_idx], code_page)
+        )
+        if (query, cursor) in seen_cursors:
             break
-        seen_cursors.add((slice_idx, code_page))
-        query = CODE_SLICES[slice_idx]
+        seen_cursors.add((query, cursor))
         try:
             data = api(
-                f"search/code?q={urllib.parse.quote(query)}&per_page=100&page={code_page}"
+                f"search/code?q={urllib.parse.quote(query)}&per_page=100&page={cursor}"
             )
         except RateLimited as e:
             delay = max(e.retry_after or 0, CODE_SEARCH_COOLDOWN)
@@ -139,19 +145,29 @@ def discover(full=False, state=None):
             r = row["repository"]
             if not r["private"] and "/" not in row["path"]:
                 names[r["full_name"]] = r["id"]
-        print("code", f"s{slice_idx}:p{code_page}", len(names), flush=True)
+        print(
+            "code",
+            f"v1.1:p{cursor}" if new_version else f"s{slice_idx}:p{cursor}",
+            len(names),
+            flush=True,
+        )
         total = data.get("total_count")
         exhausted = (
             not data["items"]
-            or code_page >= 10
-            or (total is not None and code_page * 100 >= total)
+            or cursor >= 10
+            or (total is not None and cursor * 100 >= total)
             or (total is None and len(data["items"]) < 100)
         )
-        if exhausted:
+        if new_version:
+            page11 = 1 if exhausted else cursor + 1
+            state["code_page_11"] = page11
+        elif exhausted:
             slice_idx = (slice_idx + 1) % len(CODE_SLICES)
             code_page = 1
         else:
             code_page += 1
+        new_version = not new_version
+        state["next_code_version"] = "1.1" if new_version else "1.0"
         state["code_slice"] = slice_idx
         state["code_page"] = code_page
         if step + 1 < code_limit:

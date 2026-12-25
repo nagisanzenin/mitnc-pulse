@@ -491,22 +491,23 @@ def render_micro_plate(
     )
 
 
-def render_license_badge(status, *, theme="dark"):
+def render_license_badge(status, *, theme="dark", version=None):
     """Render a 24px Midnight Rain MITNC license status micro-plate."""
     if status not in ("verified", "stale", "inactive"):
         raise ValueError(f"Unsupported license status: {status}")
     if theme not in THEMES:
         raise ValueError(f"Unsupported badge theme: {theme}")
     right_bg, right_fg, accent = LICENSE_STATUS_STYLES[(status, theme)]
+    label = f"MITNC {version}" if version else "MITNC"
     return render_micro_plate(
-        "MITNC",
+        label,
         status.upper(),
         right_bg=right_bg,
         right_fg=right_fg,
         accent=accent,
         theme=theme,
-        aria_label=f"MITNC {status}",
-        left_width=66,
+        aria_label=f"{label} {status}",
+        left_width=82 if version else 66,
         right_width=72,
     )
 

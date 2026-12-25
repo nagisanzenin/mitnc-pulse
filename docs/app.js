@@ -29,7 +29,11 @@ const colors = {
   Added: "var(--added)",
   Unknown: "var(--unknown)",
   Left: "#d46653",
+  Upgraded: "var(--gold)",
+  Downgraded: "var(--added)",
 };
+const isVersionChange = (e) => e.type === "Upgraded" || e.type === "Downgraded";
+const isAdoption = (e) => e.target === "MITNC" && !isVersionChange(e);
 const label = (k) => (k === "Born" ? "Born MITNC" : k);
 const tag = (k) => `<span class="tag ${k}">${label(k)}</span>`;
 const count = (list, key) =>
@@ -178,11 +182,11 @@ function licenseBadgeCode(r, theme, format) {
   const darkSrc = `${base}badges/${r.id}.svg`;
   const lightSrc = `${base}badges/${r.id}-light.svg`;
   if (theme === "system") {
-    return `<a href="${repoUrl}" target="_blank" rel="noopener noreferrer">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="${darkSrc}"/>\n    <img src="${lightSrc}" alt="${r.name} | MITNC Pulse" width="138" height="24"/>\n  </picture>\n</a>`;
+    return `<a href="${repoUrl}" target="_blank" rel="noopener noreferrer">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="${darkSrc}"/>\n    <img src="${lightSrc}" alt="${r.name} | MITNC Pulse" height="24"/>\n  </picture>\n</a>`;
   }
   const src = theme === "light" ? lightSrc : darkSrc;
   if (format === "html") {
-    return `<a href="${repoUrl}" target="_blank" rel="noopener noreferrer"><img src="${src}" alt="${r.name} | MITNC Pulse" width="138" height="24"/></a>`;
+    return `<a href="${repoUrl}" target="_blank" rel="noopener noreferrer"><img src="${src}" alt="${r.name} | MITNC Pulse" height="24"/></a>`;
   }
   return `[![MITNC Pulse](${src})](${repoUrl})`;
 }
@@ -225,8 +229,8 @@ function renderLicensePlateSection(
   </div>
   <div class="badge-license-deck">
     <div class="badge-license-pair">
-      <div class="preview-stage dark compact"><span class="stage-tag">Dark</span><img src="badges/${r.id}.svg" alt="MITNC ${verified ? "verified" : "inactive"} (dark)" width="138" height="24"></div>
-      <div class="preview-stage light compact"><span class="stage-tag">Light</span><img src="badges/${r.id}-light.svg" alt="MITNC ${verified ? "verified" : "inactive"} (light)" width="138" height="24"></div>
+      <div class="preview-stage dark compact"><span class="stage-tag">Dark</span><img src="badges/${r.id}.svg" alt="MITNC ${verified ? "verified" : "inactive"} (dark)" height="24"></div>
+      <div class="preview-stage light compact"><span class="stage-tag">Light</span><img src="badges/${r.id}-light.svg" alt="MITNC ${verified ? "verified" : "inactive"} (light)" height="24"></div>
     </div>
     <div class="badge-license-snippet">
       <pre id="license-code"></pre>
@@ -478,7 +482,7 @@ function chart() {
   }));
   for (const { e } of events) {
     const g = groups[Math.floor((Date.parse(e.date) - groups[0].t) / step)];
-    if (!g || e.type === "Left" || e.date > data.updated) continue;
+    if (!g || !isAdoption(e) || e.date > data.updated) continue;
     g.v[e.type] = (g.v[e.type] || 0) + 1;
     g.total++;
   }
@@ -631,6 +635,27 @@ function bars(pairs, key = "prev") {
       .join("") || "<p>No results yet.</p>"
   );
 }
+function versionChart() {
+  const counts = count(active, (r) => r.version);
+  const versions = ["1.0", "1.1"].map((version) => {
+    const n = counts.get(version) || 0;
+    const share = active.length ? (100 * n) / active.length : 0;
+    const percent = share > 0 && share < 0.1 ? "<0.1%" : share.toFixed(1) + "%";
+    return {
+      version,
+      n,
+      share,
+      percent,
+      href: filterLink("version", version, "active"),
+    };
+  });
+  return `<section class="versions box" aria-label="License version distribution">
+    <div class="version-head"><h2>License versions</h2><a href="#live?kind=Upgraded">Upgrade history →</a></div>
+    <div class="version-chart">
+    <div class="version-track" aria-hidden="true">${versions.map(({ share }) => `<i style="width:${share}%"></i>`).join("")}</div>
+    <div class="version-keys">${versions.map(({ version, n, percent, href }) => `<a href="${href}"><i></i><span>MITNC ${version}</span><b>${fmt(n)}</b><small>${esc(percent)}</small></a>`).join("")}</div>
+    </div></section>`;
+}
 function overview(refresh = false, period = "24") {
   const migrated = active.filter((r) => r.last.type === "Migrated");
   const kinds = count(active, (r) => r.last.type);
@@ -698,6 +723,7 @@ function overview(refresh = false, period = "24") {
    .join("")}</div></section>
  <section class="box chart movement"><div class="row"><h2>Adoption origins</h2><a href="#active">View all →</a></div>
  <p>How active repositories adopted MITNC</p>${originFlow(licenses, rest, kinds)}</section></div>
+ ${versionChart()}
  <div class="row section recent"><h2>Recently detected</h2><svg class="trace" width="100" height="28" viewBox="0 0 100 28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M0 15H21L25 11L29 15H39L43 23L49 2L54 26L60 11L64 15H100"/></svg><a href="#live">Full feed →</a></div>${table(events.slice(0, 10))}
  <p class="section">Partial coverage · ${fmt(data.pending)} candidates queued · Forks excluded · <a href="#data">How we verify</a></p>`;
   if ($("#more-licenses")) {
@@ -761,12 +787,12 @@ function activity() {
     if (windowed)
       return r.events.filter(
         (e) =>
-          e.type !== "Left" &&
+          isAdoption(e) &&
           e.date <= data.updated &&
           Date.parse(e.date) >= from &&
           Date.parse(e.date) < from + step,
       );
-    if (live) return $("#latest")?.checked ? [r.last] : r.events;
+    if (live) return $("#latest")?.checked ? [r.latest] : r.events;
     if (page === "last-day") {
       const elapsed = Date.parse(data.updated) - Date.parse(r.last.date);
       return r.license === "MITNC" && elapsed >= 0 && elapsed < 86400000
@@ -775,16 +801,19 @@ function activity() {
     }
     if (custom) {
       const event = r.events.findLast((e) =>
-        page === "migrated" ? e.type === "Migrated" : e.target === "MITNC",
+        page === "migrated" ? e.type === "Migrated" : isAdoption(e),
       );
       return event ? [event] : [];
     }
     return [r.last];
   }
+  const currentVersion = activeOnly || page === "last-day";
+  const eventTypes =
+    live && !windowed ? Object.keys(colors) : Object.keys(colors).slice(0, 4);
   const preset = { new: "Born", migrations: "Migrated" }[page];
   main.innerHTML =
     (custom ? intro(...custom) : intro("Activity", description)) +
-    `${live ? `<div class="tools"><span id="checked" aria-live="polite">Snapshot ${new Date(data.updated).toLocaleTimeString()}</span><a href="feed.xml">RSS ↗</a><button id="refresh">↻ Refresh</button></div>` : ""}${page === "migrations" ? migrationMap() : ""}<div class="filters"><input type="search" aria-label="Repository" placeholder="Search repo, owner or GitHub URL…"><select id="kind" aria-label="Event">${options(["All events", ...Object.keys(colors)])}</select><select id="lang" aria-label="Language">${options(["All languages", ...new Set(all.map((r) => r.language).sort())])}</select><select id="prev" aria-label="Previous license">${options(["All origins", ...new Set(all.flatMap((r) => r.events.map((e) => e.previous)).sort())])}</select>
+    `${live ? `<div class="tools"><span id="checked" aria-live="polite">Snapshot ${new Date(data.updated).toLocaleTimeString()}</span><a href="feed.xml">RSS ↗</a><button id="refresh">↻ Refresh</button></div>` : ""}${page === "migrations" ? migrationMap() : ""}<div class="filters"><input type="search" aria-label="Repository" placeholder="Search repo, owner or GitHub URL…"><select id="kind" aria-label="Event">${options(["All events", ...eventTypes])}</select><select id="version" aria-label="${currentVersion ? "Current MITNC version" : "MITNC version at event"}"><option value="">All versions</option><option value="1.1">MITNC 1.1</option><option value="1.0">MITNC 1.0</option></select><select id="lang" aria-label="Language">${options(["All languages", ...new Set(all.map((r) => r.language).sort())])}</select><select id="prev" aria-label="Previous license">${options(["All origins", ...new Set(all.flatMap((r) => r.events.map((e) => e.previous)).sort())])}</select>
  <select id="order" aria-label="Sort by">${options(live && !windowed ? ["Recently detected", "Most stars", "Oldest commit", "Latest commit"] : ["Newest", "Most stars", "Oldest"])}</select></div>
  <div class="row filter-summary"><div><small id="total"></small> · <a id="reset" href="#live">Reset</a></div><div class="filter-options">${live && !windowed ? '<label><input id="latest" type="checkbox"> Latest per repo</label>' : ""}<label><input id="forks" type="checkbox"> Include forks</label></div></div><div id="results" style="margin-top:12px"></div>`;
   $("#reset").onclick = (e) => {
@@ -795,7 +824,7 @@ function activity() {
   };
   if ($("#latest")) $("#latest").checked = args.get("latest") === "1";
   if (preset) $("#kind").value = preset;
-  for (const key of ["prev", "kind", "lang"])
+  for (const key of ["prev", "kind", "lang", "version"])
     if (
       args.has(key) &&
       Array.from($("#" + key).options).some((o) => o.value === args.get(key))
@@ -816,8 +845,13 @@ function activity() {
       )
       .flatMap((r) => visibleEvents(r).map((e) => ({ r, e })))
       .filter(
-        ({ e }) =>
+        ({ r, e }) =>
           (!$("#kind").selectedIndex || e.type === $("#kind").value) &&
+          (!$("#version").value ||
+            $("#version").value ===
+              (currentVersion
+                ? r.version
+                : e.version || e.previousVersion || "1.0")) &&
           (!$("#prev").selectedIndex || e.previous === $("#prev").value),
       )
       .sort((a, b) =>
@@ -844,6 +878,16 @@ function activity() {
   }
   refreshView = filter;
   main.oninput = (event) => {
+    if (event.target.id === "version") {
+      const current = params();
+      if (event.target.value) current.set("version", event.target.value);
+      else current.delete("version");
+      history.replaceState(
+        null,
+        "",
+        "#" + page + (current.size ? "?" + current : ""),
+      );
+    }
     if (event.target.id === "latest") {
       const current = params();
       if (event.target.checked) current.set("latest", "1");
@@ -876,7 +920,7 @@ function details(r) {
   main.innerHTML = `<div class="repo-hero"><a href="#live">← Activity</a></div><div id="repo-workbench"><section class="panel box repo-card"><h1>${r.name}</h1>
  <p>${esc(r.language)} · ☆ ${fmt(r.stars)} · ${r.fork ? "Fork · " : ""}Last verified ${date(r.checked)} ${r.stale ? "· Recheck pending" : ""}</p>
  ${starDetail(r)}
- <h2>${r.license === "MITNC" ? "MITNC-1.0 verified" : "No longer verified as MITNC"}</h2>
+ <h2>${r.license === "MITNC" ? `MITNC-${r.version} verified` : "No longer verified as MITNC"}</h2>
  <div class="actions"><a class="button primary" href="${gh + r.name}">GitHub ↗</a>${r.path ? `<a class="button" href="${gh + r.name}/blob/${r.head}/${r.path}">License evidence ↗</a>` : ""}<button id="share">Download share card</button><a class="button" href="#badges?repo=${r.name}">Badge workbench →</a></div>
  ${renderLicensePlateSection(r, licenseState.theme, licenseState.format, false)}</section>
  ${achievementSection}</div>
@@ -911,13 +955,13 @@ function details(r) {
 }
 function about() {
   main.innerHTML = `<article class="about">
-  <div class="signal">License guide // MITNC-1.0</div>
+  <div class="signal">License guide // 1.0 + 1.1</div>
   <h1>About MITNC</h1>
-  <p class="lede">MITNC stands for <strong>MIT + No Claude</strong>. It gives most people broad permission to use and share a work while withholding those rights from Anthropic and other parties defined in the license.</p>
-  <div class="actions"><a class="button primary" href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">MITNC on GitHub ↗</a><a class="button" href="https://github.com/the-shop/mitnc/blob/main/LICENSE" target="_blank" rel="noopener">Read the full license ↗</a></div>
-  <section><h2>What can I do with the work?</h2><p>If the exclusion doesn’t apply to you, you can use, change, redistribute and sell the work under the license terms. Copies or substantial portions must include the copyright notice, permission notice and Section 2. The exclusion also carries through to redistributions, sublicenses and derivative works.</p></section>
-  <section><h2>Who is excluded?</h2><p>Section 2 covers Anthropic, its affiliates, people acting on their behalf and specified systems they control. The restriction extends beyond AI training. See the license for the full definitions and conditions.</p></section>
-  <section><h2>What does Pulse track?</h2><p>MITNC Pulse is an independent tracker. We compare root license files in public GitHub repositories against a reference copy of MITNC-1.0. We exclude forks by default. A README mention alone doesn’t count.</p>
+  <p class="lede">MITNC is a family of source-available licenses. The project calls version 1.1 <strong>MIT + No Capture</strong> and version 1.0 <strong>MIT + No Claude</strong>.</p>
+  <div class="actions"><a class="button primary" href="${gh}the-shop/mitnc" target="_blank" rel="noopener">MITNC on GitHub ↗</a><a class="button" href="${gh}the-shop/mitnc/blob/v1.1/LICENSE">Read 1.1 ↗</a><a class="button" href="${gh}the-shop/mitnc/blob/v1.0/LICENSE">Read 1.0 ↗</a></div>
+  <section><h2>What changed in 1.1?</h2><p>Version 1.0 names Anthropic in its exclusion. Version 1.1 defines exclusions by conduct, including how AI providers restrict research or access to models. Check the exact license in the repository and its Section 2 for the full criteria and exceptions.</p></section>
+  <section><h2>How are upgrades counted?</h2><p>Pulse counts a repository once across both versions. Switching from 1.0 to 1.1 updates its current version and records an upgrade. The original adoption date and origin stay the same.</p><a href="#live?kind=Upgraded">Browse upgrades →</a></section>
+  <section><h2>What does Pulse track?</h2><p>Pulse independently checks public GitHub repositories against both published license texts. Forks are excluded by default. A README mention alone doesn’t count.</p>
   <div class="actions"><a href="#active">Browse verified repositories →</a><a href="#badges">Get a badge →</a><a href="#data">How we verify →</a></div></section></article>`;
 }
 function badgesPage() {
@@ -994,8 +1038,8 @@ function badgesPage() {
   function renderOverviewCards() {
     const sampleLicense = sampleRepo
       ? `<div class="badge-license-pair">
-          <div class="preview-stage dark compact"><span class="stage-tag">GitHub Dark</span><img src="badges/${sampleRepo.id}.svg" alt="MITNC verified (dark)" width="138" height="24"></div>
-          <div class="preview-stage light compact"><span class="stage-tag">GitHub Light</span><img src="badges/${sampleRepo.id}-light.svg" alt="MITNC verified (light)" width="138" height="24"></div>
+          <div class="preview-stage dark compact"><span class="stage-tag">GitHub Dark</span><img src="badges/${sampleRepo.id}.svg" alt="MITNC verified (dark)" height="24"></div>
+          <div class="preview-stage light compact"><span class="stage-tag">GitHub Light</span><img src="badges/${sampleRepo.id}-light.svg" alt="MITNC verified (light)" height="24"></div>
         </div>`
       : "";
     const metricStrip = `<div class="badge-metrics-showcase">
@@ -1051,7 +1095,7 @@ function badgesPage() {
     const achs = repoAchievements(r);
     const verified = r.license === "MITNC";
     const statusText = verified
-      ? "MITNC-1.0 verified"
+      ? `MITNC-${r.version} verified`
       : "No longer verified as MITNC";
     const achievementsHtml = achs.length
       ? `<section class="panel box achievements">
@@ -1065,7 +1109,7 @@ function badgesPage() {
     r.fork
       ? "Forks receive the license status plate above; Top 25 Trending and Ranking medals are reserved for active non-fork repositories."
       : !verified
-        ? "This repository is no longer verified as MITNC-1.0, so new achievement medals are paused."
+        ? "This repository is no longer verified as MITNC, so new achievement medals are paused."
         : `No Top ${BADGE_TOP} Trending or Ranking medal yet. Reach the Top ${BADGE_TOP} in Trending (24h/7d) or Rankings — overall or within ${esc(r.language)} — and your dynamic achievement medal will unlock here automatically.`
   }</p>
   <div class="badge-overview-links"><a href="#trending">Explore Trending →</a><a href="#rankings">View Rankings →</a></div>
@@ -1125,7 +1169,7 @@ ${achievementsHtml}`;
     if (validName) {
       result.innerHTML = `<section class="panel box badge-empty-ach">
   <h2>${esc(q)} is not indexed yet</h2>
-  <p>Submit the repository on GitHub so Pulse can verify its root MITNC-1.0 license. Once verified (usually within 5–10 minutes), Pulse closes the issue with your ready-to-paste README badge.</p>
+  <p>Submit the repository on GitHub so Pulse can verify its root MITNC-1.0 or MITNC-1.1 license. Once verified (usually within 5–10 minutes), Pulse closes the issue with your ready-to-paste README badge.</p>
   <div class="actions"><a class="button primary" href="${submitHref}">Submit ${esc(q)} on GitHub ↗</a></div>
 </section>`;
       return;
@@ -1154,7 +1198,8 @@ function methodology() {
     `<section class="panel box"><h2>Use the data</h2><div class="actions"><a class="button primary" href="api/v1.json">JSON API ↗</a><a class="button" href="feed.xml">RSS feed ↗</a><a class="button" href="${project}/blob/main/README.md">API guide ↗</a></div>
  <pre>GET ${base}api/v1.json</pre><p>Last run ${date(data.updated)} · ${fmt(data.pending)} queued candidates · ${data.errors} deferred checks in this batch. ${data.processed == null ? "" : fmt(data.processed) + " repositories checked."} Scans are scheduled every 5 minutes. GitHub can delay or skip runs.</p></section>
  <section class="panel box"><h2>How verification works</h2>
- <p>We search public GitHub commits and code, then compare a single root LICENSE, LICENCE or COPYING file to the <a href="${gh}the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE">pinned MITNC-1.0 text</a>, ignoring whitespace and the copyright line. Mentions alone never count.</p>
+ <p>We search public GitHub commits and code, then compare root LICENSE, LICENCE or COPYING files with the pinned <a href="${gh}the-shop/mitnc/blob/v1.0/LICENSE">MITNC-1.0</a> and <a href="${gh}the-shop/mitnc/blob/v1.1/LICENSE">MITNC-1.1</a> texts. We normalize whitespace and a copyright block. Mentions alone never count.</p>
+ <p>${tag("Upgraded")} A verified switch from 1.0 to 1.1. The reverse is a downgrade. Neither counts as a new adoption. Active lists show current versions. Activity shows the version at each event.</p>
  <p>${tag("Born")} The file appears in a root commit of the visible history. Imports and history rewrites may obscure earlier terms.</p>
  <p>${tag("Migrated")} The first parent has a recognizable prior license. Pulse estimates license names from text patterns, including AGPL, LGPL, MPL, ISC, Unlicense, WTFPL and CC0.</p>
  <p>${tag("Added")} No supported root file in the parent. This makes no claim about earlier licensing.</p>
@@ -1303,6 +1348,13 @@ function table(items) {
       !params().has("from") &&
       $("#order")?.value === "Recently detected");
   const ranked = page === "rankings";
+  const currentVersion = [
+    "active",
+    "migrations",
+    "new",
+    "last-day",
+    "rankings",
+  ].includes(page);
   const heading = discoveries ? "Detected" : "Commit";
   return `<div class="table box"><table><thead><tr><th>${ranked ? "Rank · " : ""}Repository</th><th>Event</th><th class="wide">Previous</th><th class="hide">Language</th><th class="wide">Stars</th><th>${heading} ↗</th></tr></thead><tbody>${items
     .map(({ r, e }, i) => {
@@ -1310,9 +1362,15 @@ function table(items) {
       const future =
         !discoveries && Date.parse(time) > Date.parse(data.updated);
       const when = future ? "Clock skew" : age(time);
+      const version = currentVersion
+        ? r.version
+        : e.version || e.previousVersion || "1.0";
+      const change = isVersionChange(e)
+        ? e.previousVersion + " → " + e.version
+        : version;
       const title = `Commit ${date(e.date)} · Detected ${date(seen(e))} · ${e.sha}`;
       return `<tr data-event="${eventKey(r, e)}"><td><div class="identity">${ranked ? `<strong class="rank">${i + 1}</strong>` : ""}${repoName(r)}</div>${r.stale ? "<small>Recheck pending</small>" : ""}${r.fork ? "<small>Fork</small>" : ""}</td>
-  <td><a href="${filterLink("kind", e.type, "live")}">${tag(e.type)}</a><small class="compact"> ${ranked ? "☆ " + fmt(r.stars) : e.type === "Migrated" ? "from " + esc(e.previous) : ""}</small></td>
+  <td><a href="${filterLink("kind", e.type, "live")}">${tag(e.type)}</a> <small class="event-version">${esc(change)}</small><small class="compact"> ${ranked ? "☆ " + fmt(r.stars) : e.type === "Migrated" ? "from " + esc(e.previous) : ""}</small></td>
   <td class="wide">${e.previous === "None" ? "—" : `<a href="${filterLink("prev", e.previous, "live")}">${esc(e.previous)}</a>`}</td>
   <td class="hide"><a href="${filterLink("lang", r.language)}">${esc(r.language)}</a></td>
   <td class="wide"><a class="stars" href="${gh + r.name}/stargazers">☆ ${fmt(r.stars)}</a></td>
@@ -1375,7 +1433,8 @@ function rankings() {
   const summaries = $(".rank-grid");
   const allOwners = summaries.querySelector(".row a");
   allOwners.onclick = (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
     $(".ranking-tabs").scrollIntoView({ block: "start" });
   };
   const toggle = document.createElement("button");
@@ -1462,7 +1521,13 @@ async function load(force = false) {
     const previous = first ? null : rememberFeed();
     data = next;
     failed = false;
-    all = data.repositories.map((r) => ({ ...r, last: r.events.at(-1) }));
+    all = data.repositories.map((r) => ({
+      ...r,
+      version: r.version || (r.license === "MITNC" ? "1.0" : null),
+      latest: r.events.at(-1),
+      // Version changes belong in the feed, not in origin or adoption counts.
+      last: r.events.findLast((e) => !isVersionChange(e)),
+    }));
     active = all.filter((r) => !r.fork && r.license === "MITNC");
     computeAchievements();
     events = all

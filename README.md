@@ -1,6 +1,6 @@
 # MITNC Pulse
 
-A public timeline of GitHub projects adopting, changing, or leaving [MITNC-1.0](https://github.com/the-shop/mitnc).
+A public timeline of GitHub projects adopting, changing, or leaving [MITNC](https://github.com/the-shop/mitnc). Pulse verifies both [1.0 · MIT + No Claude](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE) and [1.1 · MIT + No Capture](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE).
 
 [Dashboard](https://mitncpulse.dev/) · [Activity](https://mitncpulse.dev/#live) · [RSS](https://mitncpulse.dev/feed.xml) · [JSON](https://mitncpulse.dev/api/v1.json)
 
@@ -33,6 +33,10 @@ Overview sums the last sampled GitHub star counts of all active non-fork reposit
 
 The [activity feed](https://mitncpulse.dev/#live) and RSS use discovery time so a backfilled or future-dated commit cannot stay pinned at the top. Choose Latest commit to inspect repository history. The [rankings](https://mitncpulse.dev/#rankings) compare active repositories by stars and owners by [project count](https://mitncpulse.dev/#rankings?by=owners) or [total stars](https://mitncpulse.dev/#rankings?by=owners&sort=stars). Owner totals sum the latest star counts across active non-fork MITNC repositories grouped by GitHub account ID. Select Repos or Stars to sort the owner list, then select the same column again to reverse it. See the [design guidelines](DESIGN.md).
 
+### License versions
+
+[MITNC 1.0](https://mitncpulse.dev/#active?version=1.0) and [MITNC 1.1](https://mitncpulse.dev/#active?version=1.1) share one set of adopters. A verified 1.0 → 1.1 switch appears in [upgrade history](https://mitncpulse.dev/#live?kind=Upgraded). Version changes preserve the original adoption date and origin. They do not add a project to the rolling count. Pulse compares normalized text with two pinned references and rejects mentions, modified terms and conflicting license files.
+
 ### Adoption origins
 
 The chart counts each active, non-fork repository once using its latest transition. The four categories sum to the headline number.
@@ -50,7 +54,7 @@ Fetch [api/v1.json](https://mitncpulse.dev/api/v1.json) without authentication. 
 
 - `updated` records the last batch and `search` the most recent successful discovery. `pending` counts unverified leads and `errors` counts deferred checks in that batch.
 - Each entry in `repositories` has a numeric GitHub ID, name, owner ID, language, stars, fork flag, last checked time, head SHA, root file path, and current license classification. If `stale` is true, the last recheck failed.
-- Each `events` item records a type, previous and target licenses, commit SHA, commit date, path and discovery time. The last event describes the most recently observed transition. Build evidence links as `https://github.com/{name}/commit/{sha}`.
+- Each `events` item records a type, previous and target licenses, commit SHA, commit date, path and discovery time. The last event describes the most recently observed transition. Active rows keep `license: "MITNC"` and expose a `version` string. Events use `version` for MITNC targets and `previousVersion` for MITNC sources. Skip `Upgraded` and `Downgraded` when computing adoption dates. The `versions` map in [metrics.json](https://mitncpulse.dev/badges/metrics.json) counts active non-fork repositories by version. Build evidence links as `https://github.com/{name}/commit/{sha}`.
 - Use `/mitnc-pulse/badges/{id}.svg` for a project's last known status. Copy the complete Markdown from its detail page.
 
 ## Run locally

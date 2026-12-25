@@ -90,7 +90,7 @@ def comment_for(outcome, name, row=None, achievement=None):
         badges = _badge_section(name, row, achievement)
         return (
             "✅ **Verified — added to Pulse.**\n\n"
-            f"[{name}](https://github.com/{name}) is recorded as using MITNC-1.0."
+            f"[{name}](https://github.com/{name}) is recorded as using MITNC-{row.get('version', '1.0')}."
             f"{evidence}{badges}\n\n"
             f"[Pulse entry]({SITE}#repo/{name}) · "
             f"[Get badges]({SITE}#badges?repo={name}) · "
@@ -98,7 +98,7 @@ def comment_for(outcome, name, row=None, achievement=None):
             "Closing this issue. Thanks for the submission!"
         )
     return (
-        f"We checked `{name}` but could not verify the pinned MITNC-1.0 license "
+        f"We checked `{name}` but could not verify MITNC-1.0 or MITNC-1.1 "
         "in a supported root LICENSE, LICENCE or COPYING file, so it was not "
         f"added to Pulse. See the [verification method]({SITE}#data).\n\n"
         "If the repository adopts MITNC later, please open a new issue."

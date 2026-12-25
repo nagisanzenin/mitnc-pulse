@@ -1919,3 +1919,137 @@ tr:hover .spark {
     gap: 3px;
   }
 }
+
+/* Active license versions share the same total as Adoption origins. */
+:root[data-theme] .versions {
+  background: linear-gradient(110deg, #151f26e8, #0c1117ed 65%, #1a1b15ed);
+  border: 1px solid var(--line);
+  padding: 16px 24px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 78px);
+}
+.charts:has(+ .versions) {
+  margin-bottom: 20px;
+}
+.version-head a {
+  font: 600 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.version-head h2 {
+  margin: 0 0 4px;
+}
+.version-track {
+  display: flex;
+  height: 6px;
+  background: #28333b;
+}
+.version-track i,
+.version-keys i {
+  background: var(--green);
+}
+.version-track i:last-child,
+.version-keys a:last-child i {
+  background: var(--gold);
+}
+.version-keys,
+.version-keys a {
+  display: flex;
+  align-items: center;
+}
+.version-keys {
+  justify-content: space-between;
+  gap: 12px;
+}
+.version-keys a {
+  min-height: 44px;
+  gap: 10px;
+  font: 600 12px var(--mono);
+  color: var(--ink);
+}
+.version-keys i {
+  width: 8px;
+  height: 8px;
+}
+.version-keys b {
+  color: var(--green);
+  font-size: 16px;
+}
+.version-keys a:last-child b {
+  color: var(--gold);
+}
+.version-keys small,
+.event-version {
+  color: var(--muted);
+  font: 12px var(--mono);
+  white-space: nowrap;
+}
+.event-version {
+  display: inline-block;
+}
+:root[data-theme] .Upgraded {
+  color: var(--gold);
+  background: #ffeb421a;
+}
+:root[data-theme] .Downgraded {
+  color: var(--added);
+  background: #99a9ff24;
+}
+@media (max-width: 850px) {
+  :root[data-theme] .versions {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px 16px 8px;
+  }
+  .version-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .version-head h2 {
+    font-size: 22px;
+  }
+  .version-head a {
+    text-align: right;
+    font-size: 10px;
+  }
+  .version-keys a {
+    gap: 6px;
+  }
+}
+@media (max-width: 540px) {
+  .version-keys a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+    padding: 10px 0;
+    font-size: 11px;
+  }
+  .version-keys i {
+    display: none;
+  }
+  .version-keys a span {
+    grid-column: 1/-1;
+  }
+  .version-keys b {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .version-keys small {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .version-keys a:last-child {
+    text-align: right;
+  }
+  .version-head a {
+    max-width: 118px;
+    white-space: nowrap;
+  }
+  .version-keys b {
+    font-size: 15px;
+  }
+}

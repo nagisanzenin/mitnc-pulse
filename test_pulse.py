@@ -62,7 +62,9 @@ class Tests(unittest.TestCase):
                 self.assertEqual(classify(name), "Migrated")
                 self.assertEqual(identify(text + "\nMITNC clause"), "Variant")
         self.assertEqual(identify("See Mozilla Public License Version 2.0"), "Other")
-        self.assertEqual(identify("GNU Lesser General Public License Version 2.10"), "Other")
+        self.assertEqual(
+            identify("GNU Lesser General Public License Version 2.10"), "Other"
+        )
         self.assertEqual(identify("MIT Non-Commercial License (MIT-NC)"), "Other")
 
     def test_prior_isc_and_zero_clause(self):
@@ -71,12 +73,101 @@ class Tests(unittest.TestCase):
             "and/or distribute this software for any purpose with or without fee "
             "is hereby granted"
         )
-        isc = grant + " provided that the above copyright notice and this permission notice appear in all copies."
-        zero = grant + '. THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES'
+        isc = (
+            grant
+            + " provided that the above copyright notice and this permission notice appear in all copies."
+        )
+        zero = (
+            grant
+            + '. THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES'
+        )
         self.assertEqual(identify("ISC License\n" + isc), "ISC")
         self.assertEqual(identify(isc.replace("and/or", "and")), "ISC")
         self.assertEqual(identify("BSD Zero Clause License\n" + zero), "0BSD")
         self.assertEqual(identify(grant), "Other")
+
+    def test_supported_versions_and_mixed_files(self):
+        import base64
+        import hashlib
+        import verify as ver
+        from pathlib import Path
+
+        text = "New reference\nCopyright (c) 2026 Example\nExact terms"
+        digest = hashlib.sha256(b"New reference Exact terms").hexdigest()
+        with patch.object(ver, "REFERENCE_11", digest):
+            self.assertEqual(
+                ver.identify_versioned(text.replace("Example", "Alice")), "1.1"
+            )
+            self.assertEqual(ver.identify(text), "MITNC")
+            self.assertEqual(ver.identify(text + " MITNC extra terms"), "Variant")
+            self.assertEqual(ver.identify("LicenseRef-MITNC-1.1"), "Variant")
+            files = [{"size": 120, "sha": str(i)} for i in range(2)]
+            blobs = [
+                {"content": base64.b64encode(t.encode()).decode()}
+                for t in (text, Path("LICENSE").read_text())
+            ]
+            with patch.object(ver, "api", side_effect=blobs):
+                self.assertEqual(
+                    ver.inspect_files("org/repo", files), ("Multiple", None)
+                )
+
+    @patch("verify.api")
+    @patch("verify.tree")
+    @patch("verify.read")
+    def test_version_history(self, read, tree, api):
+        from metrics import metrics
+        import verify as ver
+
+        stamp = "2026-12-25T06:00:00Z"
+        first = "2026-12-19T06:00:00Z"
+        meta = dict(
+            private=False,
+            id=42,
+            full_name="org/repo",
+            owner={"id": 2},
+            stargazers_count=1,
+            language=None,
+            fork=False,
+        )
+
+        def change(sha, date):
+            return dict(
+                sha=sha,
+                parents=[{"sha": "parent"}],
+                commit={"committer": {"date": date}},
+            )
+
+        tree.return_value = ("head", [{"path": "LICENSE"}])
+        a, b = change("a", first), change("b", stamp)
+        read.side_effect = ["1.1", "1.0", "MIT"]
+        api.side_effect = [meta, [b, a]]
+        row = ver.verify("org/repo")
+        self.assertEqual(row["license"], "MITNC")
+        self.assertEqual(row["version"], "1.1")
+        self.assertEqual([e["type"] for e in row["events"]], ["Migrated", "Upgraded"])
+        self.assertEqual(row["events"][-1]["previousVersion"], "1.0")
+        totals = metrics({"updated": stamp, "repositories": [row]})
+        self.assertEqual(totals["adoptions-24h"], 0)
+        self.assertEqual(totals["migrated"], 1)
+        self.assertEqual(totals["all-time"], 1)
+        self.assertEqual(totals["repositories"], 1)
+
+        # Repair a mistaken departure without duplicating the same SHA.
+        old = {**row, "license":"Variant", "events":[row["events"][0],
+               dict(row["events"][1], type="Left", target="Variant", seen=stamp)]}
+        read.side_effect = ["1.1", "1.0"]
+        api.side_effect = [meta, [b]]
+        fixed = ver.verify("org/repo", old)
+        self.assertEqual([e["type"] for e in fixed["events"]], ["Migrated", "Upgraded"])
+        self.assertEqual(fixed["events"][-1]["seen"], stamp)
+        read.side_effect = ["1.1"]
+        api.side_effect = [meta]
+        self.assertEqual(ver.verify("org/repo", fixed)["events"], fixed["events"])
+        read.side_effect = ["1.0", "1.1"]
+        api.side_effect = [meta, [change("c", stamp)]]
+        reverted = ver.verify("org/repo", fixed)
+        self.assertEqual(reverted["events"][-1]["type"], "Downgraded")
+        self.assertEqual(metrics({"updated": stamp, "repositories":[reverted]})["adoptions-24h"], 0)
 
     def test_types(self):
         self.assertEqual(classify("None", True), "Born")
@@ -93,7 +184,12 @@ class Tests(unittest.TestCase):
             self.assertEqual(
                 row["license"] == "MITNC", row["events"][-1]["type"] != "Left"
             )
+            self.assertEqual(row.get("version"), row["events"][-1].get("version"))
             for e in row["events"]:
+                self.assertEqual(e["target"] == "MITNC", e.get("version") in ("1.0", "1.1"))
+                if e["type"] in ("Upgraded", "Downgraded"):
+                    self.assertEqual({e["previousVersion"], e["version"]}, {"1.0", "1.1"})
+                    self.assertEqual(e["previous"], "MITNC")
                 self.assertRegex(e["sha"], COMMIT_ID)
                 self.assertTrue(ROOT.fullmatch(e["path"]))
 
@@ -648,6 +744,9 @@ class Tests(unittest.TestCase):
                 self.assertEqual(lic.attrib["height"], "24")
                 self.assertEqual(lic.attrib["aria-label"], f"MITNC {status}")
 
+        for version in ("1.0", "1.1"):
+            badge = ET.fromstring(render_license_badge("verified", version=version))
+            self.assertEqual(badge.attrib["aria-label"], f"MITNC {version} verified")
         inactive = ET.fromstring(
             render_badge("daily", 1, language="Python", theme="dark", active=False)
         )
@@ -1094,6 +1193,10 @@ class Tests(unittest.TestCase):
             {"items": []},
             {"total_count": 250, "items": full_page},
             {"items": []},
+            {"total_count": 250, "items": full_page},
+            {"items": []},
+            {"total_count": 150, "items": short_page},
+            {"items": []},
             {"total_count": 200, "items": short_page},
             {"items": []},
             discover.RateLimited("HTTP 429", 60),
@@ -1109,29 +1212,30 @@ class Tests(unittest.TestCase):
         with (
             patch.object(discover, "api", side_effect=fake_api),
             patch.object(discover.time, "sleep"),
-            patch.object(discover.time, "time", side_effect=[1000.0, 1000.0, 2000.0, 2000.0, 3000.0, 3000.0]),
+            patch.object(discover.time, "time", side_effect=[1000.0, 1000.0, 2000.0, 2000.0, 3000.0, 3000.0, 4000.0, 4000.0, 5000.0, 5000.0]),
         ):
-            # Run 1: slice 0 page 1 returns 100 items -> advances to slice 0 page 2.
             discover.discover(state=state)
-            self.assertEqual(state["code_slice"], 0)
+            self.assertEqual(state["code_page_11"], 2)
+            discover.discover(state=state)
             self.assertEqual(state["code_page"], 2)
-            # Run 2: slice 0 page 2 returns <100 items -> advances to slice 1 page 1.
+            discover.discover(state=state)
+            self.assertEqual(state["code_page_11"], 1)
+            self.assertEqual(state["code_page"], 2)
             discover.discover(state=state)
             self.assertEqual(state["code_slice"], 1)
             self.assertEqual(state["code_page"], 1)
-            # Run 3: slice 1 page 1 hits 429 -> cursor MUST stay at slice 1 page 1.
+            # A rate limit must leave both independent cursors intact.
             discover.discover(state=state)
+            self.assertEqual(state["next_code_version"], "1.1")
+            self.assertEqual(state["code_page_11"], 1)
             self.assertEqual(state["code_slice"], 1)
             self.assertEqual(state["code_page"], 1)
             self.assertEqual(discover.search_failures, [])
 
         code_calls = [urllib.parse.unquote(u) for u in calls if u.startswith("search/code")]
-        self.assertIn(discover.CODE_SLICES[0], code_calls[0])
-        self.assertIn("&page=1", code_calls[0])
-        self.assertIn(discover.CODE_SLICES[0], code_calls[1])
-        self.assertIn("&page=2", code_calls[1])
-        self.assertIn(discover.CODE_SLICES[1], code_calls[2])
-        self.assertIn("&page=1", code_calls[2])
+        for i, page in enumerate([1, 1, 2, 2, 1]):
+            self.assertIn(discover.CODE_11 if i % 2 == 0 else discover.CODE_SLICES[0], code_calls[i])
+            self.assertIn(f"&page={page}", code_calls[i])
 
     def test_refresh_stars_batch_300(self):
         import stars

@@ -9,6 +9,7 @@ from pathlib import Path
 from badges import publish_trending_badges, render_license_badge
 from metrics import publish
 from update import DATA
+from verify import VERSIONS, current_version
 
 
 def build():
@@ -34,7 +35,10 @@ def build():
     field(channel, "description", "Observed license changes on GitHub")
     events = []
     license_cache = {
-        (status, theme): render_license_badge(status, theme=theme)
+        (status, theme, version): render_license_badge(
+            status, theme=theme, version=version
+        )
+        for version in (None, *VERSIONS)
         for status in ("verified", "stale", "inactive")
         for theme in ("dark", "light")
     }
@@ -46,12 +50,22 @@ def build():
         label = "verified" if r["license"] == "MITNC" else "inactive"
         if r.get("stale"):
             label = "stale"
-        (badge_dir / f"{r['id']}.svg").write_text(license_cache[(label, "dark")])
-        (badge_dir / f"{r['id']}-light.svg").write_text(license_cache[(label, "light")])
+        (badge_dir / f"{r['id']}.svg").write_text(
+            license_cache[(label, "dark", current_version(r))]
+        )
+        (badge_dir / f"{r['id']}-light.svg").write_text(
+            license_cache[(label, "light", current_version(r))]
+        )
     for e, name in sorted(events, key=lambda pair: pair[0]["seen"], reverse=True)[:100]:
         item = ET.SubElement(channel, "item")
         link = f"https://github.com/{name}/commit/{e['sha']}"
-        field(item, "title", f"{name} · {e['type']} · {e['previous']} → {e['target']}")
+        previous = (
+            f"MITNC-{e['previousVersion']}"
+            if e.get("previousVersion")
+            else e["previous"]
+        )
+        target = f"MITNC-{e['version']}" if e.get("version") else e["target"]
+        field(item, "title", f"{name} · {e['type']} · {previous} → {target}")
         field(item, "link", link)
         field(item, "guid", link)
         field(
