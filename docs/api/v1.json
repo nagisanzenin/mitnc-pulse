@@ -1,7 +1,7 @@
 {
-  "errors": 1,
+  "errors": 2,
   "pending": 1,
-  "processed": 73,
+  "processed": 77,
   "repositories": [
     {
       "achievements": {
@@ -5118,7 +5118,7 @@
         ]
       ],
       "stars": 2105,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.1"
     },
     {
@@ -12751,7 +12751,7 @@
         ]
       ],
       "stars": 3126,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -16520,7 +16520,7 @@
         ]
       ],
       "stars": 6200,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -23041,7 +23041,7 @@
         ]
       ],
       "stars": 2689,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -28139,7 +28139,7 @@
         ]
       ],
       "stars": 22247,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -30069,7 +30069,7 @@
         ]
       ],
       "stars": 2390,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -30926,7 +30926,7 @@
         ]
       ],
       "stars": 182,
-      "starsChecked": "2026-12-25T19:41:04Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -35876,7 +35876,7 @@
           "rank": 1
         }
       },
-      "checked": "2026-12-25T09:11:18Z",
+      "checked": "2026-12-26T07:51:21Z",
       "events": [
         {
           "date": "2026-12-21T14:25:30Z",
@@ -35904,7 +35904,7 @@
         ]
       ],
       "stars": 10,
-      "starsChecked": "2026-12-25T22:11:34Z",
+      "starsChecked": "2026-12-26T07:51:21Z",
       "version": "1.0"
     },
     {
@@ -37394,7 +37394,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:21Z",
+      "starsChecked": "2026-12-26T07:51:33Z",
       "version": "1.0"
     },
     {
@@ -37561,7 +37561,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:21Z",
+      "starsChecked": "2026-12-26T07:51:33Z",
       "version": "1.0"
     },
     {
@@ -37689,7 +37689,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:21Z",
+      "starsChecked": "2026-12-26T07:51:33Z",
       "version": "1.0"
     },
     {
@@ -39000,7 +39000,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:23Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -39320,7 +39320,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:23Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -41060,7 +41060,7 @@
         ]
       ],
       "stars": 3828,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -44487,7 +44487,7 @@
         ]
       ],
       "stars": 1928,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -45405,7 +45405,7 @@
         ]
       ],
       "stars": 1860,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -46282,6 +46282,38 @@
       ],
       "stars": 2,
       "starsChecked": "2026-12-26T01:51:28Z",
+      "version": "1.0"
+    },
+    {
+      "checked": "2026-12-26T07:51:28Z",
+      "events": [
+        {
+          "date": "2026-12-26T07:48:24Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-26T07:51:28Z",
+          "sha": "9252cf0dedce1a4db7d02fef729f4d9ac9b72c69",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.0"
+        }
+      ],
+      "fork": false,
+      "head": "1e7a4cafb5ebf84bcd9af93f759d71bfe78a0bf7",
+      "id": 297959715,
+      "language": "Java",
+      "license": "MITNC",
+      "name": "grossopa/hamster-selenium",
+      "owner": 4200796,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-26T07:51:28Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-26T07:51:28Z",
       "version": "1.0"
     },
     {
@@ -57109,7 +57141,7 @@
         ]
       ],
       "stars": 7918,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -62335,7 +62367,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:23Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -65995,7 +66027,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:18Z",
+      "checked": "2026-12-26T07:51:21Z",
       "events": [
         {
           "date": "2026-12-21T14:29:36Z",
@@ -66023,7 +66055,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:34Z",
+      "starsChecked": "2026-12-26T07:51:21Z",
       "version": "1.0"
     },
     {
@@ -81575,7 +81607,7 @@
         ]
       ],
       "stars": 3207,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -91323,7 +91355,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:01Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -102271,7 +102303,7 @@
         ]
       ],
       "stars": 3093,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -105342,7 +105374,7 @@
           "rank": 17
         }
       },
-      "checked": "2026-12-25T09:06:13Z",
+      "checked": "2026-12-26T07:51:07Z",
       "events": [
         {
           "date": "2026-12-20T16:23:40Z",
@@ -105370,7 +105402,7 @@
         ]
       ],
       "stars": 14,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:07Z",
       "version": "1.0"
     },
     {
@@ -111368,7 +111400,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:23Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -115348,7 +115380,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:22Z",
+      "checked": "2026-12-26T07:51:24Z",
       "events": [
         {
           "date": "2026-12-21T14:22:00Z",
@@ -115376,7 +115408,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:24Z",
       "version": "1.0"
     },
     {
@@ -117359,7 +117391,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:22Z",
+      "checked": "2026-12-26T07:51:24Z",
       "events": [
         {
           "date": "2026-12-20T16:27:12Z",
@@ -117387,7 +117419,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:24Z",
       "version": "1.0"
     },
     {
@@ -122367,7 +122399,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:25Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -123119,7 +123151,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:25Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -142758,7 +142790,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:25Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -144902,7 +144934,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:25Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -145037,7 +145069,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:01Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -147523,7 +147555,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:01Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -148689,7 +148721,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:01Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -148917,7 +148949,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:22Z",
+      "checked": "2026-12-26T07:51:24Z",
       "events": [
         {
           "date": "2026-12-21T14:25:44Z",
@@ -148945,7 +148977,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:24Z",
       "version": "1.0"
     },
     {
@@ -151004,7 +151036,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:04Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -153022,7 +153054,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:04Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -154341,7 +154373,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:04Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -157475,7 +157507,7 @@
         ]
       ],
       "stars": 16984,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -158295,7 +158327,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:22Z",
+      "checked": "2026-12-26T07:51:16Z",
       "events": [
         {
           "date": "2026-12-20T16:29:49Z",
@@ -158306,10 +158338,21 @@
           "target": "MITNC",
           "type": "Added",
           "version": "1.0"
+        },
+        {
+          "date": "2026-12-25T09:51:48Z",
+          "path": "LICENSE",
+          "previous": "MITNC",
+          "previousVersion": "1.0",
+          "seen": "2026-12-26T07:51:16Z",
+          "sha": "1388612b51dc0f8b1be7b0569e8b20d477aa160a",
+          "target": "MITNC",
+          "type": "Upgraded",
+          "version": "1.1"
         }
       ],
       "fork": false,
-      "head": "7b441b32cd1e760148b480ac5a3e6b91c47d66bb",
+      "head": "1388612b51dc0f8b1be7b0569e8b20d477aa160a",
       "id": 1058142205,
       "language": "Other",
       "license": "MITNC",
@@ -158323,8 +158366,8 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
-      "version": "1.0"
+      "starsChecked": "2026-12-26T07:51:16Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-26T02:46:44Z",
@@ -158490,7 +158533,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:04Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -161065,7 +161108,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:09Z",
+      "checked": "2026-12-26T07:51:04Z",
       "events": [
         {
           "date": "2026-12-20T16:24:14Z",
@@ -161093,7 +161136,7 @@
         ]
       ],
       "stars": 2,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:04Z",
       "version": "1.0"
     },
     {
@@ -165959,7 +166002,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:24Z",
+      "checked": "2026-12-26T07:51:26Z",
       "events": [
         {
           "date": "2026-12-20T16:26:52Z",
@@ -165987,7 +166030,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:26Z",
       "version": "1.0"
     },
     {
@@ -170263,7 +170306,7 @@
         ]
       ],
       "stars": 1901,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -172061,7 +172104,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:15Z",
+      "checked": "2026-12-26T07:51:10Z",
       "events": [
         {
           "date": "2026-12-20T16:23:50Z",
@@ -172089,7 +172132,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:10Z",
       "version": "1.0"
     },
     {
@@ -175252,7 +175295,7 @@
         ]
       ],
       "stars": 3,
-      "starsChecked": "2026-12-25T19:41:06Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -175444,7 +175487,7 @@
         ]
       ],
       "stars": 8,
-      "starsChecked": "2026-12-25T19:41:06Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -186449,7 +186492,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:24Z",
+      "checked": "2026-12-26T07:51:18Z",
       "events": [
         {
           "date": "2026-12-20T16:27:54Z",
@@ -186477,11 +186520,11 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:34Z",
+      "starsChecked": "2026-12-26T07:51:18Z",
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:24Z",
+      "checked": "2026-12-26T07:51:18Z",
       "events": [
         {
           "date": "2026-12-20T16:27:56Z",
@@ -186509,7 +186552,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:34Z",
+      "starsChecked": "2026-12-26T07:51:18Z",
       "version": "1.0"
     },
     {
@@ -194735,7 +194778,7 @@
         ]
       ],
       "stars": 11496,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -197107,6 +197150,38 @@
       "version": "1.0"
     },
     {
+      "checked": "2026-12-26T07:51:28Z",
+      "events": [
+        {
+          "date": "2026-12-26T07:48:47Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-26T07:51:28Z",
+          "sha": "594d7c3c588d0f2847cb4d60d77b86d930bf6a4a",
+          "target": "MITNC",
+          "type": "Added",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "594d7c3c588d0f2847cb4d60d77b86d930bf6a4a",
+      "id": 1175318547,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "crayon3shawn/payslip-checker",
+      "owner": 40197412,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-26T07:51:28Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-26T07:51:28Z",
+      "version": "1.1"
+    },
+    {
       "checked": "2026-12-25T19:01:45Z",
       "events": [
         {
@@ -198561,7 +198636,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T19:36:21Z",
+      "starsChecked": "2026-12-26T07:51:33Z",
       "version": "1.0"
     },
     {
@@ -199006,7 +199081,7 @@
         ]
       ],
       "stars": 1819,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -201574,7 +201649,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:25Z",
+      "checked": "2026-12-26T07:51:21Z",
       "events": [
         {
           "date": "2026-12-25T09:02:09Z",
@@ -201588,7 +201663,7 @@
         }
       ],
       "fork": false,
-      "head": "2abe7963caf2a4b9a6e47f8a9b4d1c53ec2b5a49",
+      "head": "7c3529ff4f1984ee1e02de1d4b716c4f202a3014",
       "id": 1182242657,
       "language": "TypeScript",
       "license": "MITNC",
@@ -201602,7 +201677,7 @@
         ]
       ],
       "stars": 2,
-      "starsChecked": "2026-12-25T22:11:34Z",
+      "starsChecked": "2026-12-26T07:51:21Z",
       "version": "1.1"
     },
     {
@@ -204562,7 +204637,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T19:41:06Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -209360,7 +209435,7 @@
         ]
       ],
       "stars": 2134,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -212767,7 +212842,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:24Z",
+      "checked": "2026-12-26T07:51:26Z",
       "events": [
         {
           "date": "2026-12-20T16:27:23Z",
@@ -212795,7 +212870,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:26Z",
       "version": "1.0"
     },
     {
@@ -213158,7 +213233,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T19:41:01Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -213258,7 +213333,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T19:41:01Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -224138,7 +224213,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:18Z",
+      "checked": "2026-12-26T07:51:21Z",
       "events": [
         {
           "date": "2026-12-20T16:27:30Z",
@@ -224166,7 +224241,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:34Z",
+      "starsChecked": "2026-12-26T07:51:21Z",
       "version": "1.0"
     },
     {
@@ -225838,7 +225913,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:22Z",
+      "checked": "2026-12-26T07:51:16Z",
       "events": [
         {
           "date": "2026-12-20T16:29:38Z",
@@ -225849,10 +225924,21 @@
           "target": "MITNC",
           "type": "Migrated",
           "version": "1.0"
+        },
+        {
+          "date": "2026-12-25T09:51:53Z",
+          "path": "LICENSE",
+          "previous": "MITNC",
+          "previousVersion": "1.0",
+          "seen": "2026-12-26T07:51:16Z",
+          "sha": "73dd04cb5d0d96bff6e62aa1ea8b77013cad9d85",
+          "target": "MITNC",
+          "type": "Upgraded",
+          "version": "1.1"
         }
       ],
       "fork": false,
-      "head": "66134e5b2e45a31537d41fdc87ea17693b1b73ae",
+      "head": "73dd04cb5d0d96bff6e62aa1ea8b77013cad9d85",
       "id": 1229481173,
       "language": "Python",
       "license": "MITNC",
@@ -225866,8 +225952,8 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
-      "version": "1.0"
+      "starsChecked": "2026-12-26T07:51:16Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T23:26:17Z",
@@ -227355,7 +227441,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:24Z",
+      "checked": "2026-12-26T07:51:18Z",
       "events": [
         {
           "date": "2026-12-20T16:29:35Z",
@@ -227366,10 +227452,21 @@
           "target": "MITNC",
           "type": "Added",
           "version": "1.0"
+        },
+        {
+          "date": "2026-12-25T09:52:05Z",
+          "path": "LICENSE",
+          "previous": "MITNC",
+          "previousVersion": "1.0",
+          "seen": "2026-12-26T07:51:18Z",
+          "sha": "ff81a52de097ac0e1b835a84011dedf9ae6a64f0",
+          "target": "MITNC",
+          "type": "Upgraded",
+          "version": "1.1"
         }
       ],
       "fork": false,
-      "head": "4ecf41dcf3f97efc58f91ab3e8c946686707fc36",
+      "head": "ff81a52de097ac0e1b835a84011dedf9ae6a64f0",
       "id": 1233176978,
       "language": "Python",
       "license": "MITNC",
@@ -227383,8 +227480,8 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:34Z",
-      "version": "1.0"
+      "starsChecked": "2026-12-26T07:51:18Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T10:26:13Z",
@@ -230921,7 +231018,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:24Z",
+      "checked": "2026-12-26T07:51:18Z",
       "events": [
         {
           "date": "2026-12-20T16:29:33Z",
@@ -230932,10 +231029,21 @@
           "target": "MITNC",
           "type": "Added",
           "version": "1.0"
+        },
+        {
+          "date": "2026-12-25T09:51:58Z",
+          "path": "LICENSE",
+          "previous": "MITNC",
+          "previousVersion": "1.0",
+          "seen": "2026-12-26T07:51:18Z",
+          "sha": "47f711e1a9dc295f107167b94648ff695215391c",
+          "target": "MITNC",
+          "type": "Upgraded",
+          "version": "1.1"
         }
       ],
       "fork": false,
-      "head": "f33e91252aaf388ba6943cefec02c0260dc781f5",
+      "head": "47f711e1a9dc295f107167b94648ff695215391c",
       "id": 1239046940,
       "language": "Other",
       "license": "MITNC",
@@ -230949,8 +231057,8 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T22:11:34Z",
-      "version": "1.0"
+      "starsChecked": "2026-12-26T07:51:18Z",
+      "version": "1.1"
     },
     {
       "achievements": {
@@ -236289,7 +236397,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:09Z",
+      "checked": "2026-12-26T07:51:04Z",
       "events": [
         {
           "date": "2026-12-21T14:09:46Z",
@@ -236317,7 +236425,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:04Z",
       "version": "1.0"
     },
     {
@@ -238264,7 +238372,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:09Z",
+      "checked": "2026-12-26T07:51:04Z",
       "events": [
         {
           "date": "2026-12-20T16:15:55Z",
@@ -238292,7 +238400,7 @@
         ]
       ],
       "stars": 2,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:04Z",
       "version": "1.0"
     },
     {
@@ -245273,7 +245381,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:18Z",
+      "checked": "2026-12-26T07:51:21Z",
       "events": [
         {
           "date": "2026-12-20T16:29:01Z",
@@ -245297,7 +245405,7 @@
         }
       ],
       "fork": false,
-      "head": "9a55a017d34e9ef37bbc3526a758a47129106bd6",
+      "head": "04ee02fa1757ed050dd342f55ee21a8e8937a139",
       "id": 1259974187,
       "language": "TypeScript",
       "license": "MIT",
@@ -245311,7 +245419,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T09:11:18Z"
+      "starsChecked": "2026-12-26T07:51:21Z"
     },
     {
       "checked": "2026-12-25T11:26:16Z",
@@ -245648,7 +245756,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:09Z",
+      "checked": "2026-12-26T07:51:04Z",
       "events": [
         {
           "date": "2026-12-20T16:16:43Z",
@@ -245676,7 +245784,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:04Z",
       "version": "1.0"
     },
     {
@@ -246561,7 +246669,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:18Z",
+      "checked": "2026-12-26T07:51:21Z",
       "events": [
         {
           "date": "2026-12-20T16:29:12Z",
@@ -246589,7 +246697,7 @@
         ]
       ],
       "stars": 6,
-      "starsChecked": "2026-12-25T22:11:34Z",
+      "starsChecked": "2026-12-26T07:51:21Z",
       "version": "1.0"
     },
     {
@@ -250223,7 +250331,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:09Z",
+      "checked": "2026-12-26T07:51:04Z",
       "events": [
         {
           "date": "2026-12-20T16:16:32Z",
@@ -250251,7 +250359,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:04Z",
       "version": "1.0"
     },
     {
@@ -251088,7 +251196,7 @@
           "rank": 4
         }
       },
-      "checked": "2026-12-25T09:06:09Z",
+      "checked": "2026-12-26T07:51:04Z",
       "events": [
         {
           "date": "2026-12-20T16:19:57Z",
@@ -251128,7 +251236,7 @@
         ]
       ],
       "stars": 175,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:04Z",
       "version": "1.0"
     },
     {
@@ -252621,7 +252729,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:15Z",
+      "checked": "2026-12-26T07:51:10Z",
       "events": [
         {
           "date": "2026-12-20T16:23:50Z",
@@ -252649,7 +252757,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:10Z",
       "version": "1.0"
     },
     {
@@ -260508,7 +260616,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:22Z",
+      "checked": "2026-12-26T07:51:24Z",
       "events": [
         {
           "date": "2026-12-20T16:29:17Z",
@@ -260519,10 +260627,21 @@
           "target": "MITNC",
           "type": "Migrated",
           "version": "1.0"
+        },
+        {
+          "date": "2026-12-25T09:51:55Z",
+          "path": "LICENSE",
+          "previous": "MITNC",
+          "previousVersion": "1.0",
+          "seen": "2026-12-26T07:51:24Z",
+          "sha": "8abf7a206b34e25b480ccb36a8ff4d43a255eaec",
+          "target": "MITNC",
+          "type": "Upgraded",
+          "version": "1.1"
         }
       ],
       "fork": false,
-      "head": "3432ce73c4285ff4770adaff9c2d547edbb9d3ba",
+      "head": "8abf7a206b34e25b480ccb36a8ff4d43a255eaec",
       "id": 1282875929,
       "language": "HTML",
       "license": "MITNC",
@@ -260536,8 +260655,8 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:35Z",
-      "version": "1.0"
+      "starsChecked": "2026-12-26T07:51:24Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T19:41:09Z",
@@ -260568,7 +260687,7 @@
         ]
       ],
       "stars": 5,
-      "starsChecked": "2026-12-25T19:41:09Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -263713,7 +263832,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:24Z",
+      "checked": "2026-12-26T07:51:26Z",
       "events": [
         {
           "date": "2026-12-20T16:26:49Z",
@@ -263741,7 +263860,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:26Z",
       "version": "1.0"
     },
     {
@@ -266252,7 +266371,7 @@
         ]
       ],
       "stars": 3413,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -266849,7 +266968,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:04Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -269188,7 +269307,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:09Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -276017,7 +276136,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:06Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -280880,7 +280999,7 @@
         ]
       ],
       "stars": 2392,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.1"
     },
     {
@@ -286985,7 +287104,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:24Z",
+      "checked": "2026-12-26T07:51:18Z",
       "events": [
         {
           "date": "2026-12-20T16:29:48Z",
@@ -286996,10 +287115,21 @@
           "target": "MITNC",
           "type": "Added",
           "version": "1.0"
+        },
+        {
+          "date": "2026-12-25T09:51:54Z",
+          "path": "LICENSE",
+          "previous": "MITNC",
+          "previousVersion": "1.0",
+          "seen": "2026-12-26T07:51:18Z",
+          "sha": "b5c9d5d10cc8bda760fe0f617acea56f777b0e96",
+          "target": "MITNC",
+          "type": "Upgraded",
+          "version": "1.1"
         }
       ],
       "fork": false,
-      "head": "abfde93787f6a186036ac8a1dfc7ebc895f3cf5e",
+      "head": "b5c9d5d10cc8bda760fe0f617acea56f777b0e96",
       "id": 1316058412,
       "language": "Python",
       "license": "MITNC",
@@ -287013,8 +287143,8 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:34Z",
-      "version": "1.0"
+      "starsChecked": "2026-12-26T07:51:18Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T10:41:46Z",
@@ -289723,7 +289853,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:09Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -292460,7 +292590,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:18Z",
+      "checked": "2026-12-26T07:51:21Z",
       "events": [
         {
           "date": "2026-12-20T16:29:36Z",
@@ -292471,10 +292601,21 @@
           "target": "MITNC",
           "type": "Added",
           "version": "1.0"
+        },
+        {
+          "date": "2026-12-25T09:52:02Z",
+          "path": "LICENSE",
+          "previous": "MITNC",
+          "previousVersion": "1.0",
+          "seen": "2026-12-26T07:51:21Z",
+          "sha": "5f218fee9a0c5110cd52c090135c851080a3b102",
+          "target": "MITNC",
+          "type": "Upgraded",
+          "version": "1.1"
         }
       ],
       "fork": false,
-      "head": "08dbdcf53664e3b64f78d1dc51e0f87b72c94606",
+      "head": "5f218fee9a0c5110cd52c090135c851080a3b102",
       "id": 1323780981,
       "language": "Python",
       "license": "MITNC",
@@ -292488,8 +292629,8 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:34Z",
-      "version": "1.0"
+      "starsChecked": "2026-12-26T07:51:21Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T19:16:01Z",
@@ -298690,7 +298831,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:09Z",
+      "checked": "2026-12-26T07:51:04Z",
       "events": [
         {
           "date": "2026-12-21T14:22:35Z",
@@ -298718,7 +298859,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:04Z",
       "version": "1.0"
     },
     {
@@ -300096,7 +300237,7 @@
         ]
       ],
       "stars": 3476,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -301024,7 +301165,7 @@
         ]
       ],
       "stars": 2,
-      "starsChecked": "2026-12-25T19:41:06Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -302464,7 +302605,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T19:41:06Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -304641,7 +304782,7 @@
         ]
       ],
       "stars": 2588,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -307262,7 +307403,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:06Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -309450,7 +309591,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T19:41:06Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -314929,7 +315070,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T19:41:09Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -317273,7 +317414,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T19:41:09Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -317344,7 +317485,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T19:41:09Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -320819,7 +320960,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:27Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -320883,7 +321024,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T19:41:09Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -321338,7 +321479,7 @@
         ]
       ],
       "stars": 6,
-      "starsChecked": "2026-12-25T19:41:01Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -351185,7 +351326,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:24Z",
+      "checked": "2026-12-26T07:51:26Z",
       "events": [
         {
           "date": "2026-12-23T11:03:18Z",
@@ -351213,7 +351354,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:26Z",
       "version": "1.0"
     },
     {
@@ -361767,7 +361908,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:04Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -376129,7 +376270,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:13Z",
+      "checked": "2026-12-26T07:51:07Z",
       "events": [
         {
           "date": "2026-12-20T16:18:45Z",
@@ -376157,7 +376298,7 @@
         ]
       ],
       "stars": 2,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:07Z",
       "version": "1.0"
     },
     {
@@ -388571,7 +388712,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:13Z",
+      "checked": "2026-12-26T07:51:07Z",
       "events": [
         {
           "date": "2026-12-22T12:26:44Z",
@@ -388599,7 +388740,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:07Z",
       "version": "1.0"
     },
     {
@@ -389288,6 +389429,7 @@
           "rank": 2
         }
       },
+      "attempted": "2026-12-26T07:51:07Z",
       "checked": "2026-12-25T09:06:13Z",
       "events": [
         {
@@ -389309,6 +389451,7 @@
       "name": "V-and-Bruno/vb-harness-for-agentic-building",
       "owner": 210742160,
       "path": "LICENSE",
+      "stale": true,
       "starHistory": [
         [
           "2026-12-20T16:21:13Z",
@@ -397014,7 +397157,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T19:36:21Z",
+      "starsChecked": "2026-12-26T07:51:33Z",
       "version": "1.0"
     },
     {
@@ -398729,7 +398872,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:24Z",
+      "checked": "2026-12-26T07:51:26Z",
       "events": [
         {
           "date": "2026-12-23T11:03:34Z",
@@ -398757,7 +398900,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:26Z",
       "version": "1.0"
     },
     {
@@ -410420,7 +410563,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:15Z",
+      "checked": "2026-12-26T07:51:10Z",
       "events": [
         {
           "date": "2026-12-22T12:27:19Z",
@@ -410448,7 +410591,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:10Z",
       "version": "1.0"
     },
     {
@@ -412580,7 +412723,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:19Z",
+      "checked": "2026-12-26T07:51:13Z",
       "events": [
         {
           "date": "2026-12-20T16:30:16Z",
@@ -412608,7 +412751,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:13Z",
       "version": "1.0"
     },
     {
@@ -413729,7 +413872,7 @@
         ]
       ],
       "stars": 20,
-      "starsChecked": "2026-12-25T19:36:21Z",
+      "starsChecked": "2026-12-26T07:51:33Z",
       "version": "1.0"
     },
     {
@@ -414293,7 +414436,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:19Z",
+      "checked": "2026-12-26T07:51:13Z",
       "events": [
         {
           "date": "2026-12-20T16:23:47Z",
@@ -414321,7 +414464,7 @@
         ]
       ],
       "stars": 47,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:13Z",
       "version": "1.0"
     },
     {
@@ -414730,7 +414873,7 @@
         ]
       ],
       "stars": 10359,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -416218,7 +416361,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:22Z",
+      "checked": "2026-12-26T07:51:24Z",
       "events": [
         {
           "date": "2026-12-21T14:28:35Z",
@@ -416232,7 +416375,7 @@
         }
       ],
       "fork": false,
-      "head": "038c6b556b41497c6784110bde2617ce38fe756a",
+      "head": "361e939dd46c449aa3af1f00d9b4cdcabe99f3ad",
       "id": 1438707388,
       "language": "Python",
       "license": "MITNC",
@@ -416246,7 +416389,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:24Z",
       "version": "1.0"
     },
     {
@@ -417934,7 +418077,7 @@
         ]
       ],
       "stars": 3181,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -420271,7 +420414,7 @@
         ]
       ],
       "stars": 2,
-      "starsChecked": "2026-12-25T19:36:25Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -421720,7 +421863,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:19Z",
+      "checked": "2026-12-26T07:51:13Z",
       "events": [
         {
           "date": "2026-12-20T16:23:44Z",
@@ -421748,7 +421891,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:13Z",
       "version": "1.0"
     },
     {
@@ -426702,7 +426845,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:15Z",
+      "checked": "2026-12-26T07:51:10Z",
       "events": [
         {
           "date": "2026-12-20T16:23:50Z",
@@ -426730,7 +426873,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:10Z",
       "version": "1.0"
     },
     {
@@ -429669,7 +429812,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:25Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -439567,7 +439710,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:25Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -447703,7 +447846,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:19Z",
+      "checked": "2026-12-26T07:51:13Z",
       "events": [
         {
           "date": "2026-12-24T10:13:04Z",
@@ -447731,7 +447874,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:13Z",
       "version": "1.0"
     },
     {
@@ -450469,7 +450612,7 @@
           "rank": 23
         }
       },
-      "checked": "2026-12-25T09:06:13Z",
+      "checked": "2026-12-26T07:51:07Z",
       "events": [
         {
           "date": "2026-12-20T16:16:31Z",
@@ -450497,7 +450640,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:07Z",
       "version": "1.0"
     },
     {
@@ -454200,7 +454343,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:22Z",
+      "checked": "2026-12-26T07:51:24Z",
       "events": [
         {
           "date": "2026-12-20T16:27:42Z",
@@ -454228,7 +454371,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:24Z",
       "version": "1.0"
     },
     {
@@ -458768,7 +458911,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:23Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -459611,7 +459754,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:09Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -469776,7 +469919,7 @@
         ]
       ],
       "stars": 9574,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.0"
     },
     {
@@ -474195,7 +474338,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:15Z",
+      "checked": "2026-12-26T07:51:10Z",
       "events": [
         {
           "date": "2026-12-20T16:23:50Z",
@@ -474223,7 +474366,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:10Z",
       "version": "1.0"
     },
     {
@@ -476352,7 +476495,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T19:36:27Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -477579,7 +477722,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:19Z",
+      "checked": "2026-12-26T07:51:13Z",
       "events": [
         {
           "date": "2026-12-20T16:30:09Z",
@@ -477611,7 +477754,7 @@
         ]
       ],
       "stars": 33,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:13Z",
       "version": "1.0"
     },
     {
@@ -481758,7 +481901,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T19:36:23Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -483034,7 +483177,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:24Z",
+      "checked": "2026-12-26T07:51:26Z",
       "events": [
         {
           "date": "2026-12-21T14:27:38Z",
@@ -483062,7 +483205,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:26Z",
       "version": "1.0"
     },
     {
@@ -487528,7 +487671,7 @@
       "starsChecked": "2026-12-25T18:51:27Z"
     },
     {
-      "checked": "2026-12-25T09:06:22Z",
+      "checked": "2026-12-26T07:51:16Z",
       "events": [
         {
           "date": "2026-12-20T16:29:57Z",
@@ -487556,7 +487699,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:16Z",
       "version": "1.0"
     },
     {
@@ -488037,7 +488180,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:15Z",
+      "checked": "2026-12-26T07:51:10Z",
       "events": [
         {
           "date": "2026-12-20T16:23:50Z",
@@ -488065,11 +488208,11 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:10Z",
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:15Z",
+      "checked": "2026-12-26T07:51:10Z",
       "events": [
         {
           "date": "2026-12-20T16:23:50Z",
@@ -488097,11 +488240,11 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:10Z",
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:19Z",
+      "checked": "2026-12-26T07:51:13Z",
       "events": [
         {
           "date": "2026-12-20T16:23:50Z",
@@ -488129,7 +488272,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:13Z",
       "version": "1.0"
     },
     {
@@ -488165,7 +488308,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:19Z",
+      "checked": "2026-12-26T07:51:13Z",
       "events": [
         {
           "date": "2026-12-20T16:23:51Z",
@@ -488193,7 +488336,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:13Z",
       "version": "1.0"
     },
     {
@@ -489677,7 +489820,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:22Z",
+      "checked": "2026-12-26T07:51:16Z",
       "events": [
         {
           "date": "2026-12-20T16:29:49Z",
@@ -489705,7 +489848,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:16Z",
       "version": "1.0"
     },
     {
@@ -494385,7 +494528,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:22Z",
+      "checked": "2026-12-26T07:51:26Z",
       "events": [
         {
           "date": "2026-12-20T16:29:44Z",
@@ -494413,11 +494556,11 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:26Z",
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:22Z",
+      "checked": "2026-12-26T07:51:16Z",
       "events": [
         {
           "date": "2026-12-20T16:30:21Z",
@@ -494445,7 +494588,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:16Z",
       "version": "1.0"
     },
     {
@@ -496706,7 +496849,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:01Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -500974,7 +501117,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:24Z",
+      "checked": "2026-12-26T07:51:18Z",
       "events": [
         {
           "date": "2026-12-20T16:30:05Z",
@@ -501002,11 +501145,11 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T22:11:34Z",
+      "starsChecked": "2026-12-26T07:51:18Z",
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:18Z",
+      "checked": "2026-12-26T07:51:24Z",
       "events": [
         {
           "date": "2026-12-20T16:30:00Z",
@@ -501034,7 +501177,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:24Z",
       "version": "1.0"
     },
     {
@@ -504303,7 +504446,7 @@
         ]
       ],
       "stars": 2,
-      "starsChecked": "2026-12-25T19:36:21Z",
+      "starsChecked": "2026-12-26T07:51:33Z",
       "version": "1.0"
     },
     {
@@ -506711,7 +506854,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:23Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -511564,7 +511707,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:22Z",
+      "checked": "2026-12-26T07:51:16Z",
       "events": [
         {
           "date": "2026-12-20T16:23:50Z",
@@ -511592,7 +511735,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:16Z",
       "version": "1.0"
     },
     {
@@ -512751,7 +512894,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:11:22Z",
+      "checked": "2026-12-26T07:51:26Z",
       "events": [
         {
           "date": "2026-12-20T16:29:49Z",
@@ -512762,10 +512905,21 @@
           "target": "MITNC",
           "type": "Migrated",
           "version": "1.0"
+        },
+        {
+          "date": "2026-12-25T09:51:58Z",
+          "path": "LICENSE",
+          "previous": "MITNC",
+          "previousVersion": "1.0",
+          "seen": "2026-12-26T07:51:26Z",
+          "sha": "083a2f85e4d032c9c50bbf539bb4147fed396b53",
+          "target": "MITNC",
+          "type": "Upgraded",
+          "version": "1.1"
         }
       ],
       "fork": false,
-      "head": "6a2b9cb20e300599fb3d31933aa372d3cb3949f2",
+      "head": "083a2f85e4d032c9c50bbf539bb4147fed396b53",
       "id": 1490980843,
       "language": "Python",
       "license": "MITNC",
@@ -512779,8 +512933,8 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:35Z",
-      "version": "1.0"
+      "starsChecked": "2026-12-26T07:51:26Z",
+      "version": "1.1"
     },
     {
       "checked": "2026-12-25T23:31:15Z",
@@ -513071,7 +513225,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:19Z",
+      "checked": "2026-12-26T07:51:16Z",
       "events": [
         {
           "date": "2026-12-20T16:23:51Z",
@@ -513099,7 +513253,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:16Z",
       "version": "1.0"
     },
     {
@@ -530235,7 +530389,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:24Z",
+      "checked": "2026-12-26T07:51:18Z",
       "events": [
         {
           "date": "2026-12-20T16:23:50Z",
@@ -530263,7 +530417,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:34Z",
+      "starsChecked": "2026-12-26T07:51:18Z",
       "version": "1.0"
     },
     {
@@ -544050,7 +544204,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:15Z",
+      "checked": "2026-12-26T07:51:13Z",
       "events": [
         {
           "date": "2026-12-22T12:19:38Z",
@@ -544078,7 +544232,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:13Z",
       "version": "1.0"
     },
     {
@@ -547367,7 +547521,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:24Z",
+      "checked": "2026-12-26T07:51:21Z",
       "events": [
         {
           "date": "2026-12-20T16:23:50Z",
@@ -547395,7 +547549,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:34Z",
+      "starsChecked": "2026-12-26T07:51:21Z",
       "version": "1.0"
     },
     {
@@ -558451,7 +558605,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:09Z",
+      "checked": "2026-12-26T07:51:07Z",
       "events": [
         {
           "date": "2026-12-21T14:15:25Z",
@@ -558479,7 +558633,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:07Z",
       "version": "1.0"
     },
     {
@@ -567197,7 +567351,7 @@
         ]
       ],
       "stars": 24861,
-      "starsChecked": "2026-12-26T07:46:31Z",
+      "starsChecked": "2026-12-26T07:51:30Z",
       "version": "1.1"
     },
     {
@@ -572619,7 +572773,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:23Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -573471,7 +573625,7 @@
           "rank": 16
         }
       },
-      "checked": "2026-12-25T09:11:18Z",
+      "checked": "2026-12-26T07:51:24Z",
       "events": [
         {
           "date": "2026-12-20T16:21:35Z",
@@ -573503,7 +573657,7 @@
         ]
       ],
       "stars": 1,
-      "starsChecked": "2026-12-25T22:11:35Z",
+      "starsChecked": "2026-12-26T07:51:24Z",
       "version": "1.0"
     },
     {
@@ -573571,7 +573725,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:13Z",
+      "checked": "2026-12-26T07:51:07Z",
       "events": [
         {
           "date": "2026-12-20T16:14:38Z",
@@ -573599,7 +573753,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:07Z",
       "version": "1.0"
     },
     {
@@ -576175,7 +576329,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:25Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -577070,7 +577224,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:13Z",
+      "checked": "2026-12-26T07:51:07Z",
       "events": [
         {
           "date": "2026-12-20T16:09:06Z",
@@ -577098,7 +577252,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:07Z",
       "version": "1.0"
     },
     {
@@ -581956,7 +582110,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:36:21Z",
+      "starsChecked": "2026-12-26T07:51:33Z",
       "version": "1.0"
     },
     {
@@ -587668,7 +587822,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:07Z",
+      "checked": "2026-12-26T07:51:04Z",
       "events": [
         {
           "date": "2026-12-21T14:18:26Z",
@@ -587696,7 +587850,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:04Z",
       "version": "1.0"
     },
     {
@@ -589593,7 +589747,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T19:41:04Z",
+      "starsChecked": "2026-12-26T07:51:35Z",
       "version": "1.0"
     },
     {
@@ -596543,7 +596697,7 @@
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:13Z",
+      "checked": "2026-12-26T07:51:10Z",
       "events": [
         {
           "date": "2026-12-22T12:28:19Z",
@@ -596581,7 +596735,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T09:06:13Z"
+      "starsChecked": "2026-12-26T07:51:10Z"
     },
     {
       "checked": "2026-12-25T13:06:11Z",
@@ -612957,7 +613111,7 @@
       "version": "1.1"
     },
     {
-      "checked": "2026-12-25T09:06:22Z",
+      "checked": "2026-12-26T07:51:16Z",
       "events": [
         {
           "date": "2026-12-23T22:49:14Z",
@@ -612985,11 +613139,11 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:06:28Z",
+      "starsChecked": "2026-12-26T07:51:16Z",
       "version": "1.0"
     },
     {
-      "checked": "2026-12-25T09:06:22Z",
+      "checked": "2026-12-26T07:51:18Z",
       "events": [
         {
           "date": "2026-12-24T10:10:44Z",
@@ -613017,7 +613171,7 @@
         ]
       ],
       "stars": 0,
-      "starsChecked": "2026-12-25T22:11:34Z",
+      "starsChecked": "2026-12-26T07:51:18Z",
       "version": "1.0"
     },
     {
@@ -622868,6 +623022,38 @@
       "version": "1.1"
     },
     {
+      "checked": "2026-12-26T07:51:28Z",
+      "events": [
+        {
+          "date": "2026-12-26T04:21:58Z",
+          "path": "LICENSE",
+          "previous": "None",
+          "seen": "2026-12-26T07:51:28Z",
+          "sha": "b30067501eb02e0a4143c6e4cf0165205c27d332",
+          "target": "MITNC",
+          "type": "Born",
+          "version": "1.1"
+        }
+      ],
+      "fork": false,
+      "head": "b30067501eb02e0a4143c6e4cf0165205c27d332",
+      "id": 1512102681,
+      "language": "TypeScript",
+      "license": "MITNC",
+      "name": "xingBaGan/learnharness-live-whiteboard",
+      "owner": 53329437,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-26T07:51:28Z",
+          1
+        ]
+      ],
+      "stars": 1,
+      "starsChecked": "2026-12-26T07:51:28Z",
+      "version": "1.1"
+    },
+    {
       "checked": "2026-12-26T05:51:28Z",
       "events": [
         {
@@ -623474,9 +623660,41 @@
       "stars": 0,
       "starsChecked": "2026-12-26T07:31:28Z",
       "version": "1.0"
+    },
+    {
+      "checked": "2026-12-26T07:51:28Z",
+      "events": [
+        {
+          "date": "2026-12-26T07:37:33Z",
+          "path": "LICENSE",
+          "previous": "MIT",
+          "seen": "2026-12-26T07:51:28Z",
+          "sha": "2a4f623c4921d6b8a070bc3e9d96c996edd556ed",
+          "target": "MITNC",
+          "type": "Migrated",
+          "version": "1.0"
+        }
+      ],
+      "fork": false,
+      "head": "4ec761da18d6156c24f4cb838ee7a8be70a71970",
+      "id": 1512259212,
+      "language": "Python",
+      "license": "MITNC",
+      "name": "BoBoQs/sweetspot-memory",
+      "owner": 275420063,
+      "path": "LICENSE",
+      "starHistory": [
+        [
+          "2026-12-26T07:51:28Z",
+          0
+        ]
+      ],
+      "stars": 0,
+      "starsChecked": "2026-12-26T07:51:28Z",
+      "version": "1.0"
     }
   ],
-  "search": "2026-12-26T07:46:00Z",
-  "updated": "2026-12-26T07:46:36Z",
+  "search": "2026-12-26T07:51:00Z",
+  "updated": "2026-12-26T07:51:35Z",
   "warnings": []
 }
