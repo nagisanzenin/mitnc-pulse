@@ -13,8 +13,6 @@ jobs:
   snapshot:
     runs-on: ubuntu-latest
     timeout-minutes: 7
-    outputs:
-      degraded: ${{ steps.scan.outputs.degraded }}
     permissions:
       contents: write
       issues: read
@@ -24,7 +22,6 @@ jobs:
           ref: main
       - run: python3 -m unittest -v && node --check docs/app.js && node --test scheduler/worker.test.mjs
       - name: Discover and verify repositories
-        id: scan
         if: github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,25 +52,6 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-  incident:
-    needs: [snapshot, deploy]
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name != 'push' || failure()) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    permissions:
-      contents: read
-      issues: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Open one incident or close it after recovery
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SNAPSHOT: ${{ needs.snapshot.result }}
-          DEPLOY: ${{ needs.deploy.result }}
-          DEGRADED: ${{ needs.snapshot.outputs.degraded }}
-        run: bash alert.sh
   reply-submissions:
     needs: [snapshot, deploy]
     if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.snapshot.result == 'success' && needs.deploy.result == 'success' }}
