@@ -276,4 +276,23 @@ def verify(repo, old=None):
             if key in CACHE:
                 CACHE.pop(key)
                 history.extend(api(key)[1:])
+    # Rewritten history (e.g. force-push) can erase the MITNC commit from HEAD's ancestry.
+    # Record departure at HEAD once the current tree is verified non-MITNC.
+    if old and old_version and not version and path and ROOT.fullmatch(path):
+        known = {e["sha"] for e in row["events"]}
+        if head not in known:
+            stamp = now()
+            row["events"].append(
+                {
+                    "type": "Left",
+                    "sha": head,
+                    "date": stamp,
+                    "previous": "MITNC",
+                    "previousVersion": old_version,
+                    "target": current,
+                    "seen": stamp,
+                    "path": path,
+                }
+            )
+            return row
     raise ValueError("history inconclusive")

@@ -1215,10 +1215,12 @@ class Tests(unittest.TestCase):
             patch.object(discover.time, "time", side_effect=[1000.0, 1000.0, 2000.0, 2000.0, 3000.0, 3000.0, 4000.0, 4000.0, 5000.0, 5000.0]),
         ):
             discover.discover(state=state)
+            self.assertEqual(state["code_slice_11"], 0)
             self.assertEqual(state["code_page_11"], 2)
             discover.discover(state=state)
             self.assertEqual(state["code_page"], 2)
             discover.discover(state=state)
+            self.assertEqual(state["code_slice_11"], 1)
             self.assertEqual(state["code_page_11"], 1)
             self.assertEqual(state["code_page"], 2)
             discover.discover(state=state)
@@ -1227,14 +1229,22 @@ class Tests(unittest.TestCase):
             # A rate limit must leave both independent cursors intact.
             discover.discover(state=state)
             self.assertEqual(state["next_code_version"], "1.1")
+            self.assertEqual(state["code_slice_11"], 1)
             self.assertEqual(state["code_page_11"], 1)
             self.assertEqual(state["code_slice"], 1)
             self.assertEqual(state["code_page"], 1)
             self.assertEqual(discover.search_failures, [])
 
         code_calls = [urllib.parse.unquote(u) for u in calls if u.startswith("search/code")]
-        for i, page in enumerate([1, 1, 2, 2, 1]):
-            self.assertIn(discover.CODE_11 if i % 2 == 0 else discover.CODE_SLICES[0], code_calls[i])
+        expected = [
+            (discover.CODE_11_SLICES[0], 1),
+            (discover.CODE_SLICES[0], 1),
+            (discover.CODE_11_SLICES[0], 2),
+            (discover.CODE_SLICES[0], 2),
+            (discover.CODE_11_SLICES[1], 1),
+        ]
+        for i, (query, page) in enumerate(expected):
+            self.assertIn(query, code_calls[i])
             self.assertIn(f"&page={page}", code_calls[i])
 
     def test_refresh_stars_batch_300(self):
@@ -1261,3 +1271,175 @@ class Tests(unittest.TestCase):
             stars.refresh_stars(rows, stars.time.monotonic())
         self.assertEqual(sum(seen_chunks), 300)
         self.assertEqual(seen_chunks, [50, 50, 50, 50, 50, 50])
+
+    @patch("verify.api")
+    @patch("verify.tree")
+    @patch("verify.read")
+    def test_force_pushed_departure_records_left_at_head(self, read, tree, api):
+        repo = "penjj/force-pushed"
+        adopted_sha = "1" * 40
+        rewritten_head = "2" * 40
+        meta = {
+            "private": False,
+            "id": 77,
+            "full_name": repo,
+            "owner": {"id": 32674989},
+            "stargazers_count": 3,
+            "language": "TypeScript",
+            "fork": False,
+        }
+        old = {
+            "id": 77,
+            "name": repo,
+            "owner": 32674989,
+            "stars": 3,
+            "language": "TypeScript",
+            "fork": False,
+            "checked": "2026-12-29T12:51:31Z",
+            "head": adopted_sha,
+            "license": "MITNC",
+            "version": "1.1",
+            "path": "LICENSE",
+            "events": [
+                {
+                    "type": "Added",
+                    "sha": adopted_sha,
+                    "date": "2026-12-29T12:45:58Z",
+                    "previous": "None",
+                    "target": "MITNC",
+                    "version": "1.1",
+                    "seen": "2026-12-29T12:51:31Z",
+                    "path": "LICENSE",
+                }
+            ],
+        }
+        # Rewritten branch has no LICENSE file; commit history only has pre-MITNC commits.
+        tree.return_value = (rewritten_head, [])
+        read.side_effect = ["None", "None"]
+        api.side_effect = [
+            meta,
+            [
+                {
+                    "sha": "3" * 40,
+                    "parents": [{"sha": "4" * 40}],
+                    "commit": {"committer": {"date": "2023-10-31T05:15:16Z"}},
+                }
+            ],
+        ]
+        departed = verify(repo, old)
+        self.assertEqual(departed["license"], "None")
+        self.assertNotIn("version", departed)
+        self.assertEqual(len(departed["events"]), 2)
+        last = departed["events"][-1]
+        self.assertEqual(last["type"], "Left")
+        self.assertEqual(last["sha"], rewritten_head)
+        self.assertEqual(last["previous"], "MITNC")
+        self.assertEqual(last["previousVersion"], "1.1")
+        self.assertEqual(last["target"], "None")
+        self.assertEqual(last["path"], "LICENSE")
+        self.assertRegex(last["sha"], COMMIT_ID)
+        self.assertGreaterEqual(last["date"], old["events"][0]["date"])
+
+        # Subsequent recheck is a clean no-op with zero duplicate events.
+        read.side_effect = ["None"]
+        api.side_effect = [meta]
+        again = verify(repo, departed)
+        self.assertEqual(again["events"], departed["events"])
+
+        # Never emit a duplicate event SHA if HEAD already appears in history.
+        tree.return_value = (adopted_sha, [])
+        read.side_effect = ["None"]
+        api.side_effect = [meta, []]
+        with self.assertRaises(ValueError):
+            verify(repo, old)
+
+    def test_per_repo_errors_and_owner_spread_do_not_deadlock_refresh(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        import update
+
+        def make_old(rid, owner, name, minute):
+            return {
+                "id": rid,
+                "name": name,
+                "owner": owner,
+                "stars": 0,
+                "language": "Other",
+                "fork": False,
+                "checked": f"2026-12-29T12:{minute:02d}:00Z",
+                "head": f"{rid:040x}",
+                "license": "MITNC",
+                "version": "1.1",
+                "path": "LICENSE",
+                "events": [
+                    {
+                        "type": "Added",
+                        "sha": f"{rid:040x}",
+                        "date": "2026-12-29T12:00:00Z",
+                        "previous": "None",
+                        "target": "MITNC",
+                        "version": "1.1",
+                        "seen": "2026-12-29T12:00:00Z",
+                        "path": "LICENSE",
+                    }
+                ],
+            }
+
+        rows = [make_old(i, 1, f"bulk/repo-{i}", i) for i in range(1, 16)]
+        rows.append(make_old(100, 2, "alice/good", 20))
+        rows.append(make_old(101, 3, "bob/good", 21))
+
+        # Verify owner-fair interleaving starts with one repo per owner.
+        ordered = [r["name"] for r in update.spread(rows, 17)]
+        self.assertEqual(ordered[:3], ["bulk/repo-1", "alice/good", "bob/good"])
+
+        with TemporaryDirectory() as folder:
+            data = Path(folder) / "v1.json"
+            queue = Path(folder) / "queue.json"
+            data.write_text(json.dumps({"repositories": rows}))
+            queue.write_text(json.dumps({"pending": ["carol/new"], "recent": {}}))
+
+            def fake_verify(name, old):
+                if name.startswith("bulk/"):
+                    raise ValueError("history inconclusive")
+                if old:
+                    return {**old, "checked": "2027-01-01T15:00:00Z"}
+                return None
+
+            with (
+                patch.object(update, "DATA", data),
+                patch.object(update, "STATE", queue),
+                patch.object(update, "refresh_stars"),
+                patch.object(update, "prefetch", return_value={}),
+                patch.object(update, "api", return_value=[]),
+                patch.object(update, "discover", return_value={}),
+                patch.object(update, "verify", side_effect=fake_verify),
+            ):
+                update.refresh()
+
+            after = json.loads(data.read_text())
+            by_name = {r["name"]: r for r in after["repositories"]}
+            self.assertEqual(by_name["alice/good"]["checked"], "2027-01-01T15:00:00Z")
+            self.assertEqual(by_name["bob/good"]["checked"], "2027-01-01T15:00:00Z")
+            for i in range(1, 16):
+                self.assertTrue(by_name[f"bulk/repo-{i}"]["stale"])
+                self.assertIn("attempted", by_name[f"bulk/repo-{i}"])
+            self.assertEqual(json.loads(queue.read_text())["pending"], [])
+
+            # Pure transient API failures must still abort without saving corrupt state.
+            data.write_text(json.dumps({"repositories": rows}))
+            queue.write_text(json.dumps({"pending": [], "recent": {}}))
+            with (
+                patch.object(update, "DATA", data),
+                patch.object(update, "STATE", queue),
+                patch.object(update, "refresh_stars"),
+                patch.object(update, "prefetch", return_value={}),
+                patch.object(update, "api", return_value=[]),
+                patch.object(update, "discover", return_value={}),
+                patch.object(update, "verify", side_effect=RuntimeError("API down")),
+                self.assertRaises(RuntimeError),
+            ):
+                update.refresh()
+            unchanged = json.loads(data.read_text())
+            self.assertTrue(all("attempted" not in r for r in unchanged["repositories"]))

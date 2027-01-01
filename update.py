@@ -28,6 +28,22 @@ LIMIT = 160
 GROUP = 8
 
 
+def spread(items, limit):
+    """Interleave due rechecks across owners so one bulk account cannot hog a batch."""
+    by_owner = {}
+    for row in items:
+        by_owner.setdefault(row.get("owner", row["name"].split("/")[0]), []).append(row)
+    picked = []
+    while by_owner and len(picked) < limit:
+        for owner in list(by_owner):
+            picked.append(by_owner[owner].pop(0))
+            if not by_owner[owner]:
+                del by_owner[owner]
+            if len(picked) >= limit:
+                break
+    return picked
+
+
 def refresh():
     started = time.monotonic()
     source.rest_calls = 0
@@ -90,12 +106,13 @@ def refresh():
     slots = min(
         72, max(16, (len(rows) + 239) // 240, LIMIT - len(pending) - len(priority))
     )
-    batch = {r["name"]: r for r in due[:slots]}
+    batch = {r["name"]: r for r in spread(due, slots)}
     for name in priority + fresh + pending:
         if len(batch) >= LIMIT:
             break
         batch[name] = None
     errors = 0
+    transient = 0
     attempted = set()
     names = list(batch)
     contents = {}
@@ -123,26 +140,28 @@ def refresh():
         except source.BudgetReached:
             attempted.discard(name)
             break
-        except (
-            RuntimeError,
-            LookupError,
-            ValueError,
-            subprocess.TimeoutExpired,
-        ) as exc:
+        except (LookupError, ValueError) as exc:
             print("Deferred", name, type(exc).__name__)
             if old:
                 old["stale"] = True
                 old["attempted"] = now()
             errors += 1
-            if errors >= 12:
+        except (RuntimeError, subprocess.TimeoutExpired) as exc:
+            print("Deferred", name, type(exc).__name__)
+            if old:
+                old["stale"] = True
+                old["attempted"] = now()
+            errors += 1
+            transient += 1
+            if transient >= 12:
                 break
     CACHE.clear()
-    if batch and len(attempted) == errors:
+    if batch and attempted and len(attempted) == transient:
         raise RuntimeError("No repository checks succeeded")
     warnings = source.search_failures.copy()
     if fallback:
         warnings.append("GraphQL fallback")
-    if errors >= 5:
+    if transient >= 5 or errors >= 12:
         warnings.append("multiple deferred checks")
     if not fallback:
         refresh_stars(rows.values(), started)
